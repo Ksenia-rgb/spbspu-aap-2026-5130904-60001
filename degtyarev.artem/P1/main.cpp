@@ -1,37 +1,63 @@
 #include <iostream>
-#include <limits>
+
 int main()
 {
-  int max = std::numeric_limits< int >::min() + 1;
-  int sub_max = std::numeric_limits< int >::min();
-  int cnt = 0;
+  int max = 0;
+  bool has_max = false;
+  int sub_max = 0;
+  bool has_sub_max = false;
+  size_t cnt = 0;
 
   int val = 0;
-  while (std::cin >> val && val != 0) {
-    if (max < val) {
-      sub_max = max;
+  while (std::cin >> val && val != 0)
+  {
+    if (!has_max || max < val)
+    {
+      if (has_max)
+      {
+        sub_max = max;
+        has_sub_max = true;
+      }
       max = val;
+      has_max = true;
       cnt = 0;
-    } else {
+    }
+    else
+    {
       ++cnt;
-      if (sub_max < val && max != val) {
+      if (max != val && (!has_sub_max || sub_max < val))
+      {
         sub_max = val;
+        has_sub_max = true;
       }
     }
   }
 
-  if (std::cin.fail()) {
-    std::cout << "Error: input is not a valid number\n";
+  if (std::cin.fail())
+  {
+    std::cerr << "Error: input is not a valid number\n";
     return 1;
   }
 
-  if (sub_max == std::numeric_limits< int >::min()) {
-    std::cerr << "Sequence too short to compute sub-max\n";
-    std::cout << "aft-max = " << cnt << '\n';
-    return 2;
-  } else {
+  int code = 0;
+  if (has_sub_max)
+  {
     std::cout << "sub_max = " << sub_max << '\n';
-    std::cout << "aft-max = " << cnt << '\n';
-    return 0;
   }
+  else
+  {
+    std::cerr << "Sequence too short to compute sub-max\n";
+    code = 2;
+  }
+
+  if (has_max)
+  {
+    std::cout << "aft-max = " << cnt << '\n';
+  }
+  else
+  {
+    std::cerr << "Sequence too short to compute aft-max\n";
+    code = 2;
+  }
+  return code;
 }
