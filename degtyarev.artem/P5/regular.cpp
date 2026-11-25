@@ -15,7 +15,7 @@ namespace degtyarev
   {
     if ((radius_ <= 0) || (count < 3))
     {
-      throw std::invalid_argument("r<0 or count<3");
+      throw std::invalid_argument("r<=0 or count<3");
     }
   }
 

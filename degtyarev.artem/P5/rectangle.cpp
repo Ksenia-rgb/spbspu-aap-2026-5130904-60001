@@ -6,7 +6,7 @@ namespace degtyarev
 {
   Rectangle::Rectangle(point_t leftBottom, point_t rightTop):
     rect_{rightTop.x - leftBottom.x,
-      rightTop.y - leftBottom.y, 
+      rightTop.y - leftBottom.y,
       {(rightTop.x + leftBottom.x) / 2, (rightTop.y + leftBottom.y) / 2}}
   {
     if ((rightTop.x <= leftBottom.x) || (rightTop.y <= leftBottom.y))
@@ -37,7 +37,7 @@ namespace degtyarev
   }
 
   void Rectangle::scale(double k)
-  { 
+  {
     if (k <= 0)
     {
       throw std::invalid_argument("k <= 0");

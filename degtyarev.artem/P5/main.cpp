@@ -1,9 +1,11 @@
 #include <iostream>
 #include <algorithm>
+#include <cstdlib>
 #include <stdexcept>
 
 #include "rectangle.hpp"
 #include "regular.hpp"
+#include "polygon.hpp"
 
 namespace degtyarev
 {
@@ -31,7 +33,7 @@ namespace degtyarev
     double top = rec.pos.y + rec.height / 2;
 
     for (size_t i = 1; i < size; ++i)
-    { 
+    {
       const rectangle_t temp = arr[i]->getFrameRect();
 
       left = std::min(left, temp.pos.x - temp.width / 2);
@@ -85,14 +87,29 @@ namespace degtyarev
 
 int main()
 {
-  const size_t count = 2;
-  degtyarev::Shape* shapes[count] = {};
+  const size_t count = 4;
+  void* const memory = malloc(count * sizeof(degtyarev::Shape*));
+  if (memory == nullptr)
+  {
+    std::cerr << "bad alloc\n";
+    return 1;
+  }
+  degtyarev::Shape** shapes = reinterpret_cast< degtyarev::Shape** >(memory);
+  for (size_t i = 0; i < count; ++i)
+  {
+    shapes[i] = nullptr;
+  }
 
   int code = 0;
+  const size_t size = 3;
+  const degtyarev::point_t points[size] = {{0.0, 0.0}, {6.0, 0.0}, {0.0, 3.0}};
   try
   {
     shapes[0] = new degtyarev::Rectangle({1.0, 2.0}, {5.0, 7.0});
     shapes[1] = new degtyarev::Regular({0.0, 0.0}, 1.0, 3);
+    degtyarev::Polygon* const polygon = new degtyarev::Polygon(points, size);
+    shapes[2] = polygon;
+    shapes[3] = new degtyarev::Polygon(*polygon);
     degtyarev::printShapes(shapes, count);
     double x = 0.0;
     double y = 0.0;
@@ -115,5 +132,6 @@ int main()
   {
     delete shapes[i];
   }
+  free(shapes);
   return code;
 }
