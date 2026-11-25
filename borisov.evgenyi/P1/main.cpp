@@ -5,7 +5,13 @@ int col_ch_more_sum2()
 	int b = 1,a=0,c=0,d =0,e=0;
 	while (b != 0)
 	{
+
 		std::cin >> a;
+		if (!cin)
+		{
+			stdd::cerr << "imput error\n";
+			return 1;
+		}
 		d = c;
 		c = e;
 		e = a;
@@ -13,7 +19,8 @@ int col_ch_more_sum2()
 		std::cout << a, "\n";
 		std::cout << c, "\n";
 		std::cout << d, "\n";
-
+		if c+d < a:
+		return
 
 	}
 	return col;
