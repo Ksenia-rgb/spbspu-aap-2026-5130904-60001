@@ -3,6 +3,7 @@
 #include <stdexcept>
 
 #include "rectangle.hpp"
+#include "regular.hpp"
 
 namespace degtyarev
 {
@@ -91,7 +92,7 @@ int main()
   try
   {
     shapes[0] = new degtyarev::Rectangle({1.0, 2.0}, {5.0, 7.0});
-    shapes[1] = new degtyarev::Rectangle({2.0, 5.0}, {7.0, 9.0});
+    shapes[1] = new degtyarev::Regular({0.0, 0.0}, 1.0, 3);
     degtyarev::printShapes(shapes, count);
     double x = 0.0;
     double y = 0.0;
