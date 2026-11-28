@@ -65,19 +65,19 @@ namespace degtyarev
 
   point_t Polygon::getCenter() const
   {
-    double area = 0.0;
-    double sumX = 0.0;
-    double sumY = 0.0;
+    double twice_area = 0.0;
+    double sum_x = 0.0;
+    double sum_y = 0.0;
     for (size_t i = 0; i < count_; ++i)
     {
       const size_t j = (i + 1) % count_;
       const double c = points_[i].x * points_[j].y - points_[j].x * points_[i].y;
-      area += c;
-      sumX += (points_[i].x + points_[j].x) * c;
-      sumY += (points_[i].y + points_[j].y) * c;
+      twice_area += c;
+      sum_x += (points_[i].x + points_[j].x) * c;
+      sum_y += (points_[i].y + points_[j].y) * c;
     }
-    area /= 2;
-    return {sumX / (6 * area), sumY / (6 * area)};
+    const double divider = 3 * twice_area;
+    return {sum_x / divider, sum_y / divider};
   }
 
   rectangle_t Polygon::getFrameRect() const

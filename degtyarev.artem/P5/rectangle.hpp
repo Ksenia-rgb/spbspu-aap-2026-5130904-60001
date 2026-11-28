@@ -8,7 +8,7 @@ namespace degtyarev
   class Rectangle: public Shape
   {
   public:
-    Rectangle(point_t leftBottom, point_t rightTop);
+    Rectangle(point_t left_bottom, point_t right_top);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
