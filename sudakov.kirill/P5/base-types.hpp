@@ -1,5 +1,5 @@
-#ifndef SUDAKOV_P5_BASE_TYPES_HPP
-#define SUDAKOV_P5_BASE_TYPES_HPP
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 
 namespace sudakov {
   struct point_t {
