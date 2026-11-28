@@ -131,4 +131,9 @@ namespace degtyarev
       points_[i].y = center.y + (points_[i].y - center.y) * k;
     }
   }
+
+  Shape* Polygon::clone() const
+  {
+    return new Polygon(*this);
+  }
 }

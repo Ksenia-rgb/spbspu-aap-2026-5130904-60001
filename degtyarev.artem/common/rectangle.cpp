@@ -45,4 +45,9 @@ namespace degtyarev
     rect_.height *= k;
     rect_.width *= k;
   }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
