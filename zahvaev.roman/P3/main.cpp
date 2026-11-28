@@ -17,26 +17,37 @@ namespace zahvaev
   const int paramsError = 1;
   const int internalError = 2;
 
-  bool readMatrix(std::istream &in, int *matrix, std::size_t count)
+  struct MatrixView
+  {
+    const int * data;
+    std::size_t rows;
+    std::size_t cols;
+  };
+
+  std::istream & readMatrix(std::istream & in, int * matrix, std::size_t count)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
       if (!(in >> matrix[i]))
       {
-        return false;
+        return in;
       }
     }
     in >> std::ws;
-    return in.eof();
+    return in;
   }
 
-  bool changeMatrix(int *matrix, std::size_t rows, std::size_t cols)
+  bool addLayerToMatrix(int * matrix, std::size_t rows, std::size_t cols)
   {
     for (std::size_t i = 0; i < rows; ++i)
     {
       for (std::size_t j = 0; j < cols; ++j)
       {
         const std::size_t layer = std::min({i, j, rows - 1 - i, cols - 1 - j});
+        if (layer >= static_cast< std::size_t >(std::numeric_limits< int >::max()))
+        {
+          return false;
+        }
         const int offset = static_cast< int >(layer) + 1;
         if (matrix[i * cols + j] > std::numeric_limits< int >::max() - offset)
         {
@@ -48,7 +59,7 @@ namespace zahvaev
     return true;
   }
 
-  long long calcMaxDiagonalSum(const int *matrix, std::size_t rows, std::size_t cols)
+  long long calcMaxDiagonalSum(const int * matrix, std::size_t rows, std::size_t cols)
   {
     if (rows == 0 || cols == 0)
     {
@@ -82,15 +93,28 @@ namespace zahvaev
     }
     return max_sum;
   }
+
+  std::ostream & writeResult(std::ostream & o, const MatrixView & m, long long s)
+  {
+    const std::size_t count = m.rows * m.cols;
+    o << m.rows << ' ' << m.cols;
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      o << ' ' << m.data[i];
+    }
+    o << '\n' << s << '\n';
+    return o;
+  }
 }
 
-int main(int argc, char *argv[])
+int main(int argc, char * argv[])
 {
   if (argc != zahvaev::argsCount)
   {
     std::cerr << "Error: wrong number of arguments\n";
     return zahvaev::paramsError;
   }
+
   const bool isFixed = (std::strcmp(argv[zahvaev::modeArg], "1") == 0);
   const bool isDynamic = (std::strcmp(argv[zahvaev::modeArg], "2") == 0);
   if (!isFixed && !isDynamic)
@@ -114,14 +138,18 @@ int main(int argc, char *argv[])
     std::cerr << "Error: invalid matrix size\n";
     return zahvaev::internalError;
   }
+
   const std::size_t rows = static_cast< std::size_t >(raw_rows);
   const std::size_t cols = static_cast< std::size_t >(raw_cols);
+
   if (cols != 0 && rows > zahvaev::maxSize / sizeof(int) / cols)
   {
     std::cerr << "Error: matrix is too large\n";
     return zahvaev::internalError;
   }
+
   const std::size_t count = rows * cols;
+
   if (isFixed && count > zahvaev::maxFixedSize)
   {
     std::cerr << "Error: matrix does not fit into fixed array\n";
@@ -129,8 +157,9 @@ int main(int argc, char *argv[])
   }
 
   int fixed_data[zahvaev::maxFixedSize] = {};
-  int *dynamic_data = nullptr;
-  int *data = fixed_data;
+  int * dynamic_data = nullptr;
+  int * data = fixed_data;
+
   if (isDynamic)
   {
     dynamic_data = reinterpret_cast< int * >(std::malloc(count * sizeof(int)));
@@ -142,7 +171,7 @@ int main(int argc, char *argv[])
     data = dynamic_data;
   }
 
-  if (!zahvaev::readMatrix(in, data, count))
+  if (!zahvaev::readMatrix(in, data, count) || !in.eof())
   {
     std::free(dynamic_data);
     std::cerr << "Error: invalid matrix content\n";
@@ -150,24 +179,23 @@ int main(int argc, char *argv[])
   }
 
   const long long max_sum = zahvaev::calcMaxDiagonalSum(data, rows, cols);
-  if (!zahvaev::changeMatrix(data, rows, cols))
+
+  if (!zahvaev::addLayerToMatrix(data, rows, cols))
   {
     std::free(dynamic_data);
     std::cerr << "Error: integer overflow\n";
     return zahvaev::internalError;
   }
 
-  out << rows << ' ' << cols;
-  for (std::size_t i = 0; i < count; ++i)
+  const zahvaev::MatrixView matrix = {data, rows, cols};
+  if (!zahvaev::writeResult(out, matrix, max_sum))
   {
-    out << ' ' << data[i];
-  }
-  out << '\n' << max_sum << '\n';
-  std::free(dynamic_data);
-  if (!out)
-  {
+    std::free(dynamic_data);
     std::cerr << "Error: cannot write output file\n";
     return zahvaev::internalError;
   }
+
+  std::free(dynamic_data);
+
   return 0;
 }
