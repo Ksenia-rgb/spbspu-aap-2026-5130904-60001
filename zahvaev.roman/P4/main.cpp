@@ -15,7 +15,7 @@ namespace zahvaev {
     while (std::cin.get(symbol) && symbol != '\n') {
       if (length == capacity - 1) {
         const size_t new_capacity = capacity * 2;
-        char* new_str = new char[new_capacity];
+        char* const new_str = new char[new_capacity];
 
         for (size_t i = 0; i < length; ++i) {
           new_str[i] = str[i];
