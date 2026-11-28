@@ -10,8 +10,6 @@ namespace degtyarev
   class Regular: public Shape
   {
   public:
-    // Задаётся центром, радиусом описанной окружности и количеством углов.
-    // Первая вершина лежит на горизонтали справа от центра.
     Regular(point_t center, double radius, size_t count);
 
     double getArea() const override;
