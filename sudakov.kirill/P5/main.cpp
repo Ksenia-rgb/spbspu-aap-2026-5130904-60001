@@ -1,3 +1,6 @@
-int main(){
-    return 0;
+#include "shape.hpp"
+
+int main()
+{
+  return 0;
 }
