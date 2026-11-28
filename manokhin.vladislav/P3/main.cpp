@@ -133,8 +133,7 @@ int main(int argc, char **argv)
 
   if (n == 0 && m == 0) {
     output << n << m;
-  }
-  else if (n == 0 || m == 0) {
+  } else if (n == 0 || m == 0) {
     std::cerr << "Bad input" << '\n';
     return 1;
   }
