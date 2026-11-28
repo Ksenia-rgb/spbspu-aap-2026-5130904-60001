@@ -121,11 +121,7 @@ int main(int argc, char **argv)
   const char par = argv[1][0];
 
   if ((par != '1' && par != '2') || argv[1][1] != '\0') {
-    if (par >= '0' && par <= '9') {
-      std::cerr << "First parameter is out of range" << '\n';
-    } else {
-      std::cerr << "First parameter is not a number" << '\n';
-    }
+    std::cerr << "Parameters aren't valid" << '\n';
     return 1;
   }
 
