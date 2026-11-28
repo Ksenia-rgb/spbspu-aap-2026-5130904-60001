@@ -20,7 +20,7 @@ namespace degtyarev
     {
       return;
     }
-    Shape** arr = reinterpret_cast< Shape** >(malloc(other.size_ * sizeof(Shape*)));
+    Shape** const arr = reinterpret_cast< Shape** >(malloc(other.size_ * sizeof(Shape*)));
     if (arr == nullptr)
     {
       throw std::bad_alloc();
@@ -89,16 +89,15 @@ namespace degtyarev
   }
 
   void CompositeShape::add(size_t index, const Shape& shape)
-  { 
+  {
     if (index > size_)
     {
       throw std::out_of_range("bad index");
     }
-    Shape* temp = shape.clone();
-    Shape** arr = reinterpret_cast< Shape** >(malloc((size_ + 1) * sizeof(Shape*)));
-
+    Shape* const temp = shape.clone();
+    Shape** const arr = reinterpret_cast< Shape** >(malloc((size_ + 1) * sizeof(Shape*)));
     if (arr == nullptr)
-    { 
+    {
       delete temp;
       throw std::bad_alloc();
     }
@@ -150,7 +149,7 @@ namespace degtyarev
   {
     return *shapes_[index];
   }
-  
+
   const Shape& CompositeShape::get(size_t index) const
   {
     return *shapes_[index];
@@ -171,8 +170,6 @@ namespace degtyarev
     {
       throw std::out_of_range("index >= size_");
     }
-
-
     return get(index);
   }
 
@@ -189,9 +186,9 @@ namespace degtyarev
       return;
     }
 
-    Shape** arr = reinterpret_cast< Shape** >(malloc((size_ - 1) * sizeof(Shape*)));
+    Shape** const arr = reinterpret_cast< Shape** >(malloc((size_ - 1) * sizeof(Shape*)));
     if (arr == nullptr)
-    { 
+    {
       throw std::bad_alloc();
     }
 

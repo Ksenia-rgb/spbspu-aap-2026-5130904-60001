@@ -1,8 +1,8 @@
 #include "regular.hpp"
 
-#include <stdexcept>
-#include <cmath>
 #include <algorithm>
+#include <cmath>
+#include <stdexcept>
 
 namespace degtyarev
 {
@@ -63,7 +63,7 @@ namespace degtyarev
   {
     if (k <= 0)
     {
-      throw std::invalid_argument("k<=0");
+      throw std::invalid_argument("k <= 0");
     }
 
     radius_ *= k;

@@ -11,7 +11,7 @@ namespace degtyarev
 {
   double getTotalArea(const Shape* const* arr, size_t size)
   {
-    double sum = 0;
+    double sum = 0.0;
     for (size_t i = 0; i < size; ++i)
     {
       sum += arr[i]->getArea();
@@ -43,7 +43,6 @@ namespace degtyarev
     std::cout << '\n';
   }
 
-
   void scaleAll(Shape* const* arr, size_t size, point_t point, double k)
   {
     for (size_t i = 0; i < size; ++i)
@@ -62,7 +61,7 @@ int main()
     std::cerr << "bad alloc\n";
     return 1;
   }
-  degtyarev::Shape** shapes = reinterpret_cast< degtyarev::Shape** >(memory);
+  degtyarev::Shape** const shapes = reinterpret_cast< degtyarev::Shape** >(memory);
   for (size_t i = 0; i < count; ++i)
   {
     shapes[i] = nullptr;

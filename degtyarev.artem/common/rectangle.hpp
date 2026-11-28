@@ -16,6 +16,7 @@ namespace degtyarev
     void move(double dx, double dy) override;
     void scale(double k) override;
     Shape* clone() const override;
+
   private:
     rectangle_t rect_;
   };

@@ -26,7 +26,7 @@ namespace degtyarev
     shape.move(-k * dx, -k * dy);
   }
 
-    rectangle_t unite(const rectangle_t& lhs, const rectangle_t& rhs)
+  rectangle_t unite(const rectangle_t& lhs, const rectangle_t& rhs)
   {
     const double lhsLeft = lhs.pos.x - lhs.width / 2;
     const double lhsRight = lhs.pos.x + lhs.width / 2;

@@ -8,6 +8,21 @@
 
 namespace degtyarev
 {
+  Polygon::Polygon(const Polygon& other):
+    points_(nullptr),
+    count_(other.count_)
+  {
+    points_ = reinterpret_cast< point_t* >(malloc(count_ * sizeof(point_t)));
+    if (points_ == nullptr)
+    {
+      throw std::bad_alloc();
+    }
+    for (size_t i = 0; i < count_; ++i)
+    {
+      points_[i] = other.points_[i];
+    }
+  }
+
   Polygon::Polygon(const point_t* points, size_t count):
     points_(nullptr),
     count_(count)
@@ -41,21 +56,6 @@ namespace degtyarev
       sum += points_[i].x * points_[j].y - points_[j].x * points_[i].y;
     }
     return std::abs(sum) / 2;
-  }
-
-  Polygon::Polygon(const Polygon& other):
-    points_(nullptr),
-    count_(other.count_)
-  {
-    points_ = reinterpret_cast< point_t* >(malloc(count_ * sizeof(point_t)));
-    if (points_ == nullptr)
-    {
-      throw std::bad_alloc();
-    }
-    for (size_t i = 0; i < count_; ++i)
-    {
-      points_[i] = other.points_[i];
-    }
   }
 
   Polygon::~Polygon()
@@ -122,7 +122,7 @@ namespace degtyarev
   {
     if (k <= 0)
     {
-      throw std::invalid_argument("k<=0");
+      throw std::invalid_argument("k <= 0");
     }
     const point_t center = getCenter();
     for (size_t i = 0; i < count_; ++i)
