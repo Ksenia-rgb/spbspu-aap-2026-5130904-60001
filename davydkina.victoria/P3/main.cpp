@@ -202,7 +202,7 @@ int main(int argc, char *argv[])
 
     return 2;
   }
- 
+
   if (num == 2 && size > 0)
   {
     delete[] dynamic_matrix;
