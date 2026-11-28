@@ -22,7 +22,27 @@ namespace manokhin {
     return new_str;
   }
 
-  int seqSym(const char *str, const size_t size) noexcept
+  std::istream &readStr(std::istream &input, size_t &size, char *&str, size_t &cap)
+  {
+    char ch = ' ';
+
+    while (input >> ch && ch != '\n') {
+      if (size >= cap) {
+        try {
+          char *const new_str = extendStr(str, cap);
+          free(str);
+          str = new_str;
+        } catch (const std::bad_alloc &) {
+          throw;
+        }
+      }
+
+      str[size++] = ch;
+    }
+    return input;
+  }
+
+  int getIdenticalNumInRow(const char *str, const size_t size) noexcept
   {
     for (size_t i = 1; i < size; ++i) {
       if (str[i] == str[i - 1]) {
@@ -32,8 +52,8 @@ namespace manokhin {
     return 0;
   }
 
-  char *uncSym(
-      const char *str, const size_t &size, const char *str2, const size_t &size2, char *res, size_t &p) noexcept
+  char *getNewStrFromDiffChars(
+      const char *str, const size_t size, const char *str2, const size_t size2, char *res, size_t &p) noexcept
   {
     bool is_found = false;
     for (size_t i = 0; i < size; ++i) {
@@ -68,8 +88,8 @@ using namespace manokhin;
 
 int main()
 {
-  size_t size = INITIAL_SIZE, p = 0, cap = INITIAL_SIZE;
-  char *str = static_cast< char * >(malloc(size * sizeof(char)));
+  size_t size = 0, cap = INITIAL_SIZE;
+  char *str = static_cast< char * >(malloc(cap * sizeof(char)));
 
   if (str == nullptr) {
     std::cerr << "Bad alloc";
@@ -79,19 +99,11 @@ int main()
   char ch = ' ';
   std::cin >> std::noskipws;
 
-  while (std::cin >> ch && ch != '\n') {
-    if (p >= cap) {
-      try {
-        char *const new_str = extendStr(str, cap);
-        free(str);
-        str = new_str;
-      } catch (const std::bad_alloc &) {
-        std::cerr << "Bad alloc";
-        return 1;
-      }
-    }
-
-    str[p++] = ch;
+  try {
+    readStr(std::cin, size, str, cap);
+  } catch (const std::bad_alloc &) {
+    free(str);
+    return 1;
   }
 
   if (!std::cin) {
@@ -99,13 +111,12 @@ int main()
     free(str);
     return 1;
   }
-  size = p;
 
-  std::cout << seqSym(str, size) << '\n';
+  std::cout << getIdenticalNumInRow(str, size) << '\n';
 
   if (char *buf = static_cast< char * >(malloc((size + SIZE2) * sizeof(char)))) {
-    p = 0;
-    buf = uncSym(str, size, STR2, SIZE2, buf, p);
+    size_t p = 0;
+    buf = getNewStrFromDiffChars(str, size, STR2, SIZE2, buf, p);
 
     for (size_t i = 0; i < p; i++) {
       std::cout << buf[i];
