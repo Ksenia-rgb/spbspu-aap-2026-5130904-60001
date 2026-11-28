@@ -17,6 +17,13 @@ namespace zahvaev
   const int paramsError = 1;
   const int internalError = 2;
 
+  struct MatrixView
+  {
+    const int * data;
+    std::size_t rows;
+    std::size_t cols;
+  };
+
   std::istream & readMatrix(std::istream & in, int * matrix, std::size_t count)
   {
     for (std::size_t i = 0; i < count; ++i)
@@ -87,17 +94,16 @@ namespace zahvaev
     return max_sum;
   }
 
-  std::ostream & writeResult(std::ostream & out, const int * matrix,
-                             std::size_t rows, std::size_t cols, long long max_sum)
+  std::ostream & writeResult(std::ostream & o, const MatrixView & m, long long s)
   {
-    const std::size_t count = rows * cols;
-    out << rows << ' ' << cols;
+    const std::size_t count = m.rows * m.cols;
+    o << m.rows << ' ' << m.cols;
     for (std::size_t i = 0; i < count; ++i)
     {
-      out << ' ' << matrix[i];
+      o << ' ' << m.data[i];
     }
-    out << '\n' << max_sum << '\n';
-    return out;
+    o << '\n' << s << '\n';
+    return o;
   }
 }
 
@@ -181,7 +187,8 @@ int main(int argc, char * argv[])
     return zahvaev::internalError;
   }
 
-  if (!zahvaev::writeResult(out, data, rows, cols, max_sum))
+  const zahvaev::MatrixView matrix = {data, rows, cols};
+  if (!zahvaev::writeResult(out, matrix, max_sum))
   {
     std::free(dynamic_data);
     std::cerr << "Error: cannot write output file\n";
