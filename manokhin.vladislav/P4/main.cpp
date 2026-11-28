@@ -96,7 +96,6 @@ int main()
     return 1;
   }
 
-  char ch = ' ';
   std::cin >> std::noskipws;
 
   try {
