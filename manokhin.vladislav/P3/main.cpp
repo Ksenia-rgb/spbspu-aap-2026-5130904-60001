@@ -1,23 +1,23 @@
 #include <fstream>
 #include <iostream>
 
-namespace manokhin{
-  void copy(const size_t size, const int * old_arr, int * new_arr)
+namespace manokhin {
+  void copy(const size_t size, const int *old_arr, int *new_arr)
   {
-    for (const int * i = old_arr; i != size + old_arr; i++) {
+    for (const int *i = old_arr; i != size + old_arr; i++) {
       *new_arr = *i;
       new_arr++;
     }
   }
 
-  int * extendArr(const size_t n, const size_t m, const size_t size, const int * arr)
+  int *extendArr(const size_t n, const size_t m, const size_t size, const int *arr)
   {
-    int * new_arr = new int[size + n * m+ 2];
+    int *new_arr = new int[size + n * m + 2];
     copy(size, arr, new_arr);
     return new_arr;
   }
 
- std::ofstream & outputMatrix(std::ofstream & output, const int * arr, const size_t n, const size_t m)
+  std::ofstream &outputMatrix(std::ofstream &output, const int *arr, const size_t n, const size_t m)
   {
     size_t p = 0;
     output << n << ' ' << m;
@@ -27,7 +27,7 @@ namespace manokhin{
     return output;
   }
 
-  void lft_bot_cnt(int * arr, const size_t n, const size_t m, const size_t orig_m, size_t p, size_t k)
+  void lft_bot_cnt(int *arr, const size_t n, const size_t m, const size_t orig_m, size_t p, size_t k)
   {
     if (n <= 0 || m <= 0) {
       return;
@@ -65,7 +65,7 @@ namespace manokhin{
     lft_bot_cnt(arr, n - 2, m - 2, orig_m, ++p, k);
   }
 
-  void fll_inc_wav(int * arr, const size_t n, const size_t m, const size_t orig_m, size_t p, size_t k)
+  void fll_inc_wav(int *arr, const size_t n, const size_t m, const size_t orig_m, size_t p, size_t k)
   {
     if (n == 0 || m == 0) {
       return;
@@ -102,7 +102,7 @@ namespace manokhin{
 
 using namespace manokhin;
 
-int main(int argc, char ** argv)
+int main(int argc, char **argv)
 {
   if (argc < 4) {
     std::cerr << "Not enough arguments" << '\n';
@@ -129,7 +129,7 @@ int main(int argc, char ** argv)
 
   if ((par == '1' || par == '2') && argv[1][1] == '\0') {
     size_t p = 0, cnt = 0, n = 0, m = 0;
-    int * arr = nullptr;
+    int *arr = nullptr;
     int static_arr[10000] = {0};
 
     if (par == '1') {
@@ -139,12 +139,12 @@ int main(int argc, char ** argv)
     while (input >> n >> m) {
       if (par == '2') {
         try {
-          int * new_arr = extendArr(n, m, p, arr);
-          delete [] arr;
+          int *new_arr = extendArr(n, m, p, arr);
+          delete[] arr;
           arr = new_arr;
         } catch (std::bad_alloc &) {
           std::cerr << "Bad alloc" << '\n';
-          delete [] arr;
+          delete[] arr;
           return 2;
         }
       }
@@ -156,7 +156,7 @@ int main(int argc, char ** argv)
         if (!(input >> arr[p++])) {
           std::cerr << "Bad input" << '\n';
           if (par == '2') {
-            delete [] arr;
+            delete[] arr;
           }
           return 2;
         }
@@ -167,13 +167,13 @@ int main(int argc, char ** argv)
     if (!input.eof()) {
       std::cerr << "Bad input" << '\n';
       if (par == '2') {
-        delete [] arr;
+        delete[] arr;
       }
       return 2;
     }
 
     p = 0;
-    int * matrix = nullptr;
+    int *matrix = nullptr;
     int static_matrix[10000] = {0};
     if (par == '1') {
       matrix = static_matrix;
@@ -185,10 +185,10 @@ int main(int argc, char ** argv)
 
       if (par == '2') {
         try {
-          matrix = new int[n*m];
+          matrix = new int[n * m];
         } catch (const std::bad_alloc &) {
           std::cerr << "Bad alloc" << '\n';
-          delete [] arr;
+          delete[] arr;
           return 2;
         }
       }
@@ -196,13 +196,13 @@ int main(int argc, char ** argv)
       copy(n * m, arr + p, matrix);
       p += n * m;
 
-      lft_bot_cnt(matrix, n, m, m, (n-1)*m, 1);
+      lft_bot_cnt(matrix, n, m, m, (n - 1) * m, 1);
 
       outputMatrix(output, matrix, n, m);
       output << '\n';
 
       if (par == '2') {
-        delete [] matrix;
+        delete[] matrix;
       }
     }
 
@@ -214,10 +214,10 @@ int main(int argc, char ** argv)
 
       if (par == '2') {
         try {
-          matrix = new int[n*m];
+          matrix = new int[n * m];
         } catch (const std::bad_alloc &) {
           std::cerr << "Bad alloc" << '\n';
-          delete [] arr;
+          delete[] arr;
           return 2;
         }
       }
@@ -231,15 +231,14 @@ int main(int argc, char ** argv)
       output << '\n';
 
       if (par == '2') {
-        delete [] matrix;
+        delete[] matrix;
       }
     }
 
     if (par == '2') {
-      delete [] arr;
+      delete[] arr;
     }
-  }
-  else {
+  } else {
     if (par >= '0' && par <= '9') {
       std::cerr << "First parameter is out of range" << '\n';
     } else {
