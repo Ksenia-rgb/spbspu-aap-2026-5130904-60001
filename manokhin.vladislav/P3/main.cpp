@@ -135,8 +135,12 @@ int main(int argc, char **argv)
     return 2;
   }
 
-  if (n == 0 || m == 0) {
+  if (n == 0 && m == 0) {
     output << n << m;
+  }
+  else if (n == 0 || m == 0) {
+    std::cerr << "Bad input" << '\n';
+    return 1;
   }
 
   int *dyn_arr = nullptr;
