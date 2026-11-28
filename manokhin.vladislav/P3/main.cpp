@@ -2,19 +2,14 @@
 #include <iostream>
 
 namespace manokhin {
+  constexpr size_t MAX_SIZE = 10000;
+
   void copy(const size_t size, const int *old_arr, int *new_arr)
   {
     for (const int *i = old_arr; i != size + old_arr; i++) {
       *new_arr = *i;
       new_arr++;
     }
-  }
-
-  int *extendArr(const size_t n, const size_t m, const size_t size, const int *arr)
-  {
-    int *new_arr = new int[size + n * m + 2];
-    copy(size, arr, new_arr);
-    return new_arr;
   }
 
   std::ofstream &outputMatrix(std::ofstream &output, const int *arr, const size_t n, const size_t m)
@@ -27,7 +22,7 @@ namespace manokhin {
     return output;
   }
 
-  void lft_bot_cnt(int *arr, const size_t n, const size_t m, const size_t orig_m, size_t p, size_t k)
+  void lftBotCnt(int *arr, size_t n, size_t m, size_t orig_m, size_t p, size_t k)
   {
     if (n <= 0 || m <= 0) {
       return;
@@ -62,10 +57,10 @@ namespace manokhin {
     if (n <= 2 && m <= 2) {
       return;
     }
-    lft_bot_cnt(arr, n - 2, m - 2, orig_m, ++p, k);
+    lftBotCnt(arr, n - 2, m - 2, orig_m, ++p, k);
   }
 
-  void fll_inc_wav(int *arr, const size_t n, const size_t m, const size_t orig_m, size_t p, size_t k)
+  void fllIncWav(int *arr, size_t n, size_t m, size_t orig_m, size_t p, size_t k)
   {
     if (n == 0 || m == 0) {
       return;
@@ -96,11 +91,9 @@ namespace manokhin {
     if (n <= 2 && m <= 2) {
       return;
     }
-    fll_inc_wav(arr, n - 2, m - 2, orig_m, ++p, ++k);
+    fllIncWav(arr, n - 2, m - 2, orig_m, ++p, ++k);
   }
 }
-
-using namespace manokhin;
 
 int main(int argc, char **argv)
 {
@@ -127,124 +120,73 @@ int main(int argc, char **argv)
 
   const char par = argv[1][0];
 
-  if ((par == '1' || par == '2') && argv[1][1] == '\0') {
-    size_t p = 0, cnt = 0, n = 0, m = 0;
-    int *arr = nullptr;
-    int static_arr[10000] = {0};
-
-    if (par == '1') {
-      arr = static_arr;
-    }
-
-    while (input >> n >> m) {
-      if (par == '2') {
-        try {
-          int *new_arr = extendArr(n, m, p, arr);
-          delete[] arr;
-          arr = new_arr;
-        } catch (std::bad_alloc &) {
-          std::cerr << "Bad alloc" << '\n';
-          delete[] arr;
-          return 2;
-        }
-      }
-
-      arr[p++] = n;
-      arr[p++] = m;
-
-      for (size_t i = 0; i < n * m; i++) {
-        if (!(input >> arr[p++])) {
-          std::cerr << "Bad input" << '\n';
-          if (par == '2') {
-            delete[] arr;
-          }
-          return 2;
-        }
-      }
-      cnt++;
-    }
-
-    if (!input.eof()) {
-      std::cerr << "Bad input" << '\n';
-      if (par == '2') {
-        delete[] arr;
-      }
-      return 2;
-    }
-
-    p = 0;
-    int *matrix = nullptr;
-    int static_matrix[10000] = {0};
-    if (par == '1') {
-      matrix = static_matrix;
-    }
-
-    for (size_t i = 0; i < cnt; i++) {
-      n = arr[p++];
-      m = arr[p++];
-
-      if (par == '2') {
-        try {
-          matrix = new int[n * m];
-        } catch (const std::bad_alloc &) {
-          std::cerr << "Bad alloc" << '\n';
-          delete[] arr;
-          return 2;
-        }
-      }
-
-      copy(n * m, arr + p, matrix);
-      p += n * m;
-
-      lft_bot_cnt(matrix, n, m, m, (n - 1) * m, 1);
-
-      outputMatrix(output, matrix, n, m);
-      output << '\n';
-
-      if (par == '2') {
-        delete[] matrix;
-      }
-    }
-
-    p = 0;
-
-    for (size_t i = 0; i < cnt; i++) {
-      n = arr[p++];
-      m = arr[p++];
-
-      if (par == '2') {
-        try {
-          matrix = new int[n * m];
-        } catch (const std::bad_alloc &) {
-          std::cerr << "Bad alloc" << '\n';
-          delete[] arr;
-          return 2;
-        }
-      }
-
-      copy(n * m, arr + p, matrix);
-      p += n * m;
-
-      fll_inc_wav(matrix, n, m, m, 0, 1);
-
-      outputMatrix(output, matrix, n, m);
-      output << '\n';
-
-      if (par == '2') {
-        delete[] matrix;
-      }
-    }
-
-    if (par == '2') {
-      delete[] arr;
-    }
-  } else {
-    if (par >= '0' && par <= '9') {
-      std::cerr << "First parameter is out of range" << '\n';
-    } else {
-      std::cerr << "First parameter is not a number" << '\n';
-    }
+  if ((par != '1' && par != '2') || argv[1][1] != '\0') {
+    std::cerr << "Parameters aren't valid" << '\n';
     return 1;
   }
+
+  size_t n = 0, m = 0;
+  if (!(input >> n >> m) || (par == '1' && n * m > manokhin::MAX_SIZE)) {
+    std::cerr << "Bad input" << '\n';
+    return 2;
+  }
+
+  if (n == 0 && m == 0) {
+    output << n << m;
+  }
+  else if (n == 0 || m == 0) {
+    std::cerr << "Bad input" << '\n';
+    return 1;
+  }
+
+  int *dyn_arr = nullptr;
+  int *dyn_copy = nullptr;
+  int *arr = dyn_arr;
+  int *arr_copy = dyn_copy;
+  int fix_arr[manokhin::MAX_SIZE] = {0};
+  int fix_copy[manokhin::MAX_SIZE] = {0};
+
+  if (par == '1') {
+    arr = fix_arr;
+    arr_copy = fix_copy;
+  }
+
+  if (par == '2') {
+    try {
+      dyn_arr = new int[n * m];
+      dyn_copy = new int[n * m];
+    } catch (std::bad_alloc &) {
+      std::cerr << "Bad alloc" << '\n';
+      delete[] dyn_arr;
+      return 2;
+    }
+    arr = dyn_arr;
+    arr_copy = dyn_copy;
+  }
+
+  for (size_t i = 0; i < n * m; i++) {
+    if (!(input >> arr[i])) {
+      std::cerr << "Bad input" << '\n';
+      delete[] dyn_arr;
+      delete[] dyn_copy;
+      return 2;
+    }
+  }
+
+  manokhin::copy(n * m, arr, arr_copy);
+
+  manokhin::lftBotCnt(arr_copy, n, m, m, (n - 1) * m, 1);
+
+  manokhin::outputMatrix(output, arr_copy, n, m);
+  output << '\n';
+
+  manokhin::fllIncWav(arr, n, m, m, 0, 1);
+
+  manokhin::outputMatrix(output, arr, n, m);
+  output << '\n';
+
+  delete[] dyn_arr;
+  delete[] dyn_copy;
+
   return 0;
 }
