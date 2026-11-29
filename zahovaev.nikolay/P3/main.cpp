@@ -129,7 +129,7 @@ int main(int argc, char* argv[])
   char* end = nullptr;
   errno = 0;
   short num = 0;
-  long long temp = std::strtoll(argv[1], &end, 10);
+  const long long temp = std::strtoll(argv[1], &end, 10);
   if (end == argv[1] || *end != '\0') {
     std::cerr << "First parameter is not a number\n";
     return 1;
