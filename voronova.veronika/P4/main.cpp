@@ -31,39 +31,47 @@ namespace voronova {
     new_src[i] = '\0';
     return new_src;
   }
+
+  char *readString(size_t &size) 
+  {
+    size_t capacity = 10;
+    char *str = static_cast< char * >(std::malloc(capacity));
+
+    if (str == nullptr) {
+      std::cerr << "Error: not enough memory\n";
+      return nullptr;
+    }
+
+    char c = 0;
+    while (std::cin.get(c) && c != '\n') {
+      if (size + 1 == capacity) {
+        capacity = capacity * 2;
+        char *const temp = static_cast< char * >(std::realloc(str, capacity));
+        if (temp == nullptr) {
+          std::free(str);
+          std::cerr << "Error: not enough memory\n";
+          return nullptr;
+        }
+        str = temp;
+      }
+      str[size] = c;
+      ++size;
+    }
+    str[size] = '\0';
+    if (size == 0) {
+      std::free(str);
+      std::cerr << "Error: empty input\n";
+      return nullptr;
+    }
+    return str;
+  }
 }
 
 int main()
 {
-  size_t capacity = 10;
   size_t size = 0;
-  char *str = static_cast< char * >(std::malloc(capacity));
-
+  char *const str = voronova::readString(size);
   if (str == nullptr) {
-    std::cerr << "Error: not enough memory\n";
-    return 1;
-  }
-
-  char c = 0;
-  while (std::cin.get(c) && c != '\n') {
-    if (size + 1 == capacity) {
-      capacity = capacity * 2;
-      char *const temp = static_cast< char * >(std::realloc(str, capacity));
-      if (temp == nullptr) {
-        std::free(str);
-        std::cerr << "Error: not enough memory\n";
-        return 1;
-      }
-      str = temp;
-    }
-    str[size] = c;
-    ++size;
-  }
-  str[size] = '\0';
-
-  if (size == 0) {
-    std::free(str);
-    std::cerr << "Error: empty input\n";
     return 1;
   }
 
@@ -75,7 +83,7 @@ int main()
   }
 
   std::cout << voronova::difLat(str) << "\n";
-  std::cout << voronova::uppLow(str, res) << "\n";
+  std:::cout << voronova::uppLow(str, res) << "\n";
 
   std::free(res);
   std::free(str);
