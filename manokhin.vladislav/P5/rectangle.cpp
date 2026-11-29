@@ -1,7 +1,8 @@
 #include "geo_figures.hpp"
 
-namespace manokhin {
-  Rectangle::Rectangle(const double width, const double height, const point_t pos):
+namespace manokhin
+{
+  Rectangle::Rectangle(double width, double height, point_t pos):
     rect{width, height, pos}
   {}
 
@@ -28,7 +29,8 @@ namespace manokhin {
 
   void Rectangle::scale(const double k)
   {
-    if (k <= 0) {
+    if (k <= 0)
+    {
       throw std::invalid_argument("k must be greater than 0.");
     }
     rect.width *= k;

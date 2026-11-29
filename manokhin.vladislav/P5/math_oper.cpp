@@ -2,7 +2,14 @@
 #include <cstddef>
 #include <stdexcept>
 
-namespace manokhin {
+namespace manokhin
+{
+  constexpr double HALF = 0.5;
+  constexpr int NEWTON_STEPS = 20;
+  constexpr size_t TAYLOR_TERMS = 16;
+  constexpr double RIGHT_ANGLE = 90.0;
+  constexpr double REFLEX_ANGLE = 270.0;
+
   double abs(double a)
   {
     return a < 0 ? -a : a;
@@ -20,11 +27,13 @@ namespace manokhin {
 
   double pow(const double a, const int power)
   {
-    if (power == 0) {
+    if (power == 0)
+    {
       return 1;
     }
     double res = a;
-    for (int i = 1; i < power; ++i) {
+    for (int i = 1; i < power; ++i)
+    {
       res *= a;
     }
     return res;
@@ -32,7 +41,8 @@ namespace manokhin {
 
   double fact(const size_t n)
   {
-    if (n == 1) {
+    if (n == 1)
+    {
       return 1;
     }
     return n * fact(n - 1);
@@ -40,12 +50,14 @@ namespace manokhin {
 
   double sqrt(const double a)
   {
-    if (a < 0) {
+    if (a < 0)
+    {
       throw std::invalid_argument("Square root of negative number");
     }
     double x = 1;
-    for (int i = 0; i < 20; ++i) {
-      x = 0.5 * (x + a / x);
+    for (int i = 0; i < NEWTON_STEPS; ++i)
+    {
+      x = HALF * (x + a / x);
     }
     return x;
   }
@@ -61,7 +73,8 @@ namespace manokhin {
     double res = 0;
 
     size_t j = 1;
-    for (size_t i = 0; i < 16; ++i) {
+    for (size_t i = 0; i < TAYLOR_TERMS; ++i)
+    {
       res += pow(-1, i) * pow(radians, j) / fact(j);
       j += 2;
     }
@@ -71,13 +84,14 @@ namespace manokhin {
 
   double cosinus(const double angle)
   {
-    const int a = angle > 90 && angle < 270 ? -1 : 1;
+    const int a = angle > RIGHT_ANGLE && angle < REFLEX_ANGLE ? -1 : 1;
     return a * sqrt(1 - pow(sinus(angle), 2));
   }
 
   double tan(const double angle)
   {
-    if (angle == 90 || angle == 270) {
+    if (angle == RIGHT_ANGLE || angle == REFLEX_ANGLE)
+    {
       throw std::invalid_argument("Tan is not defined");
     }
     return sinus(angle) / cosinus(angle);

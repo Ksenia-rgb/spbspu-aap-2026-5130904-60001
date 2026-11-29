@@ -1,13 +1,16 @@
 #include "geo_figures.hpp"
 #include "math_oper.hpp"
 
-namespace manokhin {
+namespace manokhin
+{
+  constexpr double STRAIGHT_ANGLE = 180.0;
+
   Regular::Regular(point_t center, size_t n, double a):
     center(center),
     n(n),
     a(a)
   {
-    angle = 180 * (n - 2) / n;
+    angle = STRAIGHT_ANGLE * (n - 2) / n;
     apothem = tan(angle / 2) * a / 2;
   }
 
@@ -32,7 +35,8 @@ namespace manokhin {
   }
   void Regular::scale(const double k)
   {
-    if (k <= 0) {
+    if (k <= 0)
+    {
       throw std::invalid_argument("k must be greater than 0.");
     }
     a *= k;
