@@ -15,7 +15,7 @@ struct Rectangle: Shape {
 };
 
 struct Polygon: Shape {
-  Polygon(point_t * vertices, point_t center, size_t size);
+  Polygon(point_t * vertices, size_t size);
 
   double getArea() const override;
   rectangle_t getFrameRect() const override;
@@ -26,4 +26,8 @@ struct Polygon: Shape {
   point_t *vertices;
   point_t center;
   size_t size;
+};
+
+struct Regular: Shape {
+  Regular(point_t center, size_t size);
 };
