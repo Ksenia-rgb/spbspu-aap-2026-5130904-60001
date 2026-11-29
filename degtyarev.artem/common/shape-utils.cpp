@@ -28,20 +28,20 @@ namespace degtyarev
 
   rectangle_t unite(const rectangle_t& lhs, const rectangle_t& rhs)
   {
-    const double lhsLeft = lhs.pos.x - lhs.width / 2;
-    const double lhsRight = lhs.pos.x + lhs.width / 2;
-    const double lhsBottom = lhs.pos.y - lhs.height / 2;
-    const double lhsTop = lhs.pos.y + lhs.height / 2;
+    const double lhs_left = lhs.pos.x - lhs.width / 2;
+    const double lhs_right = lhs.pos.x + lhs.width / 2;
+    const double lhs_bottom = lhs.pos.y - lhs.height / 2;
+    const double lhs_top = lhs.pos.y + lhs.height / 2;
 
-    const double rhsLeft = rhs.pos.x - rhs.width / 2;
-    const double rhsRight = rhs.pos.x + rhs.width / 2;
-    const double rhsBottom = rhs.pos.y - rhs.height / 2;
-    const double rhsTop = rhs.pos.y + rhs.height / 2;
+    const double rhs_left = rhs.pos.x - rhs.width / 2;
+    const double rhs_right = rhs.pos.x + rhs.width / 2;
+    const double rhs_bottom = rhs.pos.y - rhs.height / 2;
+    const double rhs_top = rhs.pos.y + rhs.height / 2;
 
-    const double left = std::min(lhsLeft, rhsLeft);
-    const double right = std::max(lhsRight, rhsRight);
-    const double bottom = std::min(lhsBottom, rhsBottom);
-    const double top = std::max(lhsTop, rhsTop);
+    const double left = std::min(lhs_left, rhs_left);
+    const double right = std::max(lhs_right, rhs_right);
+    const double bottom = std::min(lhs_bottom, rhs_bottom);
+    const double top = std::max(lhs_top, rhs_top);
 
     const double width = right - left;
     const double height = top - bottom;

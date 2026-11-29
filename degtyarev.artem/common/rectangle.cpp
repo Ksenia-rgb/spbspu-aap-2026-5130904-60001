@@ -4,14 +4,13 @@
 
 namespace degtyarev
 {
-  Rectangle::Rectangle(point_t leftBottom, point_t rightTop):
-    rect_{rightTop.x - leftBottom.x,
-      rightTop.y - leftBottom.y,
-      {(rightTop.x + leftBottom.x) / 2, (rightTop.y + leftBottom.y) / 2}}
+  Rectangle::Rectangle(point_t left_bottom, point_t right_top):
+    rect_{right_top.x - left_bottom.x, right_top.y - left_bottom.y,
+        {(right_top.x + left_bottom.x) / 2, (right_top.y + left_bottom.y) / 2}}
   {
-    if ((rightTop.x <= leftBottom.x) || (rightTop.y <= leftBottom.y))
+    if ((right_top.x <= left_bottom.x) || (right_top.y <= left_bottom.y))
     {
-      throw std::invalid_argument("invalid points: rightTop <= leftBottom");
+      throw std::invalid_argument("invalid points: right_top <= left_bottom");
     }
   }
 

@@ -70,9 +70,11 @@ int main()
   int code = 0;
   const size_t size = 3;
   const degtyarev::point_t points[size] = {{0.0, 0.0}, {6.0, 0.0}, {0.0, 3.0}};
+  const degtyarev::point_t left_bottom = {1.0, 2.0};
+  const degtyarev::point_t right_top = {5.0, 7.0};
   try
   {
-    shapes[0] = new degtyarev::Rectangle({1.0, 2.0}, {5.0, 7.0});
+    shapes[0] = new degtyarev::Rectangle(left_bottom, right_top);
     shapes[1] = new degtyarev::Regular({0.0, 0.0}, 1.0, 3);
     degtyarev::Polygon* const polygon = new degtyarev::Polygon(points, size);
     shapes[2] = polygon;

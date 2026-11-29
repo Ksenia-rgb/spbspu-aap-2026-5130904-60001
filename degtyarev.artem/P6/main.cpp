@@ -57,11 +57,13 @@ int main()
   int code = 0;
   const size_t size = 3;
   const degtyarev::point_t points[size] = {{0.0, 0.0}, {6.0, 0.0}, {0.0, 3.0}};
+  const degtyarev::point_t left_bottom = {1.0, 2.0};
+  const degtyarev::point_t right_top = {5.0, 7.0};
   try
   {
     degtyarev::CompositeShape shapes;
     shapes.append(degtyarev::Regular({0.0, 0.0}, 1.0, 3));
-    shapes.preappend(degtyarev::Rectangle({1.0, 2.0}, {5.0, 7.0}));
+    shapes.preappend(degtyarev::Rectangle(left_bottom, right_top));
     const degtyarev::Polygon polygon(points, size);
     shapes.append(polygon);
     shapes.add(2, polygon);
