@@ -94,7 +94,7 @@ int main()
     double total_area = 0;
     for (size_t i = 0; i < n; ++i)
     {
-      total_area = shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
     }
     std::cout << "Total area of all shapes: " << total_area << "\n";
   }
