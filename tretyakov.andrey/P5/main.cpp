@@ -16,7 +16,7 @@ namespace tretyakov
     std::cout << "Frame Rectangle: Center = " << rect.pos.x << " " << rect.pos.y << "\n";
   }
 
-  void deleteShapes(tretyakov::Shape **shapes, size_t n)
+  void deleteShapes(tretyakov::Shape **const shapes, size_t n)
   {
     for (size_t i = 0; i < n; ++i)
     {
@@ -30,7 +30,7 @@ int main()
 {
   const int five = 5;
   const size_t n = 3;
-  tretyakov::Shape **shapes = reinterpret_cast< tretyakov::Shape ** >(malloc(n * sizeof(tretyakov::Shape *)));
+  tretyakov::Shape **const shapes = reinterpret_cast< tretyakov::Shape ** >(malloc(n * sizeof(tretyakov::Shape *)));
   if (!shapes)
   {
     std::cerr << "Memory allocation failed\n";
