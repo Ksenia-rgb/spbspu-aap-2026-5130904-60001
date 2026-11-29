@@ -129,7 +129,7 @@ int main(int argc, char* argv[])
   char* end = nullptr;
   errno = 0;
   short num = 0;
-  const long long temp = std::strtoll(argv[1], &end, 10);
+  const long long loc = std::strtoll(argv[1], &end, 10);
   if (end == argv[1] || *end != '\0') {
     std::cerr << "First parameter is not a number\n";
     return 1;
@@ -138,10 +138,11 @@ int main(int argc, char* argv[])
     std::cerr << "First parameter is out of range\n";
     return 1;
   }
-  if (!(0 < temp && temp < 3)) {
+  if (!(0 < loc && loc < 3)) {
     std::cerr << "First parameter is out of range\n";
     return 1;
   }
+  num = loc;
 
   std::ifstream is(argv[2]);
   if (!is.is_open()) {
@@ -154,7 +155,6 @@ int main(int argc, char* argv[])
     return 2;
   }
 
-  num = temp;
   const size_t maxSize = 10000;
   int mass[maxSize] = {};
   int* mass2 = nullptr;
