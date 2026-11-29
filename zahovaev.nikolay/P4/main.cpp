@@ -84,7 +84,10 @@ namespace zahovaev {
 
   words words::expand()
   {
-    words res(size * 2 + size == 0, '0');
+    if (size > ULONG_MAX / 2) {
+      throw std::logic_error("words::expand: Overflow");
+    }
+    words res(size * 2 + (size == 0), '0');
     for (size_t i = 0; i < con_el; i++) {
       res.the_words[i] = the_words[i];
     }
@@ -150,7 +153,7 @@ namespace zahovaev {
   {
     size_t cnt = 0;
     for (size_t i = 0; i < size; i++) {
-      if (std::isdigit(str[i])) {
+      if (std::isdigit(static_cast<unsigned char>(str[i]))) {
         cnt++;
       }
     }
@@ -161,7 +164,7 @@ namespace zahovaev {
   {
     size_t cnt = 0;
     for (size_t i = 0; i < size; i++) {
-      if (std::isdigit(str[i])) {
+      if (std::isdigit(static_cast<unsigned char>(str[i]))) {
         buff[cnt++] = str[i];
       }
     }
@@ -170,8 +173,11 @@ namespace zahovaev {
 
   void dgtSnd(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
   {
-    size_t size_buff = digitsFromWords(str2, size2, buff);
-    uniTwo(str1, size1, buff, size_buff, buff);
+    size_t count_digits = digitsFromWords(str2, size2, buff);
+    for (size_t i = count_digits + size1; i >size1; i--) {
+      buff[i] = buff[count_digits + size1 - i];
+    }
+    uniTwo(str1, size1, buff, count_digits, buff);
   }
 }
 
@@ -187,10 +193,11 @@ int main()
     if (!std::cin) {
       std::cerr << "What do you do with my stdin((";
     }
-    if (first_words.getCon() > INT_MAX - second_words.getCon()) {
+    if (first_words.getCon() > ULONG_MAX - second_words.getCon()) {
       std::cerr << "Overflow\n";
       return 1;
     }
+    std::cerr << "Use\n";
     zahovaev::words third_words(first_words.getCon() + second_words.getCon(), '0');
     zahovaev::uniTwo(
         first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
@@ -208,6 +215,9 @@ int main()
     std::cout << "\n";
   } catch (const std::bad_alloc& e) {
     std::cerr << "Bad allocation\n";
+    return 1;
+  } catch (const std::logic_error& e) {
+    std::cerr << "Overflow\n";
     return 1;
   }
 }
