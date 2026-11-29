@@ -8,14 +8,15 @@ namespace degtyarev
 {
   const double pi = std::acos(-1.0);
 
-  Regular::Regular(point_t center, double radius, size_t count):
+  Regular::Regular(point_t center, point_t vertex, size_t count):
     center_(center),
-    radius_(radius),
+    radius_(std::hypot(vertex.x - center.x, vertex.y - center.y)),
+    angle_(std::atan2(vertex.y - center.y, vertex.x - center.x)),
     count_(count)
   {
-    if ((radius_ <= 0) || (count < 3))
+    if ((radius_ <= 0) || (count_ < 3))
     {
-      throw std::invalid_argument("r<=0 or count<3");
+      throw std::invalid_argument("vertex == center or count < 3");
     }
   }
 
@@ -26,13 +27,13 @@ namespace degtyarev
 
   rectangle_t Regular::getFrameRect() const
   {
-    double minx = center_.x + radius_;
-    double maxx = center_.x + radius_;
-    double miny = center_.y;
-    double maxy = center_.y;
+    double minx = center_.x + radius_ * std::cos(angle_);
+    double maxx = minx;
+    double miny = center_.y + radius_ * std::sin(angle_);
+    double maxy = miny;
     for (size_t i = 1; i < count_; ++i)
     {
-      const double alpha = 2 * pi * i / count_;
+      const double alpha = angle_ + 2 * pi * i / count_;
       const double x = center_.x + radius_ * std::cos(alpha);
       const double y = center_.y + radius_ * std::sin(alpha);
       minx = std::min(minx, x);

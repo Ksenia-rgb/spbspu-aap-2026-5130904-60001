@@ -62,7 +62,7 @@ int main()
   try
   {
     degtyarev::CompositeShape shapes;
-    shapes.append(degtyarev::Regular({0.0, 0.0}, 1.0, 3));
+    shapes.append(degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, 3));
     shapes.preappend(degtyarev::Rectangle(left_bottom, right_top));
     const degtyarev::Polygon polygon(points, size);
     shapes.append(polygon);
