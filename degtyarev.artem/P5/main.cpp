@@ -108,7 +108,7 @@ int main()
   try
   {
     shapes[0] = new degtyarev::Rectangle(left_bottom, right_top);
-    shapes[1] = new degtyarev::Regular({0.0, 0.0}, 1.0, 3);
+    shapes[1] = new degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, 3);
     degtyarev::Polygon* const polygon = new degtyarev::Polygon(points, size);
     shapes[2] = polygon;
     shapes[3] = new degtyarev::Polygon(*polygon);

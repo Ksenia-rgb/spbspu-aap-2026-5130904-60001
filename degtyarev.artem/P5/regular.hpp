@@ -10,7 +10,7 @@ namespace degtyarev
   class Regular: public Shape
   {
   public:
-    Regular(point_t center, double radius, size_t count);
+    Regular(point_t center, point_t vertex, size_t count);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -20,6 +20,7 @@ namespace degtyarev
   private:
     point_t center_;
     double radius_;
+    double angle_;
     size_t count_;
   };
 }
