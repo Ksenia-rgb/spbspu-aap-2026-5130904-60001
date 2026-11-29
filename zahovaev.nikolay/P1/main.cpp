@@ -153,7 +153,7 @@ int main()
   const int div_rem_id = zahovaev::div_rem_id;
   const int cnt_max_id = zahovaev::cnt_max_id;
   int params_ids[count_params] = {cnt_max_id, div_rem_id};
-  zahovaev::InterfaceForSeq** params = nullptr;
+  const zahovaev::InterfaceForSeq** params = nullptr;
   try
   {
     params = zahovaev::makeParams(params_ids, count_params);
