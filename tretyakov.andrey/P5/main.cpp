@@ -46,7 +46,7 @@ int main()
     shapes[1] = new tretyakov::Concave({0, 0}, {4, 0}, {2, 1}, {2, 4});
     shapes[2] = new tretyakov::Rectangle({4, 2, {five, five}});
   }
-  catch (const std::exception & e)
+  catch (const std::exception &e)
   {
     std::cerr << "Error while creating shapes" << e.what() << "\n";
     tretyakov::deleteShapes(shapes, n);
