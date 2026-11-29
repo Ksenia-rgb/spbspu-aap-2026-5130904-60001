@@ -8,7 +8,7 @@ namespace tretyakov
   class Rectangle: public Shape
   {
   public:
-    Rectangle(point_t lt_botoom, point_t rt_top);
+    Rectangle(rectangle_t rectangle);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -16,7 +16,7 @@ namespace tretyakov
     void move(double dx, double dy) override;
     void scale(double k) override;
   private:
-    rectangle_t rectangle;
+    rectangle_t rectangle_;
   };
 }
 
