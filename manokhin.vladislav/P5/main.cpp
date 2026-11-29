@@ -82,7 +82,7 @@ int main()
   try
   {
     arr[j++] = new manokhin::Rectangle(manokhin::RECT_WIDTH, manokhin::RECT_HEIGHT, {1, 1});
-    manokhin::point_t points[] = {{0, 1}, {3, 3}, {5, 2}, {2, 2}, {1, 0}};
+    manokhin::point_t points[] = {{0, 1}, {3, 3}, {manokhin::POLY_SIZE, 2}, {2, 2}, {1, 0}};
     arr[j++] = new manokhin::Polygon(points, manokhin::POLY_SIZE);
     arr[j++] = new manokhin::Regular({-1, -2}, manokhin::REGULAR_N, manokhin::REGULAR_SIDE);
   }
@@ -99,11 +99,13 @@ int main()
   if (!(std::cin >> x >> y >> k))
   {
     std::cerr << "Bad input";
+    manokhin::deleteShapes(arr, j);
     return 1;
   }
   if (k <= 0)
   {
     std::cerr << "Coef can't be negative";
+    manokhin::deleteShapes(arr, j);
     return 1;
   }
   const manokhin::point_t p = {x, y};
