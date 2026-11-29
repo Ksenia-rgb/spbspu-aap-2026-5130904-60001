@@ -36,7 +36,7 @@ namespace tretyakov
     point_t center = getCenter();
     move(new_pos.x - center.x, new_pos.y - center.y);
   }
-  
+
   void Triangle::move(double dx, double dy)
   {
     a_.x += dx;
