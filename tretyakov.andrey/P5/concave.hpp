@@ -16,8 +16,12 @@ namespace tretyakov
     void move(double dx, double dy) override;
     void scale(double k) override;
   private:
-    point_t points_[4];
+    point_t a_;
+    point_t b_;
+    point_t c_;
+    point_t d_;
     point_t center_;
+    double triangleArea(point_t p1, point_t p2, point_t p3) const;
   };
 }
 
