@@ -2,28 +2,35 @@
 
 namespace manokhin {
   Rectangle::Rectangle(const double width, const double height, const point_t pos):
-  rect(rectangle_t(width, height, pos))
+    rect(rectangle_t(width, height, pos))
   {}
 
-  double Rectangle::getArea() const {
+  double Rectangle::getArea() const
+  {
     return rect.width * rect.height;
   }
 
-  rectangle_t Rectangle::getFrameRect() const {
+  rectangle_t Rectangle::getFrameRect() const
+  {
     return rectangle_t(rect.width, rect.height, rect.pos);
   }
 
-  void Rectangle::move (const point_t p) {
+  void Rectangle::move(const point_t p)
+  {
     rect.pos = p;
   }
 
-  void Rectangle::move (const double x, const double y) {
+  void Rectangle::move(const double x, const double y)
+  {
     rect.pos.x += x;
     rect.pos.y += y;
   }
 
-  void Rectangle::scale (const double k) {
-    if (k <= 0) throw std::invalid_argument("k must be greater than 0.");
+  void Rectangle::scale(const double k)
+  {
+    if (k <= 0) {
+      throw std::invalid_argument("k must be greater than 0.");
+    }
     rect.width *= k;
     rect.height *= k;
   }

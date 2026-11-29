@@ -4,21 +4,24 @@
 #include "math_oper.hpp"
 
 namespace manokhin {
-  Polygon::Polygon(point_t * vertices, size_t size) :
-  vertices(vertices), size(size)
+  Polygon::Polygon(point_t * vertices, size_t size):
+    vertices(vertices),
+    size(size)
   {
-    double area = vertices[size-1].x * vertices[0].y - vertices[size-1].y * vertices[0].x;
+    double area = vertices[size - 1].x * vertices[0].y - vertices[size - 1].y * vertices[0].x;
 
-    center = {
-      (vertices[size-1].x + vertices[0].x) * (vertices[size-1].x * vertices[0].y - vertices[size-1].y * vertices[0].x),
-      (vertices[size-1].y + vertices[0].y) * (vertices[size-1].x * vertices[0].y - vertices[size-1].y * vertices[0].x)
-    };
+    center = {(vertices[size - 1].x + vertices[0].x)
+            * (vertices[size - 1].x * vertices[0].y - vertices[size - 1].y * vertices[0].x),
+        (vertices[size - 1].y + vertices[0].y)
+            * (vertices[size - 1].x * vertices[0].y - vertices[size - 1].y * vertices[0].x)};
 
-    for (size_t i = 0; i < size-1; i++) {
-      area += vertices[i].x * vertices[i+1].y - vertices[i].y * vertices[i+1].x;
+    for (size_t i = 0; i < size - 1; i++) {
+      area += vertices[i].x * vertices[i + 1].y - vertices[i].y * vertices[i + 1].x;
 
-      center.x += (vertices[i].x + vertices[i+1].x) * (vertices[i].x * vertices[i+1].y - vertices[i].y * vertices[i+1].x);
-      center.y += (vertices[i].y + vertices[i+1].y) * (vertices[i].x * vertices[i+1].y - vertices[i].y * vertices[i+1].x);
+      center.x += (vertices[i].x + vertices[i + 1].x)
+          * (vertices[i].x * vertices[i + 1].y - vertices[i].y * vertices[i + 1].x);
+      center.y += (vertices[i].y + vertices[i + 1].y)
+          * (vertices[i].x * vertices[i + 1].y - vertices[i].y * vertices[i + 1].x);
     }
     area *= 0.5;
 
@@ -26,15 +29,17 @@ namespace manokhin {
     center.y /= 6 * area;
   }
 
-  double Polygon::getArea() const {
-    double area = vertices[size-1].x * vertices[0].y - vertices[size-1].y * vertices[0].x;
-    for (size_t i = 0; i < size-1; i++) {
-      area += vertices[i].x * vertices[i+1].y - vertices[i].y * vertices[i+1].x;
+  double Polygon::getArea() const
+  {
+    double area = vertices[size - 1].x * vertices[0].y - vertices[size - 1].y * vertices[0].x;
+    for (size_t i = 0; i < size - 1; i++) {
+      area += vertices[i].x * vertices[i + 1].y - vertices[i].y * vertices[i + 1].x;
     }
     return manokhin::abs(area) * 0.5;
   }
 
-  rectangle_t Polygon::getFrameRect() const {
+  rectangle_t Polygon::getFrameRect() const
+  {
     double top_y = vertices[0].y;
     double bottom_y = vertices[0].y;
     double left_x = vertices[0].x;
@@ -47,11 +52,12 @@ namespace manokhin {
       right_x = manokhin::max(right_x, vertices[i].x);
     }
 
-    const point_t pos = {(right_x + left_x) / 2, (top_y + bottom_y) / 2 };
+    const point_t pos = {(right_x + left_x) / 2, (top_y + bottom_y) / 2};
     return rectangle_t(right_x - left_x, top_y - bottom_y, pos);
   }
 
-  void Polygon::move (const point_t p) {
+  void Polygon::move(const point_t p)
+  {
     const double delta_x = p.x - center.x;
     const double delta_y = p.y - center.y;
     center.x = p.x;
@@ -62,7 +68,8 @@ namespace manokhin {
     }
   }
 
-  void Polygon::move (const double x, const double y) {
+  void Polygon::move(const double x, const double y)
+  {
     center.x += x;
     center.y += y;
     for (size_t i = 0; i < size; i++) {
@@ -71,8 +78,11 @@ namespace manokhin {
     }
   }
 
-  void Polygon::scale (const double k) {
-    if (k <= 0) throw std::invalid_argument("k must be greater than 0.");
+  void Polygon::scale(const double k)
+  {
+    if (k <= 0) {
+      throw std::invalid_argument("k must be greater than 0.");
+    }
     for (size_t i = 0; i < size; i++) {
       vertices[i].x = center.x + k * (vertices[i].x - center.x);
       vertices[i].y = center.y + k * (vertices[i].y - center.y);

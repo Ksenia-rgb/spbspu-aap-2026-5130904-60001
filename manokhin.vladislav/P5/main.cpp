@@ -7,14 +7,16 @@
 namespace manokhin {
   constexpr size_t SIZE = 3;
 
-  void deleteShapes(Shape * arr[], size_t const size) {
+  void deleteShapes(Shape * arr[], size_t const size)
+  {
     for (size_t i = 0; i < size; i++) {
       delete arr[i];
     }
     delete[] arr;
   }
 
-  void isotropScale(Shape * arr[], size_t const size, point_t const p, double const k) {
+  void isotropScale(Shape * arr[], size_t const size, point_t const p, double const k)
+  {
     for (size_t i = 0; i < size; i++) {
       arr[i]->move(-p.x, -p.y);
       arr[i]->scale(k);
@@ -22,7 +24,8 @@ namespace manokhin {
     }
   }
 
-  std::ostream& print(std::ostream& out, Shape * arr[], size_t const size) {
+  std::ostream & print(std::ostream & out, Shape * arr[], size_t const size)
+  {
     out << "Areas:";
     for (size_t i = 0; i < size; i++) {
       out << ' ' << arr[i]->getArea();
@@ -52,7 +55,7 @@ namespace manokhin {
     }
 
     out << '\n' << "FrameRect shared:";
-    const point_t pos = {(right_x + left_x) / 2, (top_y + bottom_y) / 2 };
+    const point_t pos = {(right_x + left_x) / 2, (top_y + bottom_y) / 2};
     rectangle_t rect(right_x - left_x, top_y - bottom_y, pos);
     out << " w: " << rect.width << " h: " << rect.height << "pos: " << rect.pos.x << " " << rect.pos.y;
 
@@ -60,7 +63,8 @@ namespace manokhin {
   }
 }
 
-int main() {
+int main()
+{
   double x = 0.0, y = 0.0, k = 0.0;
   if (!(std::cin >> x >> y >> k)) {
     std::cerr << "Bad input";
@@ -70,9 +74,9 @@ int main() {
     std::cerr << "Coef can't be negative";
     return 1;
   }
-  manokhin::point_t p = { x, y };
+  manokhin::point_t p = {x, y};
 
-  manokhin::Shape ** arr = new manokhin::Shape * [manokhin::SIZE];
+  manokhin::Shape ** arr = new manokhin::Shape *[manokhin::SIZE];
 
   size_t j = 0;
   try {
@@ -80,7 +84,7 @@ int main() {
     manokhin::point_t points[] = {{0, 1}, {3, 3}, {5, 2}, {2, 2}, {1, 0}};
     arr[j++] = new manokhin::Polygon(points, 5);
     arr[j++] = new manokhin::Regular({-1, -2}, 6, 2);
-  } catch (std::bad_alloc const &e) {
+  } catch (std::bad_alloc const & e) {
     std::cerr << "Bad alloc";
     manokhin::deleteShapes(arr, j);
     return 1;
@@ -88,7 +92,7 @@ int main() {
 
   try {
     manokhin::isotropScale(arr, manokhin::SIZE, p, k);
-  } catch (const std::exception &e) {
+  } catch (const std::exception & e) {
     std::cerr << e.what();
     manokhin::deleteShapes(arr, j);
     return 1;
