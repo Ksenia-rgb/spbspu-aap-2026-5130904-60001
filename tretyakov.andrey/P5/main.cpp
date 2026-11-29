@@ -13,7 +13,7 @@ namespace tretyakov
     std::cout << "Area: " << shape->getArea() << "\n";
     std::cout << "Frame Rectangle: Width = " << rect.width << "\n";
     std::cout << "Frame Rectangle: Height = " << rect.height << "\n";
-    std::cout << "Frame Rectangle: Center = " << rect.pos.x << rect.pos.y << "\n";
+    std::cout << "Frame Rectangle: Center = " << rect.pos.x << " " << rect.pos.y << "\n";
   }
 
   void deleteShapes(tretyakov::Shape ** shapes, size_t n)
