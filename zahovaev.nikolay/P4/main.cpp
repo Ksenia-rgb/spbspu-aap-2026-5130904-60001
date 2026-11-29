@@ -175,7 +175,7 @@ namespace zahovaev {
   {
     size_t count_digits = digitsFromWords(str2, size2, buff);
     for (size_t i = count_digits + size1; i >size1; i--) {
-      buff[i] = buff[count_digits + size1 - i];
+      buff[i-1] = buff[count_digits + size1 - i];
     }
     uniTwo(str1, size1, buff, count_digits, buff);
   }
