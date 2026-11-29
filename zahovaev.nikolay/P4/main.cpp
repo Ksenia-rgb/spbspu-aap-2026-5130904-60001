@@ -197,7 +197,6 @@ int main()
       std::cerr << "Overflow\n";
       return 1;
     }
-    std::cerr << "Use\n";
     zahovaev::words third_words(first_words.getCon() + second_words.getCon(), '0');
     zahovaev::uniTwo(
         first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
