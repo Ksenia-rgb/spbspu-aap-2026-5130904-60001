@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace sudakov {
-  class Diamond: public Shape {
+namespace sudakov
+{
+  class Diamond: public Shape
+  {
   public:
     Diamond(double d1, double d2, point_t pos);
 

@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace sudakov {
-  class Rectangle: public Shape {
+namespace sudakov
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(double width, double height, point_t pos);
 

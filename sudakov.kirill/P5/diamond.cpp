@@ -3,13 +3,15 @@
 #include <stdexcept>
 #include "base-types.hpp"
 
-namespace sudakov {
+namespace sudakov
+{
   Diamond::Diamond(const double d1, const double d2, const point_t pos):
     d1_(d1),
     d2_(d2),
     pos_(pos)
   {
-    if (!std::isfinite(d1) or !std::isfinite(d2) or d1 <= 0.0 or d2 <= 0.0) {
+    if (!std::isfinite(d1) or !std::isfinite(d2) or d1 <= 0.0 or d2 <= 0.0)
+    {
       throw std::invalid_argument("Invalid diamond diagonals");
     }
   }
@@ -37,7 +39,8 @@ namespace sudakov {
 
   void Diamond::scale(const double factor)
   {
-    if (!std::isfinite(factor) or factor <= 0.0) {
+    if (!std::isfinite(factor) or factor <= 0.0)
+    {
       throw std::invalid_argument("Invalid scale factor");
     }
     d1_ *= factor;

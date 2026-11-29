@@ -3,11 +3,13 @@
 #include <stdexcept>
 #include "base-types.hpp"
 
-namespace sudakov {
+namespace sudakov
+{
   Rectangle::Rectangle(const double width, const double height, const point_t pos):
     rect_{width, height, pos}
   {
-    if (!std::isfinite(width) or !std::isfinite(height) or width <= 0.0 or height <= 0.0) {
+    if (!std::isfinite(width) or !std::isfinite(height) or width <= 0.0 or height <= 0.0)
+    {
       throw std::invalid_argument("Invalid rectangle size");
     }
   }
@@ -35,7 +37,8 @@ namespace sudakov {
 
   void Rectangle::scale(const double factor)
   {
-    if (!std::isfinite(factor) or factor <= 0.0) {
+    if (!std::isfinite(factor) or factor <= 0.0)
+    {
       throw std::invalid_argument("Invalid scale factor");
     }
     rect_.width *= factor;

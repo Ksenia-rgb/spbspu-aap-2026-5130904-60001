@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace sudakov {
-  class Shape {
+namespace sudakov
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 

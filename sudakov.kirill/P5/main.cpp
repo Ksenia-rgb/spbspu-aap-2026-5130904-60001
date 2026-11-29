@@ -10,7 +10,8 @@
 #include "rectangle.hpp"
 #include "shape.hpp"
 
-namespace sudakov {
+namespace sudakov
+{
   constexpr size_t shape_count = 2;
   constexpr double rectangle_width = 4.0;
   constexpr double rectangle_height = 2.0;
@@ -20,7 +21,8 @@ namespace sudakov {
 
   std::ostream& printShapes(std::ostream& output, const Shape* const* shapes, const size_t count)
   {
-    if (count == 0) {
+    if (count == 0)
+    {
       throw std::invalid_argument("No shapes");
     }
 
@@ -31,7 +33,8 @@ namespace sudakov {
     double top = first.pos.y + first.height / 2;
     double total_area = 0.0;
 
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
       const double area = shapes[i]->getArea();
       const rectangle_t frame = shapes[i]->getFrameRect();
       total_area += area;
@@ -55,11 +58,13 @@ namespace sudakov {
 
   void scaleShapes(Shape* const* shapes, const size_t count, const point_t pos, const double factor)
   {
-    if (!std::isfinite(factor) or factor <= 0.0) {
+    if (!std::isfinite(factor) or factor <= 0.0)
+    {
       throw std::invalid_argument("Invalid scale factor");
     }
 
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
       const point_t old_pos = shapes[i]->getFrameRect().pos;
       shapes[i]->move(pos);
       const point_t new_pos = shapes[i]->getFrameRect().pos;
@@ -75,12 +80,14 @@ int main()
 {
   sudakov::Shape** const shapes
       = reinterpret_cast< sudakov::Shape** >(std::malloc(sudakov::shape_count * sizeof(sudakov::Shape*)));
-  if (shapes == nullptr) {
+  if (shapes == nullptr)
+  {
     std::cerr << "Not enough memory\n";
     return 1;
   }
 
-  try {
+  try
+  {
     sudakov::Rectangle rectangle(sudakov::rectangle_width, sudakov::rectangle_height, {0.0, 0.0});
     sudakov::Diamond diamond(sudakov::diamond_horizontal, sudakov::diamond_vertical, sudakov::diamond_pos);
     shapes[0] = std::addressof(rectangle);
@@ -92,7 +99,8 @@ int main()
     sudakov::point_t pos = {0.0, 0.0};
     double factor = 0.0;
     std::cin >> pos.x >> pos.y >> factor;
-    if (!std::cin or !std::isfinite(pos.x) or !std::isfinite(pos.y) or !std::isfinite(factor) or factor <= 0.0) {
+    if (!std::cin or !std::isfinite(pos.x) or !std::isfinite(pos.y) or !std::isfinite(factor) or factor <= 0.0)
+    {
       std::free(shapes);
       std::cerr << "Invalid scaling parameters\n";
       return 1;
@@ -101,7 +109,9 @@ int main()
     sudakov::scaleShapes(shapes, sudakov::shape_count, pos, factor);
     std::cout << "After\n";
     sudakov::printShapes(std::cout, shapes, sudakov::shape_count) << '\n';
-  } catch (const std::invalid_argument& error) {
+  }
+  catch (const std::invalid_argument& error)
+  {
     std::free(shapes);
     std::cerr << error.what() << '\n';
     return 1;
