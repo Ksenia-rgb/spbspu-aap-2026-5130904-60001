@@ -6,9 +6,9 @@
 
 namespace tretyakov
 {
-  void printShapeInfo(const tretyakov::Shape *shape, const char *name)
+  void printShapeInfo(tretyakov::Shape *shape, const char *name)
   {
-    tretyakov::rectangle_t rect = shape->getFrameRect();
+    const tretyakov::rectangle_t rect = shape->getFrameRect();
     std::cout << name << "\n";
     std::cout << "Area: " << shape->getArea() << "\n";
     std::cout << "Frame Rectangle: Width = " << rect.width << "\n";
@@ -28,6 +28,7 @@ namespace tretyakov
 
 int main()
 {
+  const int five = 5;
   const size_t n = 3;
   tretyakov::Shape **shapes = reinterpret_cast< tretyakov::Shape ** >(malloc(n * sizeof(tretyakov::Shape *)));
   if (!shapes)
@@ -43,7 +44,7 @@ int main()
   {
     shapes[0] = new tretyakov::Triangle({0, 0}, {4, 0}, {0, 3});
     shapes[1] = new tretyakov::Concave({0, 0}, {4, 0}, {2, 1}, {2, 4});
-    shapes[2] = new tretyakov::Rectangle({4, 2, {5, 5}});
+    shapes[2] = new tretyakov::Rectangle({4, 2, {five, five}});
   }
   catch (const std::exception & e)
   {
@@ -58,7 +59,9 @@ int main()
     tretyakov::printShapeInfo(shapes[1], "Concave");
     tretyakov::printShapeInfo(shapes[2], "Rectangle");
 
-    double px, py, k;
+    double px = 0;
+    double py = 0;
+    double k = 0;
     std::cout << "Enter scale center(x, y): \n";
     if (!(std::cin >> px >> py))
     {
@@ -81,7 +84,7 @@ int main()
     }
     for (size_t i = 0; i < n; ++i)
     {
-      tretyakov::point_t old_center = shapes[i]->getFrameRect().pos;
+      const tretyakov::point_t old_center = shapes[i]->getFrameRect().pos;
       shapes[i]->move({px, py});
       shapes[i]->scale(k);
       shapes[i]->move(old_center);

@@ -20,7 +20,7 @@ namespace tretyakov
 
   double Triangle::getArea() const
   {
-    double cross = (b_.x - a_.x) * (c_.y - a_.y) - (b_.y - a_.y) * (c_.x - a_.x);
+    const double cross = (b_.x - a_.x) * (c_.y - a_.y) - (b_.y - a_.y) * (c_.x - a_.x);
     return std::abs(cross) / two;
   }
 
@@ -35,7 +35,7 @@ namespace tretyakov
 
   void Triangle::move(point_t new_pos)
   {
-    point_t center = getCenter();
+    const point_t center = getCenter();
     move(new_pos.x - center.x, new_pos.y - center.y);
   }
 
@@ -55,7 +55,7 @@ namespace tretyakov
     {
       throw std::logic_error("Coef must be positive");
     }
-    point_t center = getCenter();
+    const point_t center = getCenter();
     a_.x = center.x + (a_.x - center.x) * k;
     a_.y = center.y + (a_.y - center.y) * k;
     b_.x = center.x + (b_.x - center.x) * k;
