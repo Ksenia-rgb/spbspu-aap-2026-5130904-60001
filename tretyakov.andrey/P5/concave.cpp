@@ -43,10 +43,10 @@ namespace tretyakov
     b_.x += dx;
     c_.x += dx;
     d_.x += dx;
-    a_.y += dx;
-    b_.y += dx;
-    c_.y += dx;
-    d_.y += dx;
+    a_.y += dy;
+    b_.y += dy;
+    c_.y += dy;
+    d_.y += dy;
   }
 
   void Concave::scale(double k)
