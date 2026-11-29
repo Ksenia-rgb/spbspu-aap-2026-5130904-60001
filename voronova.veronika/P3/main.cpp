@@ -117,20 +117,22 @@ int main(int argc, char *argv[])
 
   int fixedData[capacity] = {};
   int *data = fixedData;
+  int *dynamicData = nullptr;
 
   if (task[0] == '2') {
     try {
-      data = new int[rows * cols];
+      dynamicData = new int[rows * cols];
     } catch (const std::bad_alloc &) {
       std::cerr << "Error: cannot allocate memory\n";
       return 2;
     }
+    data = dynamicData;
   }
 
   if (!voronova::readMtx(input, data, rows * cols)) {
     std::cerr << "Error: wrong matrix elements\n";
     if (task[0] == '2') {
-      delete[] data;
+      delete[] dynamicData;
     }
     return 2;
   }
@@ -141,7 +143,7 @@ int main(int argc, char *argv[])
   output << std::boolalpha << lower << '\n';
 
   if (task[0] == '2') {
-    delete [] data;
+    delete [] dynamicData;
   }
   return 0;
 }
