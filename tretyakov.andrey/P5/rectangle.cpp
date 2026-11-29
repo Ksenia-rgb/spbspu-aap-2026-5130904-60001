@@ -37,7 +37,7 @@ namespace tretyakov
   {
     if (k <= 0)
     {
-      throw std::invalid_argument("Scale coef must be positive");
+      throw std::logic_error("Scale coef must be positive");
     }
     rectangle_.width *= k;
     rectangle_.height *= k;
