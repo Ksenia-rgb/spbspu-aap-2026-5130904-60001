@@ -2,7 +2,7 @@
 
 namespace manokhin {
   Rectangle::Rectangle(const double width, const double height, const point_t pos):
-    rect(rectangle_t(width, height, pos))
+    rect{width, height, pos}
   {}
 
   double Rectangle::getArea() const
@@ -12,7 +12,7 @@ namespace manokhin {
 
   rectangle_t Rectangle::getFrameRect() const
   {
-    return rectangle_t(rect.width, rect.height, rect.pos);
+    return rectangle_t{rect.width, rect.height, rect.pos};
   }
 
   void Rectangle::move(const point_t p)

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 #include "base-types.hpp"
 
 namespace manokhin {
@@ -12,3 +13,4 @@ namespace manokhin {
     virtual void scale(const double k) = 0;
   };
 }
+#endif

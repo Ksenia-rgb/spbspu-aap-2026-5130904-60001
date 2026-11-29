@@ -1,4 +1,5 @@
-#pragma once
+#ifndef GEO_FIGURES_HPP
+#define GEO_FIGURES_HPP
 #include "shape.hpp"
 #include "base-types.hpp"
 
@@ -43,3 +44,4 @@ namespace manokhin {
     double a, apothem, angle;
   };
 }
+#endif

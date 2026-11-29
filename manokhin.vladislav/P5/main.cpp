@@ -56,7 +56,7 @@ namespace manokhin {
 
     out << '\n' << "FrameRect shared:";
     const point_t pos = {(right_x + left_x) / 2, (top_y + bottom_y) / 2};
-    rectangle_t rect(right_x - left_x, top_y - bottom_y, pos);
+    rectangle_t rect{right_x - left_x, top_y - bottom_y, pos};
     out << " w: " << rect.width << " h: " << rect.height << "pos: " << rect.pos.x << " " << rect.pos.y;
 
     return out;

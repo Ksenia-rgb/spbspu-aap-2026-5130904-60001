@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 #include <cstddef>
 #include <stdexcept>
 
@@ -12,3 +13,4 @@ namespace manokhin {
     point_t pos;
   };
 }
+#endif

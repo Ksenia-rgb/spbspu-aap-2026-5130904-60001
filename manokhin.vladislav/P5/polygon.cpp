@@ -53,7 +53,7 @@ namespace manokhin {
     }
 
     const point_t pos = {(right_x + left_x) / 2, (top_y + bottom_y) / 2};
-    return rectangle_t(right_x - left_x, top_y - bottom_y, pos);
+    return rectangle_t{right_x - left_x, top_y - bottom_y, pos};
   }
 
   void Polygon::move(const point_t p)

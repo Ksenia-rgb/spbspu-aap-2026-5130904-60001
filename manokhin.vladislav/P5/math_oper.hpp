@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MATH_OPER_HPP
+#define MATH_OPER_HPP
 
 constexpr double PI = 3.14159265358979323846;
 
@@ -14,3 +15,4 @@ namespace manokhin {
   double fact(const int n);
   double sqrt(const double a);
 }
+#endif

@@ -18,7 +18,7 @@ namespace manokhin {
 
   rectangle_t Regular::getFrameRect() const
   {
-    return rectangle_t(manokhin::pythagoras(apothem, a) * 2, 2 * apothem, center);
+    return rectangle_t{manokhin::pythagoras(apothem, a) * 2, 2 * apothem, center};
   }
 
   void Regular::move(const point_t p)
