@@ -6,33 +6,33 @@ namespace zahovaev {
   public:
     words();
     words(const size_t size, const char field);
-    words(const words & rhs);
+    words(const words& rhs);
     words(const char* rhs, size_t size);
     ~words();
-    words & operator=(words && rhs) noexcept;
-    words & operator=(const words & rhs);
+    words& operator=(words&& rhs) noexcept;
+    words& operator=(const words& rhs);
 
     words expand();
     words add(char el);
     size_t getSize() const;
     size_t getCon() const;
     char getChar(const size_t i) const noexcept;
-    char * getStr() const;
+    char* getStr() const;
   private:
-    char * the_words;
     size_t con_el;
     size_t size;
+    char* the_words;
   };
 
   words::words():
-    the_words(nullptr),
     con_el(0),
-    size(0)
+    size(0),
+    the_words(nullptr)
   {}
 
   words::words(const size_t size, const char field):
-    size(size),
     con_el(size),
+    size(size),
     the_words(new char[size])
   {
     for (size_t i = 0; i < size; i++) {
@@ -40,10 +40,10 @@ namespace zahovaev {
     }
   }
 
-  words::words(const words & rhs):
+  words::words(const words& rhs):
+    con_el(rhs.con_el),
     size(rhs.size),
-    the_words(new char[rhs.size]),
-    con_el(rhs.con_el)
+    the_words(new char[rhs.size])
   {
     for (size_t i = 0; i < con_el; i++) {
       the_words[i] = rhs.the_words[i];
@@ -51,24 +51,24 @@ namespace zahovaev {
   }
 
   words::words(const char* rhs, size_t size):
+    con_el(size),
     size(size),
-    the_words(new char[size]),
-    con_el(size)
+    the_words(new char[size])
   {
     for (size_t i = 0; i < size; i++) {
       the_words[i] = rhs[i];
     }
   }
 
-  words & words::operator=(words && rhs) noexcept
+  words& words::operator=(words&& rhs) noexcept
   {
     std::swap(the_words, rhs.the_words);
     std::swap(size, rhs.size);
     std::swap(con_el, rhs.con_el);
     return *this;
-  }  
+  }
 
-  words & words::operator=(const words & rhs)
+  words& words::operator=(const words& rhs)
   {
     words res(rhs);
     std::swap(the_words, res.the_words);
@@ -84,7 +84,7 @@ namespace zahovaev {
 
   words words::expand()
   {
-    words res(size*2 + size == 0, '0');
+    words res(size * 2 + size == 0, '0');
     for (size_t i = 0; i < con_el; i++) {
       res.the_words[i] = the_words[i];
     }
@@ -120,16 +120,16 @@ namespace zahovaev {
     return the_words[i];
   }
 
-  char * words::getStr() const
+  char* words::getStr() const
   {
     return the_words;
   }
 
- void uniTwo(const char * str1, const size_t size1, const char * str2, const size_t size2, char * buff) noexcept
+  void uniTwo(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
   {
     size_t min_size = size1;
     size_t max_size = size2;
-    const char * max_str = str2;
+    const char* max_str = str2;
     if (size1 > size2) {
       min_size = size2;
       max_size = size1;
@@ -146,7 +146,7 @@ namespace zahovaev {
     }
   }
 
-  size_t countDigits(const char * str, const size_t size) noexcept
+  size_t countDigits(const char* str, const size_t size) noexcept
   {
     size_t cnt = 0;
     for (size_t i = 0; i < size; i++) {
@@ -157,7 +157,7 @@ namespace zahovaev {
     return cnt;
   }
 
-  size_t digitsFromWords(const char * str, const size_t size, char * buff) noexcept
+  size_t digitsFromWords(const char* str, const size_t size, char* buff) noexcept
   {
     size_t cnt = 0;
     for (size_t i = 0; i < size; i++) {
@@ -168,7 +168,7 @@ namespace zahovaev {
     return cnt;
   }
 
-  void dgtSnd(const char * str1, const size_t size1, const char * str2, const size_t size2, char * buff) noexcept
+  void dgtSnd(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
   {
     size_t size_buff = digitsFromWords(str2, size2, buff);
     uniTwo(str1, size1, buff, size_buff, buff);
@@ -180,7 +180,7 @@ int main()
   try {
     char el = '0';
     zahovaev::words first_words;
-    const zahovaev::words second_words("abvgd ef123", 11); 
+    const zahovaev::words second_words("abvgd ef123", 11);
     while (std::cin >> std::noskipws >> el && el != '\n') {
       first_words.add(el);
     }
@@ -192,18 +192,21 @@ int main()
       return 1;
     }
     zahovaev::words third_words(first_words.getCon() + second_words.getCon(), '0');
-    zahovaev::uniTwo(first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
-    for (size_t i = 0 ; i < third_words.getCon(); i++) {
+    zahovaev::uniTwo(
+        first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
+    for (size_t i = 0; i < third_words.getCon(); i++) {
       std::cout << third_words.getChar(i);
     }
     std::cout << "\n";
-    zahovaev::words fourst_words(first_words.getCon() + zahovaev::countDigits(second_words.getStr(), second_words.getCon()), '0');
-    zahovaev::dgtSnd(first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), fourst_words.getStr());
+    zahovaev::words fourst_words(
+        first_words.getCon() + zahovaev::countDigits(second_words.getStr(), second_words.getCon()), '0');
+    zahovaev::dgtSnd(first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(),
+        fourst_words.getStr());
     for (size_t i = 0; i < fourst_words.getCon(); i++) {
       std::cout << fourst_words.getChar(i);
     }
     std::cout << "\n";
-  } catch(const std::bad_alloc & e) {
+  } catch (const std::bad_alloc& e) {
     std::cerr << "Bad allocation\n";
     return 1;
   }
