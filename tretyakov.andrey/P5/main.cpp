@@ -6,7 +6,7 @@
 
 namespace tretyakov
 {
-  void printShapeInfo(const tretyakov::Shape * shape, const char * name)
+  void printShapeInfo(const tretyakov::Shape *shape, const char *name)
   {
     tretyakov::rectangle_t rect = shape->getFrameRect();
     std::cout << name << "\n";
@@ -16,7 +16,7 @@ namespace tretyakov
     std::cout << "Frame Rectangle: Center = " << rect.pos.x << " " << rect.pos.y << "\n";
   }
 
-  void deleteShapes(tretyakov::Shape ** shapes, size_t n)
+  void deleteShapes(tretyakov::Shape **shapes, size_t n)
   {
     for (size_t i = 0; i < n; ++i)
     {
@@ -29,7 +29,7 @@ namespace tretyakov
 int main()
 {
   const size_t n = 3;
-  tretyakov::Shape ** shapes = reinterpret_cast< tretyakov::Shape ** >(malloc(n * sizeof(tretyakov::Shape *)));
+  tretyakov::Shape **shapes = reinterpret_cast< tretyakov::Shape ** >(malloc(n * sizeof(tretyakov::Shape *)));
   if (!shapes)
   {
     std::cerr << "Memory allocation failed\n";
@@ -98,7 +98,7 @@ int main()
     }
     std::cout << "Total area of all shapes: " << total_area << "\n";
   }
-  catch (const std::exception & e)
+  catch (const std::exception &e)
   {
     std::cerr << "Exception: " << e.what() << "\n";
     tretyakov::deleteShapes(shapes, n);

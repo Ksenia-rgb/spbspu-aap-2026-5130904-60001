@@ -5,6 +5,7 @@
 
 namespace tretyakov
 {
+  const double two = 2;
   Concave::Concave(point_t a, point_t b, point_t c, point_t d):
     a_(a),
     b_(b),
@@ -15,7 +16,7 @@ namespace tretyakov
 
   double Concave::triangleArea(point_t p1, point_t p2, point_t p3) const
   {
-    return std::abs((p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y)) / 2.0;
+    return std::abs((p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y)) / two;
   }
 
   double Concave::getArea() const
@@ -29,7 +30,7 @@ namespace tretyakov
     double max_x = std::max({a_.x, b_.x, c_.x, d_.x});
     double min_y = std::min({a_.x, b_.x, c_.x, d_.x});
     double max_y = std::max({a_.x, b_.x, c_.x, d_.x});
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / two, (min_y + max_y) / two}};
   }
 
   void Concave::move(point_t new_pos)
