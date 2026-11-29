@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <limits>
 #include <cstdlib>
+#include <cerrno>
 
 namespace zahovaev {
   const size_t direction_up = 1;
@@ -125,21 +126,20 @@ int main(int argc, char* argv[])
     return 1;
   }
 
+  char* end = nullptr;
+  errno = 0;
   short num = 0;
-  try {
-    char* end = nullptr;
-    num = std::stoll(argv[1], &end, 10);
-    if (*end != '\0') {
-      throw std::invalid_argument("Invalid argument");
-    }
-    if (!(0 < num && num < 3)) {
-      throw std::out_of_range("Out of range");
-    }
-  } catch (const std::invalid_argument& e) {
+  long long temp = std::strtoll(argv[1], &end, 10);
+  if (end == argv[1] || *end != '\0') {
     std::cerr << "First parameter is not a number\n";
     return 1;
-  } catch (const std::out_of_range& e) {
-    std::cerr << "First parametr is out of range\n";
+  }
+  if (errno == ERANGE) {
+    std::cerr << "First parameter is out of range\n";
+    return 1;
+  }
+  if (!(0 < temp && temp < 3)) {
+    std::cerr << "First parameter is out of range\n";
     return 1;
   }
 
@@ -154,6 +154,7 @@ int main(int argc, char* argv[])
     return 2;
   }
 
+  num = temp;
   const size_t maxSize = 10000;
   int mass[maxSize] = {};
   int* mass2 = nullptr;
