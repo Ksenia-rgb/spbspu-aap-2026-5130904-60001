@@ -1,7 +1,12 @@
-#include "shape.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <iostream>
+#include <exception>
+#include <stdexcept>
+
+#include "rectangle.hpp"
+#include "triangle.hpp"
+#include "xquare.hpp"
 
 namespace parshina
 {
@@ -92,5 +97,59 @@ void parshina::scaleShapes(Shape ** shapes, size_t count,
 
 int main()
 {
+  const size_t count = 3;
+  parshina::Shape ** shapes = nullptr;
+
+  try
+  {
+    shapes = new parshina::Shape *[count]{};
+    shapes[0] = new parshina::Rectangle({4.0, 2.0, {1.0, 2.0}});
+    shapes[1] = new parshina::Xquare({-2.0, 1.0}, 4.0);
+    shapes[2] = new parshina::Triangle({0.0, 0.0}, {4.0, 0.0}, {1.0, 3.0});
+
+    std::cout << "Before scaling:\n";
+    parshina::printShapes(shapes, count);
+
+    parshina::point_t point = {};
+    double coef = 0.0;
+    std::cout << "Enter x, y and scale coefficient:\n";
+
+    if (!std::cout)
+    {
+      std::cerr << "Output error\n";
+      parshina::clearShapes(shapes, count);
+      return 2;
+    }
+
+    if (!(std::cin >> point.x >> point.y >> coef) || coef <= 0.0)
+    {
+      throw std::invalid_argument("Invalid scaling parameters");
+    }
+
+    parshina::scaleShapes(shapes, count, point, coef);
+    std::cout << "After scaling:\n";
+    parshina::printShapes(shapes, count);
+
+    if (!std::cout)
+    {
+      std::cerr << "Output error\n";
+      parshina::clearShapes(shapes, count);
+      return 2;
+    }
+  }
+  catch (const std::invalid_argument & e)
+  {
+    std::cerr << e.what() << '\n';
+    parshina::clearShapes(shapes, count);
+    return 1;
+  }
+  catch (const std::exception & e)
+  {
+    std::cerr << e.what() << '\n';
+    parshina::clearShapes(shapes, count);
+    return 2;
+  }
+
+  parshina::clearShapes(shapes, count);
   return 0;
 }
