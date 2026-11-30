@@ -3,7 +3,7 @@
 #include "base-types.hpp"
 
 kuryanov::Rectangle::Rectangle(double width, double height, point_t center):
-  rect{width, height, center}
+  rect_{width, height, center}
 {
   if (width <= 0 || height <= 0)
   {
@@ -12,24 +12,24 @@ kuryanov::Rectangle::Rectangle(double width, double height, point_t center):
 }
 double kuryanov::Rectangle::getArea() const
 {
-  return rect.height * rect.width;
+  return rect_.height * rect_.width;
 }
 kuryanov::rectangle_t kuryanov::Rectangle::getFrameRect() const
 {
-  return rect;
+  return rect_;
 }
 void kuryanov::Rectangle::move(double dx, double dy)
 {
-  rect.pos.x += dx;
-  rect.pos.y += dy;
+  rect_.pos.x += dx;
+  rect_.pos.y += dy;
 }
 void kuryanov::Rectangle::move(point_t oth)
 {
-  rect.pos.x = oth.x;
-  rect.pos.y = oth.y;
+  rect_.pos.x = oth.x;
+  rect_.pos.y = oth.y;
 }
 void kuryanov::Rectangle::scale(double k)
 {
-  rect.height *= k;
-  rect.width *= k;
+  rect_.height *= k;
+  rect_.width *= k;
 }

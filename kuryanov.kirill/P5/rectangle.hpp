@@ -16,7 +16,7 @@ namespace kuryanov
     void move(point_t oth) override;
     void scale(double k) override;
   private:
-    rectangle_t rect;
+    rectangle_t rect_;
   };
 }
 
