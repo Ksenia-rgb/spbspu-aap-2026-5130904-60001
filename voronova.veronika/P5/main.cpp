@@ -17,7 +17,6 @@ namespace voronova {
 
   static rectangle_t getTotalFrame(Shape **shapes, std::size_t size)
   {
-    rectangle_t first = shapes[0]->getFrameRect();
 
     double minX = shapes[0]->getFrameRect().pos.x - shapes[0]->getFrameRect().width / 2;
     double maxX = shapes[0]->getFrameRect().pos.x + shapes[0]->getFrameRect().width / 2;
