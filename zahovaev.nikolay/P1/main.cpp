@@ -6,6 +6,8 @@
 namespace zahovaev
 {
   const size_t max_size_t = std::numeric_limits< size_t >::max();
+  const int div_rem_id = 11;
+  const int cnt_max_id = 3;
 
   class InterfaceForSeq
   {
@@ -45,9 +47,9 @@ namespace zahovaev
   {
     switch (id)
     {
-    case 3:
+    case cnt_max_id:
       return new CntMax();
-    case 11:
+    case div_rem_id:
       return new DivRem();
     default:
       throw std::logic_error("Can't create object with your id");
@@ -65,7 +67,7 @@ namespace zahovaev
 
   InterfaceForSeq** makeParams(const int params_ids[], size_t count_params)
   {
-    InterfaceForSeq** params = new zahovaev::InterfaceForSeq* [count_params]
+    InterfaceForSeq** const params = new zahovaev::InterfaceForSeq* [count_params]
     {
     };
     try
@@ -145,11 +147,12 @@ void zahovaev::CntMax::cnt(const int next)
     count_max_++;
   }
 }
-
 int main()
 {
   const size_t count_params = 2;
-  int params_ids[count_params] = {3, 11};
+  const int div_rem_id = zahovaev::div_rem_id;
+  const int cnt_max_id = zahovaev::cnt_max_id;
+  int params_ids[count_params] = {cnt_max_id, div_rem_id};
   zahovaev::InterfaceForSeq** params = nullptr;
   try
   {
