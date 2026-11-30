@@ -8,10 +8,12 @@ namespace {
 point_t getIntersection(const point_t& a, const point_t& b, const point_t& c, const point_t& d) {
     const double denominator = (a.x - b.x) * (c.y - d.y) - (a.y - b.y) * (c.x - d.x);
     if (std::abs(denominator) < 1e-10) {
-        throw std::invalid_argument("Complexquad has no unique intersection");
+        throw std::invalid_argument("Complexquad sides do not have a unique intersection");
     }
+
     const double det1 = a.x * b.y - a.y * b.x;
     const double det2 = c.x * d.y - c.y * d.x;
+
     point_t intersection;
     intersection.x = (det1 * (c.x - d.x) - (a.x - b.x) * det2) / denominator;
     intersection.y = (det1 * (c.y - d.y) - (a.y - b.y) * det2) / denominator;
@@ -21,13 +23,18 @@ point_t getIntersection(const point_t& a, const point_t& b, const point_t& c, co
         intersection.y < std::min(a.y, b.y) - epsilon || intersection.y > std::max(a.y, b.y) + epsilon ||
         intersection.x < std::min(c.x, d.x) - epsilon || intersection.x > std::max(c.x, d.x) + epsilon ||
         intersection.y < std::min(c.y, d.y) - epsilon || intersection.y > std::max(c.y, d.y) + epsilon) {
-        throw std::invalid_argument("Segments do not intersect");
+        throw std::invalid_argument("Complexquad sides do not intersect");
     }
+
     return intersection;
 }
 
 double triangleArea(const point_t& a, const point_t& b, const point_t& c) {
     return std::abs((a.x - c.x) * (b.y - c.y) - (b.x - c.x) * (a.y - c.y)) / 2.0;
+}
+
+point_t getCenter(const point_t& a, const point_t& b, const point_t& c, const point_t& d) {
+    return getIntersection(b, c, d, a);
 }
 }
 
@@ -35,9 +42,9 @@ Complexquad::Complexquad(const point_t& point1, const point_t& point2, const poi
     : point1_(point1), point2_(point2), point3_(point3), point4_(point4) {}
 
 double Complexquad::getArea() const {
-    const point_t intersection = getIntersection(point1_, point2_, point3_, point4_);
-    const double area1 = triangleArea(point1_, point2_, intersection);
-    const double area2 = triangleArea(point3_, point4_, intersection);
+    const point_t center = getCenter(point1_, point2_, point3_, point4_);
+    const double area1 = triangleArea(point1_, point2_, center);
+    const double area2 = triangleArea(point3_, point4_, center);
     return area1 + area2;
 }
 
@@ -50,7 +57,7 @@ rectangle_t Complexquad::getFrameRect() const {
 }
 
 void Complexquad::move(const point_t& point) {
-    const point_t center = getIntersection(point1_, point2_, point3_, point4_);
+    const point_t center = getCenter(point1_, point2_, point3_, point4_);
     move(point.x - center.x, point.y - center.y);
 }
 
@@ -69,7 +76,8 @@ void Complexquad::scale(double factor) {
     if (factor <= 0.0) {
         throw std::invalid_argument("Scale factor must be positive");
     }
-    const point_t center = getIntersection(point1_, point2_, point3_, point4_);
+
+    const point_t center = getCenter(point1_, point2_, point3_, point4_);
     point1_.x = center.x + (point1_.x - center.x) * factor;
     point1_.y = center.y + (point1_.y - center.y) * factor;
     point2_.x = center.x + (point2_.x - center.x) * factor;
@@ -80,5 +88,3 @@ void Complexquad::scale(double factor) {
     point4_.y = center.y + (point4_.y - center.y) * factor;
 }
 }
-
-
