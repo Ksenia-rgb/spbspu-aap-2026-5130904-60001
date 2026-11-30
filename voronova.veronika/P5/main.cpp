@@ -7,7 +7,8 @@
 #include "shape.hpp"
 #include "triangle.hpp"
 
-namespace voronova {
+namespace voronova
+{
   static void printFrame(const rectangle_t &frame)
   {
     std::cout << "width = " << frame.width << ", height = " << frame.height;
@@ -21,7 +22,8 @@ namespace voronova {
     double min_y = shapes[0]->getFrameRect().pos.y - shapes[0]->getFrameRect().height / 2;
     double max_y = shapes[0]->getFrameRect().pos.y + shapes[0]->getFrameRect().height / 2;
 
-    for (size_t i = 1; i < size; ++i) {
+    for (size_t i = 1; i < size; ++i)
+    {
       const rectangle_t frame = shapes[i]->getFrameRect();
 
       min_x = std::min(min_x, frame.pos.x - frame.width / 2);
@@ -39,7 +41,8 @@ namespace voronova {
   {
     double total_area = 0;
 
-    for (size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < size; ++i)
+    {
       const double area = shapes[i]->getArea();
       total_area += area;
 
@@ -54,7 +57,8 @@ namespace voronova {
 
   static void scaleShapes(Shape **shapes, size_t size, const point_t &point, double k)
   {
-    for (size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < size; ++i)
+    {
       const point_t before = shapes[i]->getFrameRect().pos;
 
       shapes[i]->move(point);
@@ -91,17 +95,21 @@ int main()
   std::cout << "Before scaling:\n";
   printShapes(shapes, shapesCount);
 
-  if (!std::cin) {
+  if (!std::cin)
+  {
     std::cerr << "Error: invalid input\n";
-    for (size_t i = 0; i < shapesCount; ++i) {
+    for (size_t i = 0; i < shapesCount; ++i)
+    {
       delete shapes[i];
     }
     return 1;
   }
 
-  if (k <= 0) {
+  if (k <= 0)
+  {
     std::cerr << "Error: scale coefficient must be positive\n";
-    for (size_t i = 0; i < shapesCount; ++i) {
+    for (size_t i = 0; i < shapesCount; ++i)
+    {
       delete shapes[i];
     }
     return 1;
@@ -112,7 +120,8 @@ int main()
   std::cout << "After scaling:\n";
   printShapes(shapes, shapesCount);
 
-  for (size_t i = 0; i < shapesCount; ++i) {
+  for (size_t i = 0; i < shapesCount; ++i)
+  {
     delete shapes[i];
   }
 

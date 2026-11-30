@@ -3,7 +3,8 @@
 
 #include "shape.hpp"
 
-namespace voronova {
+namespace voronova
+{
   class Rectangle: public Shape
   {
   public:
