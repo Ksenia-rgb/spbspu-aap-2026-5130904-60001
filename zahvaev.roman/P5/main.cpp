@@ -26,9 +26,9 @@ namespace
   void printFrameRect(const zakhvaev::rectangle_t& rect)
   {
     std::cout << "width: " << rect.width
-              << ", height: " << rect.height
-              << ", center: (" << rect.pos.x
-              << ", " << rect.pos.y << ")\n";
+          << ", height: " << rect.height
+          << ", center: (" << rect.pos.x
+          << ", " << rect.pos.y << ")\n";
   }
 
   void printShapesInfo(zakhvaev::Shape* const* shapes, std::size_t count)
@@ -133,42 +133,6 @@ int main(int argc, char* argv[])
   zakhvaev::Shape* shapes[shape_count] = {};
   try
   {
-    std::string point_x;
-    std::string point_y;
-    std::string scale_factor;
-    if (argc == 1)
-    {
-      if (!(std::cin >> point_x >> point_y >> scale_factor))
-      {
-        throw std::invalid_argument("Expected point coordinates and scale factor");
-      }
-      std::string extra;
-      if (std::cin >> extra)
-      {
-        throw std::invalid_argument("Expected exactly three arguments");
-      }
-    }
-    else if (argc == 4)
-    {
-      point_x = argv[1];
-      point_y = argv[2];
-      scale_factor = argv[3];
-    }
-    else
-    {
-      throw std::invalid_argument("Expected point coordinates and scale factor");
-    }
-
-    const zakhvaev::point_t point = {
-      parseArgument(point_x.c_str()),
-      parseArgument(point_y.c_str())
-    };
-    const double factor = parseArgument(scale_factor.c_str());
-    if (!(factor > 0.0))
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
-
     const double rectangle_width = 2.0;
     const double rectangle_height = 3.0;
     const double second_rectangle_width = 4.0;
@@ -205,6 +169,42 @@ int main(int argc, char* argv[])
     printShapesInfo(shapes, shape_count);
     std::cout << "Combined frame rectangle: ";
     printFrameRect(getCombinedFrameRect(shapes, shape_count));
+
+    std::string point_x;
+    std::string point_y;
+    std::string scale_factor;
+    if (argc == 1)
+    {
+      if (!(std::cin >> point_x >> point_y >> scale_factor))
+      {
+        throw std::invalid_argument("Expected point coordinates and scale factor");
+      }
+      std::string extra;
+      if (std::cin >> extra)
+      {
+        throw std::invalid_argument("Expected exactly three arguments");
+      }
+    }
+    else if (argc == 4)
+    {
+      point_x = argv[1];
+      point_y = argv[2];
+      scale_factor = argv[3];
+    }
+    else
+    {
+      throw std::invalid_argument("Expected point coordinates and scale factor");
+    }
+
+    const zakhvaev::point_t point = {
+      parseArgument(point_x.c_str()),
+      parseArgument(point_y.c_str())
+    };
+    const double factor = parseArgument(scale_factor.c_str());
+    if (!(factor > 0.0))
+    {
+      throw std::invalid_argument("Scale factor must be positive");
+    }
 
     scaleShapes(shapes, shape_count, point, factor);
 
