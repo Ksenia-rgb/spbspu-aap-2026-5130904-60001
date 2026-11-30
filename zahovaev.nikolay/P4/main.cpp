@@ -1,85 +1,83 @@
-#include <iostream>
-#include <climits>
 #include "words.hpp"
 
 namespace zahovaev {
-void uniTwo(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
-{
-	size_t min_size = size1;
-	size_t max_size = size2;
-	const char* max_str = str2;
-	if (size1 > size2) {
-		min_size = size2;
-		max_size = size1;
-		max_str = str1;
-	}
-	size_t j = 0;
-	size_t i = 0;
-	for (; i < min_size; i++) {
-		buff[j++] = str1[i];
-		buff[j++] = str2[i];
-	}
-	for (; i < max_size; i++) {
-		buff[j++] = max_str[i];
-	}
-}
+  void uniTwo(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
+  {
+    size_t min_size = size1;
+    size_t max_size = size2;
+    const char* max_str = str2;
+    if (size1 > size2) {
+      min_size = size2;
+      max_size = size1;
+      max_str = str1;
+    }
+    size_t j = 0;
+    size_t i = 0;
+    for (; i < min_size; i++) {
+      buff[j++] = str1[i];
+      buff[j++] = str2[i];
+    }
+    for (; i < max_size; i++) {
+      buff[j++] = max_str[i];
+    }
+  }
 
-size_t countDigits(const char* str, const size_t size) noexcept
-{
-	size_t cnt = 0;
-	for (size_t i = 0; i < size; i++) {
-		if (std::isdigit(static_cast<unsigned char>(str[i]))) {
-			cnt++;
-		}
-	}
-	return cnt;
-}
+  size_t countDigits(const char* str, const size_t size) noexcept
+  {
+    size_t cnt = 0;
+    for (size_t i = 0; i < size; i++) {
+      if (std::isdigit(static_cast< unsigned char >(str[i]))) {
+        cnt++;
+      }
+    }
+    return cnt;
+  }
 
-size_t digitsFromWords(const char* str, const size_t size, char* buff) noexcept
-{
-	size_t cnt = 0;
-	for (size_t i = 0; i < size; i++) {
-		if (std::isdigit(static_cast<unsigned char>(str[i]))) {
-			buff[cnt++] = str[i];
-		}
-	}
-	return cnt;
-}
+  size_t digitsFromWords(const char* str, const size_t size, char* buff) noexcept
+  {
+    size_t cnt = 0;
+    for (size_t i = 0; i < size; i++) {
+      if (std::isdigit(static_cast< unsigned char >(str[i]))) {
+        buff[cnt++] = str[i];
+      }
+    }
+    return cnt;
+  }
 
-void dgtSnd(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
-{
-	size_t count_digits = digitsFromWords(str2, size2, buff);
-	for (size_t i = count_digits + size1; i >size1; i--) {
-		buff[i-1] = buff[count_digits + size1 - i];
-	}
-	uniTwo(str1, size1, buff, count_digits, buff);
-}
+  void dgtSnd(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
+  {
+    size_t count_digits = digitsFromWords(str2, size2, buff);
+    for (size_t i = count_digits + size1; i > size1; i--) {
+      buff[i - 1] = buff[count_digits + size1 - i];
+    }
+    uniTwo(str1, size1, buff, count_digits, buff);
+  }
 }
 
 int main()
 {
   try {
     char el = '0';
-    zahovaev::words first_words;
-    const zahovaev::words second_words("abvgd ef123", 11);
+    zahovaev::Words first_words;
+    const zahovaev::Words second_words("abvgd ef123", 11);
     while (std::cin >> std::noskipws >> el && el != '\n') {
       first_words.add(el);
     }
     if (!std::cin) {
       std::cerr << "What do you do with my stdin((";
     }
-    if (first_words.getCon() > ULONG_MAX - second_words.getCon()) {
+    if (first_words.getCon() > std::numeric_limits< size_t >::max() - second_words.getCon()) {
       std::cerr << "Overflow\n";
       return 1;
     }
-    zahovaev::words third_words(first_words.getCon() + second_words.getCon(), '0');
+    zahovaev::Words third_words(first_words.getCon() + second_words.getCon(), '0');
     zahovaev::uniTwo(
         first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
     for (size_t i = 0; i < third_words.getCon(); i++) {
       std::cout << third_words.getChar(i);
     }
     std::cout << "\n";
-    zahovaev::words fourst_words(
+    zahovaev::Words fourst_words(
         first_words.getCon() + zahovaev::countDigits(second_words.getStr(), second_words.getCon()), '0');
     zahovaev::dgtSnd(first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(),
         fourst_words.getStr());
