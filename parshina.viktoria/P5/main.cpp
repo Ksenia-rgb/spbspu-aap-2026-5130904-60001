@@ -8,6 +8,8 @@ namespace parshina
   void clearShapes(Shape ** shapes, size_t count);
   rectangle_t getTotalFrameRect(Shape * const * shapes, size_t count);
   void printFrameRect(const rectangle_t & frame);
+  void printShapes(Shape * const * shapes, size_t count);
+  void scaleShapes(Shape ** shapes, size_t count, const point_t & point, double coef);
 }
 
 void parshina::clearShapes(Shape ** shapes, size_t count)
@@ -53,6 +55,39 @@ parshina::rectangle_t parshina::getTotalFrameRect(Shape * const * shapes, size_t
     top - bottom,
     {(left + right) / 2.0, (bottom + top) / 2.0}
   };
+}
+
+void parshina::printShapes(Shape * const * shapes, size_t count)
+{
+  double total_area = 0.0;
+
+  for (size_t i = 0; i < count; ++i)
+  {
+    const double area = shapes[i]->getArea();
+    std::cout << "Shape " << i + 1 << ", area: " << area << '\n';
+    printFrameRect(shapes[i]->getFrameRect());
+    total_area += area;
+  }
+
+  std::cout << "Total area: " << total_area << '\n';
+  std::cout << "Total frame: ";
+  printFrameRect(getTotalFrameRect(shapes, count));
+}
+
+void parshina::scaleShapes(Shape ** shapes, size_t count,
+    const point_t & point, double coef)
+{
+  for (size_t i = 0; i < count; ++i)
+  {
+    const rectangle_t before = shapes[i]->getFrameRect();
+    shapes[i]->scale(coef);
+    const rectangle_t after = shapes[i]->getFrameRect();
+
+    const double center_x = point.x + (before.pos.x - point.x) * coef;
+    const double center_y = point.y + (before.pos.y - point.y) * coef;
+
+    shapes[i]->move(center_x - after.pos.x, center_y - after.pos.y);
+  }
 }
 
 int main()
