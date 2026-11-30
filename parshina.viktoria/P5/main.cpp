@@ -38,12 +38,13 @@ void parshina::printFrameRect(const rectangle_t & frame)
 
 parshina::rectangle_t parshina::getTotalFrameRect(Shape * const * shapes, size_t count)
 {
+  const double divisior = 2.0;
   const rectangle_t first = shapes[0]->getFrameRect();
 
-  double left = first.pos.x - first.width / 2.0;
-  double right = first.pos.x + first.width / 2.0;
-  double bottom = first.pos.y - first.height / 2.0;
-  double top = first.pos.y + first.height / 2.0;
+  double left = first.pos.x - first.width / divisior;
+  double right = first.pos.x + first.width / divisior;
+  double bottom = first.pos.y - first.height / divisior;
+  double top = first.pos.y + first.height / divisior;
 
   for (size_t i = 1; i < count; ++i)
   {
@@ -98,14 +99,21 @@ void parshina::scaleShapes(Shape ** shapes, size_t count,
 int main()
 {
   const size_t count = 3;
+  const double rectangle_width = 4.0;
+  const double rectangle_height = 2.0;
+  const double rectangle_center_y = 2.0;
+  const double xquare_center_x = -2.0;
+  const double xquare_diagonal = 4.0;
+  const double triangle_vertex_x = 4.0;
+  const double triangle_vertex_y = 3.0;
   parshina::Shape ** shapes = nullptr;
 
   try
   {
     shapes = new parshina::Shape *[count]{};
-    shapes[0] = new parshina::Rectangle({4.0, 2.0, {1.0, 2.0}});
-    shapes[1] = new parshina::Xquare({-2.0, 1.0}, 4.0);
-    shapes[2] = new parshina::Triangle({0.0, 0.0}, {4.0, 0.0}, {1.0, 3.0});
+    shapes[0] = new parshina::Rectangle({rectangle_width, rectangle_height, {1.0, rectangle_center_y}});
+    shapes[1] = new parshina::Xquare({xquare_center_x, 1.0}, xquare_diagonal);
+    shapes[2] = new parshina::Triangle({0.0, 0.0}, {triangle_vertex_x, 0.0}, {1.0, triangle_vertex_y});
 
     std::cout << "Before scaling:\n";
     parshina::printShapes(shapes, count);

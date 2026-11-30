@@ -1,5 +1,5 @@
-#ifndef PARSHINA_P5_XQUARE_HPP
-#define PARSHINA_P5_XQUARE_HPP
+#ifndef XQUARE_HPP
+#define XQUARE_HPP
 
 #include "shape.hpp"
 

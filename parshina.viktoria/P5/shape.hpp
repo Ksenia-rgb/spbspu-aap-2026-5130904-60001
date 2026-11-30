@@ -1,5 +1,5 @@
-#ifndef PARSHINA_P5_SHAPE_HPP
-#define PARSHINA_P5_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "base-types.hpp"
 

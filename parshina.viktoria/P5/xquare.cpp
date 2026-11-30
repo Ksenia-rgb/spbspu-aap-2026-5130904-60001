@@ -13,7 +13,8 @@ parshina::Xquare::Xquare(const point_t & pos, double diagonal):
 
 double parshina::Xquare::getArea() const
 {
-  return diagonal_ * diagonal_ / 2.0;
+  const double area_divisior = 2.0;
+  return diagonal_ * diagonal_ / area_divisior;
 }
 
 parshina::rectangle_t parshina::Xquare::getFrameRect() const

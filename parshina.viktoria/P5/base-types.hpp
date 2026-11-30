@@ -1,5 +1,5 @@
-#ifndef PARSHINA_P5_BASE_TYPES_HPP
-#define PARSHINA_P5_BASE_TYPES_HPP
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 
 namespace parshina
 {

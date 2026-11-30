@@ -1,5 +1,5 @@
-#ifndef PARSHINA_P5_RECTANGLE_HPP
-#define PARSHINA_P5_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
