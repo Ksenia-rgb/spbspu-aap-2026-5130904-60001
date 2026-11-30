@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 namespace
 {
@@ -44,10 +45,8 @@ namespace
     std::cout << "Total area: " << total_area << '\n';
   }
 
-  zakhvaev::rectangle_t getCombinedFrameRect(
-    zakhvaev::Shape* const* shapes,
-    std::size_t count
-  )
+  zakhvaev::rectangle_t getCombinedFrameRect(zakhvaev::Shape* const* shapes,
+    std::size_t count)
   {
     if (count == 0)
     {
@@ -93,12 +92,8 @@ namespace
     };
   }
 
-  void scaleShapes(
-    zakhvaev::Shape* const* shapes,
-    std::size_t count,
-    const zakhvaev::point_t& point,
-    double factor
-  )
+  void scaleShapes(zakhvaev::Shape* const* shapes, std::size_t count,
+    const zakhvaev::point_t& point, double factor)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
@@ -138,13 +133,37 @@ int main(int argc, char* argv[])
   zakhvaev::Shape* shapes[shape_count] = {};
   try
   {
-    if (argc != 4)
+    std::string point_x;
+    std::string point_y;
+    std::string scale_factor;
+    if (argc == 1)
     {
-      throw std::invalid_argument("Usage: p5 <point_x> <point_y> <scale_factor>");
+      if (!(std::cin >> point_x >> point_y >> scale_factor))
+      {
+        throw std::invalid_argument("Expected point coordinates and scale factor");
+      }
+      std::string extra;
+      if (std::cin >> extra)
+      {
+        throw std::invalid_argument("Expected exactly three arguments");
+      }
+    }
+    else if (argc == 4)
+    {
+      point_x = argv[1];
+      point_y = argv[2];
+      scale_factor = argv[3];
+    }
+    else
+    {
+      throw std::invalid_argument("Expected point coordinates and scale factor");
     }
 
-    const zakhvaev::point_t point = {parseArgument(argv[1]), parseArgument(argv[2])};
-    const double factor = parseArgument(argv[3]);
+    const zakhvaev::point_t point = {
+      parseArgument(point_x.c_str()),
+      parseArgument(point_y.c_str())
+    };
+    const double factor = parseArgument(scale_factor.c_str());
     if (!(factor > 0.0))
     {
       throw std::invalid_argument("Scale factor must be positive");
