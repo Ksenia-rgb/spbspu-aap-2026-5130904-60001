@@ -17,12 +17,14 @@ namespace voronova {
 
   static rectangle_t getTotalFrame(Shape **shapes, std::size_t size)
   {
+    rectangle_t first = shapes[0]->getFrameRect();
+
     double minX = shapes[0]->getFrameRect().pos.x - shapes[0]->getFrameRect().width / 2;
     double maxX = shapes[0]->getFrameRect().pos.x + shapes[0]->getFrameRect().width / 2;
     double minY = shapes[0]->getFrameRect().pos.y - shapes[0]->getFrameRect().height / 2;
     double maxY = shapes[0]->getFrameRect().pos.y + shapes[0]->getFrameRect().height / 2;
 
-    for (std::size_t i = 1; i < size; ++i) {
+    for (size_t i = 1; i < size; ++i) {
       rectangle_t frame = shapes[i]->getFrameRect();
 
       minX = std::min(minX, frame.pos.x - frame.width / 2);
@@ -40,7 +42,7 @@ namespace voronova {
   {
     double totalArea = 0;
 
-    for (std::size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < size; ++i) {
       double area = shapes[i]->getArea();
       totalArea += area;
 
@@ -56,7 +58,7 @@ namespace voronova {
   static void scaleShapes(Shape **shapes, std::size_t size,
       const point_t &point, double k)
   {
-    for (std::size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < size; ++i) {
       point_t before = shapes[i]->getFrameRect().pos;
 
       shapes[i]->move(point);
@@ -74,7 +76,7 @@ int main()
 {
   using namespace voronova;
 
-  const std::size_t shapesCount = 3;
+  const size_t shapesCount = 3;
 
   Shape *shapes[shapesCount] = {
     new Rectangle(point_t{0, 0}, 4, 3),
@@ -87,6 +89,9 @@ int main()
 
   std::cin >> point.x >> point.y >> k;
 
+  std::cout << "Before scaling:\n";
+  printShapes(shapes, shapesCount);
+
   if (!std::cin) {
     std::cerr << "Error: invalid input\n";
     for (std::size_t i = 0; i < shapesCount; ++i) {
@@ -97,21 +102,18 @@ int main()
 
   if (k <= 0) {
     std::cerr << "Error: scale coefficient must be positive\n";
-    for (std::size_t i = 0; i < shapesCount; ++i) {
+    for (size_t i = 0; i < shapesCount; ++i) {
       delete shapes[i];
     }
     return 1;
   }
-
-  std::cout << "Before scaling:\n";
-  printShapes(shapes, shapesCount);
 
   scaleShapes(shapes, shapesCount, point, k);
 
   std::cout << "After scaling:\n";
   printShapes(shapes, shapesCount);
 
-  for (std::size_t i = 0; i < shapesCount; ++i) {
+  for (size_t i = 0; i < shapesCount; ++i) {
     delete shapes[i];
   }
 
