@@ -17,8 +17,7 @@ parshina::Triangle::Triangle(const point_t & a, const point_t & b, const point_t
 
 double parshina::Triangle::getArea() const
 {
-  const double area = (b_.x - a_.x) * (c_.y - a_.y)
-      - (c_.x - a_.x) * (b_.y - a_.y);
+  const double area = (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);
   const double area_divisior = 2.0;
 
   if (area < 0.0)
@@ -37,20 +36,13 @@ parshina::rectangle_t parshina::Triangle::getFrameRect() const
   const double max_y = std::max(a_.y, std::max(b_.y, c_.y));
   const double divisior = 2.0;
 
-  return {
-    max_x - min_x,
-    max_y - min_y,
-    {(min_x + max_x) / divisior, (min_y + max_y) / divisior}
-  };
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / divisior, (min_y + max_y) / divisior}};
 }
 
 parshina::point_t parshina::Triangle::getCenter() const
 {
   const double vertex_count = 3.0;
-  return {
-    (a_.x + b_.x + c_.x) / vertex_count,
-    (a_.y + b_.y + c_.y) /vertex_count
-  };
+  return {(a_.x + b_.x + c_.x) / vertex_count, (a_.y + b_.y + c_.y) / vertex_count};
 }
 
 void parshina::Triangle::move(const point_t & pos)

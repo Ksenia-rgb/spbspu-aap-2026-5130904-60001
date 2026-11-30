@@ -10,14 +10,14 @@
 
 namespace parshina
 {
-  void clearShapes(Shape ** shapes, size_t count);
-  rectangle_t getTotalFrameRect(Shape * const * shapes, size_t count);
-  void printFrameRect(const rectangle_t & frame);
-  void printShapes(Shape * const * shapes, size_t count);
-  void scaleShapes(Shape ** shapes, size_t count, const point_t & point, double coef);
+  void clearShapes(Shape **shapes, size_t count);
+  rectangle_t getTotalFrameRect(Shape *const *shapes, size_t count);
+  void printFrameRect(const rectangle_t &frame);
+  void printShapes(Shape *const *shapes, size_t count);
+  void scaleShapes(Shape **shapes, size_t count, const point_t &point, double coef);
 }
 
-void parshina::clearShapes(Shape ** shapes, size_t count)
+void parshina::clearShapes(Shape **shapes, size_t count)
 {
   if (shapes != nullptr)
   {
@@ -30,13 +30,14 @@ void parshina::clearShapes(Shape ** shapes, size_t count)
   delete[] shapes;
 }
 
-void parshina::printFrameRect(const rectangle_t & frame)
+void parshina::printFrameRect(const rectangle_t &frame)
 {
-  std::cout << "width: " << frame.width << ", height: " << frame.height
-      << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+  std::cout << "width: " << frame.width;
+  std::cout << ", height: " << frame.height;
+  std::cout << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
 }
 
-parshina::rectangle_t parshina::getTotalFrameRect(Shape * const * shapes, size_t count)
+parshina::rectangle_t parshina::getTotalFrameRect(Shape *const *shapes, size_t count)
 {
   const double divisior = 2.0;
   const rectangle_t first = shapes[0]->getFrameRect();
@@ -50,20 +51,16 @@ parshina::rectangle_t parshina::getTotalFrameRect(Shape * const * shapes, size_t
   {
     const rectangle_t frame = shapes[i]->getFrameRect();
 
-    left = std::min(left, frame.pos.x - frame.width / 2.0);
-    right = std::max(right, frame.pos.x + frame.width / 2.0);
-    bottom = std::min(bottom, frame.pos.y - frame.height / 2.0);
-    top = std::max(top, frame.pos.y + frame.height / 2.0);
+    left = std::min(left, frame.pos.x - frame.width / divisior);
+    right = std::max(right, frame.pos.x + frame.width / divisior);
+    bottom = std::min(bottom, frame.pos.y - frame.height / divisior);
+    top = std::max(top, frame.pos.y + frame.height / divisior);
   }
 
-  return {
-    right - left,
-    top - bottom,
-    {(left + right) / 2.0, (bottom + top) / 2.0}
-  };
+  return {right - left, top - bottom, {(left + right) / divisior, (bottom + top) / divisior}};
 }
 
-void parshina::printShapes(Shape * const * shapes, size_t count)
+void parshina::printShapes(Shape *const *shapes, size_t count)
 {
   double total_area = 0.0;
 
@@ -80,8 +77,7 @@ void parshina::printShapes(Shape * const * shapes, size_t count)
   printFrameRect(getTotalFrameRect(shapes, count));
 }
 
-void parshina::scaleShapes(Shape ** shapes, size_t count,
-    const point_t & point, double coef)
+void parshina::scaleShapes(Shape **shapes, size_t count, const point_t &point, double coef)
 {
   for (size_t i = 0; i < count; ++i)
   {
@@ -106,11 +102,11 @@ int main()
   const double xquare_diagonal = 4.0;
   const double triangle_vertex_x = 4.0;
   const double triangle_vertex_y = 3.0;
-  parshina::Shape ** shapes = nullptr;
+  parshina::Shape **shapes = nullptr;
 
   try
   {
-    shapes = new parshina::Shape *[count]{};
+    shapes = new parshina::Shape *[count]();
     shapes[0] = new parshina::Rectangle({rectangle_width, rectangle_height, {1.0, rectangle_center_y}});
     shapes[1] = new parshina::Xquare({xquare_center_x, 1.0}, xquare_diagonal);
     shapes[2] = new parshina::Triangle({0.0, 0.0}, {triangle_vertex_x, 0.0}, {1.0, triangle_vertex_y});
@@ -145,13 +141,13 @@ int main()
       return 2;
     }
   }
-  catch (const std::invalid_argument & e)
+  catch (const std::invalid_argument &e)
   {
     std::cerr << e.what() << '\n';
     parshina::clearShapes(shapes, count);
     return 1;
   }
-  catch (const std::exception & e)
+  catch (const std::exception &e)
   {
     std::cerr << e.what() << '\n';
     parshina::clearShapes(shapes, count);
