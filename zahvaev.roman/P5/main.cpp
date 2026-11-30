@@ -3,26 +3,18 @@
 
 #include <cmath>
 #include <cstddef>
-#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 
-namespace {
-  double parseDouble(const char* text, const char* argumentName)
-  {
-    char* end = nullptr;
-    const double value = std::strtod(text, &end);
-
-    if (end == text || *end != '\0' || !std::isfinite(value)) {
-      throw std::invalid_argument(argumentName);
-    }
-
-    return value;
-  }
+namespace
+{
+  constexpr double half = 0.5;
+  constexpr std::size_t shape_count = 4;
 
   void deleteShapes(zakhvaev::Shape** shapes, std::size_t count)
   {
-    for (std::size_t i = 0; i < count; ++i) {
+    for (std::size_t i = 0; i < count; ++i)
+    {
       delete shapes[i];
       shapes[i] = nullptr;
     }
@@ -31,66 +23,68 @@ namespace {
   void printFrameRect(const zakhvaev::rectangle_t& rect)
   {
     std::cout << "width: " << rect.width
-              << ", height: " << rect.height
-              << ", center: (" << rect.pos.x
-              << ", " << rect.pos.y << ")\n";
+      << ", height: " << rect.height
+      << ", center: (" << rect.pos.x
+      << ", " << rect.pos.y << ")\n";
   }
 
   void printShapesInfo(zakhvaev::Shape* const* shapes, std::size_t count)
   {
-    double totalArea = 0.0;
-
-    for (std::size_t i = 0; i < count; ++i) {
-      std::cout << "Shape " << i + 1 << ":\n";
+    double total_area = 0.0;
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      std::cout << "Shape " << (i + 1) << ":\n";
       std::cout << "Area: " << shapes[i]->getArea() << '\n';
       std::cout << "Frame rectangle: ";
       printFrameRect(shapes[i]->getFrameRect());
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
     }
-
-    std::cout << "Total area: " << totalArea << '\n';
+    std::cout << "Total area: " << total_area << '\n';
   }
 
-  zakhvaev::rectangle_t getCombinedFrameRect(
-    zakhvaev::Shape* const* shapes,
-    std::size_t count
-  )
+  zakhvaev::rectangle_t getCombinedFrameRect(zakhvaev::Shape* const* shapes, std::size_t count)
   {
-    if (count == 0) {
+    if (count == 0)
+    {
       throw std::invalid_argument("No shapes");
     }
 
     const zakhvaev::rectangle_t first = shapes[0]->getFrameRect();
-    double minX = first.pos.x - first.width / 2.0;
-    double maxX = first.pos.x + first.width / 2.0;
-    double minY = first.pos.y - first.height / 2.0;
-    double maxY = first.pos.y + first.height / 2.0;
+    double min_x = first.pos.x - (first.width * half);
+    double max_x = first.pos.x + (first.width * half);
+    double min_y = first.pos.y - (first.height * half);
+    double max_y = first.pos.y + (first.height * half);
 
-    for (std::size_t i = 1; i < count; ++i) {
+    for (std::size_t i = 1; i < count; ++i)
+    {
       const zakhvaev::rectangle_t frame = shapes[i]->getFrameRect();
-      const double left = frame.pos.x - frame.width / 2.0;
-      const double right = frame.pos.x + frame.width / 2.0;
-      const double bottom = frame.pos.y - frame.height / 2.0;
-      const double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - (frame.width * half);
+      const double right = frame.pos.x + (frame.width * half);
+      const double bottom = frame.pos.y - (frame.height * half);
+      const double top = frame.pos.y + (frame.height * half);
 
-      if (left < minX) {
-        minX = left;
+      if (left < min_x)
+      {
+        min_x = left;
       }
-      if (right > maxX) {
-        maxX = right;
+      if (right > max_x)
+      {
+        max_x = right;
       }
-      if (bottom < minY) {
-        minY = bottom;
+      if (bottom < min_y)
+      {
+        min_y = bottom;
       }
-      if (top > maxY) {
-        maxY = top;
+      if (top > max_y)
+      {
+        max_y = top;
       }
     }
 
     return {
-      maxX - minX,
-      maxY - minY,
-      {(minX + maxX) / 2.0, (minY + maxY) / 2.0}
+      max_x - min_x,
+      max_y - min_y,
+      {(min_x + max_x) * half, (min_y + max_y) * half}
     };
   }
 
@@ -101,80 +95,81 @@ namespace {
     double factor
   )
   {
-    for (std::size_t i = 0; i < count; ++i) {
-      const zakhvaev::rectangle_t frameBefore = shapes[i]->getFrameRect();
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      const zakhvaev::rectangle_t frame_before = shapes[i]->getFrameRect();
       shapes[i]->move(zakhvaev::point_t{0.0, 0.0});
-      const zakhvaev::rectangle_t frameAfter = shapes[i]->getFrameRect();
+      const zakhvaev::rectangle_t frame_after = shapes[i]->getFrameRect();
 
-      const zakhvaev::point_t oldCenter = {
-        frameBefore.pos.x - frameAfter.pos.x,
-        frameBefore.pos.y - frameAfter.pos.y
+      const zakhvaev::point_t old_center = {
+        frame_before.pos.x - frame_after.pos.x,
+        frame_before.pos.y - frame_after.pos.y
       };
-
-      const zakhvaev::point_t newCenter = {
-        point.x + factor * (oldCenter.x - point.x),
-        point.y + factor * (oldCenter.y - point.y)
+      const zakhvaev::point_t new_center = {
+        point.x + (factor * (old_center.x - point.x)),
+        point.y + (factor * (old_center.y - point.y))
       };
 
       shapes[i]->scale(factor);
-      shapes[i]->move(newCenter);
+      shapes[i]->move(new_center);
     }
   }
 }
 
-int main(int argc, char* argv[])
+int main()
 {
-  constexpr std::size_t shapeCount = 4;
-  zakhvaev::Shape* shapes[shapeCount] = {};
+  zakhvaev::Shape* shapes[shape_count] = {};
+  try
+  {
+    const double rectangle_width = 2.0;
+    const double rectangle_height = 3.0;
+    const double second_rectangle_width = 4.0;
+    const double rectangle_offset = 4.0;
+    const double quad_x = 2.0;
+    const double quad_y = 1.0;
+    const double large_quad_x = 3.0;
+    const double large_quad_y = 2.0;
 
-  if (argc != 4) {
-    std::cerr << "Usage: p5 <point_x> <point_y> <scale_factor>\n";
-    return 1;
-  }
-
-  try {
-    const zakhvaev::point_t point = {
-      parseDouble(argv[1], "Invalid x coordinate"),
-      parseDouble(argv[2], "Invalid y coordinate")
-    };
-    const double factor = parseDouble(argv[3], "Invalid scale factor");
-
-    if (!(factor > 0.0)) {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
-
-    shapes[0] = new zakhvaev::Rectangle(2.0, 3.0, {-4.0, 0.0});
-    shapes[1] = new zakhvaev::Rectangle(4.0, 2.0, {4.0, 0.0});
+    shapes[0] = new zakhvaev::Rectangle(
+      rectangle_width, rectangle_height, {-rectangle_offset, 0.0}
+    );
+    shapes[1] = new zakhvaev::Rectangle(
+      second_rectangle_width, rectangle_width, {rectangle_offset, 0.0}
+    );
     shapes[2] = new zakhvaev::Complexquad(
-      {-2.0, -1.0},
-      {-2.0, 1.0},
-      {2.0, -1.0},
-      {2.0, 1.0}
+      {-quad_x, -quad_y}, {-quad_x, quad_y}, {quad_x, -quad_y}, {quad_x, quad_y}
     );
     shapes[3] = new zakhvaev::Complexquad(
-      {-3.0, -2.0},
-      {-3.0, 2.0},
-      {3.0, -2.0},
-      {3.0, 2.0}
+      {-large_quad_x, -large_quad_y}, {-large_quad_x, large_quad_y},
+      {large_quad_x, -large_quad_y}, {large_quad_x, large_quad_y}
     );
 
-    std::cout << "Before scaling:\n";
-    printShapesInfo(shapes, shapeCount);
+    std::cout << "Shapes before scaling:\n";
+    printShapesInfo(shapes, shape_count);
     std::cout << "Combined frame rectangle: ";
-    printFrameRect(getCombinedFrameRect(shapes, shapeCount));
+    printFrameRect(getCombinedFrameRect(shapes, shape_count));
 
-    scaleShapes(shapes, shapeCount, point, factor);
+    zakhvaev::point_t point = {};
+    double factor = 0.0;
+    if (!(std::cin >> point.x >> point.y >> factor)
+      || !std::isfinite(point.x) || !std::isfinite(point.y)
+      || !std::isfinite(factor) || !(factor > 0.0))
+    {
+      throw std::invalid_argument("Invalid input: expected finite x, y and positive scale factor");
+    }
 
-    std::cout << "\nAfter scaling:\n";
-    printShapesInfo(shapes, shapeCount);
+    scaleShapes(shapes, shape_count, point, factor);
+
+    std::cout << "\nShapes after scaling:\n";
+    printShapesInfo(shapes, shape_count);
     std::cout << "Combined frame rectangle: ";
-    printFrameRect(getCombinedFrameRect(shapes, shapeCount));
-
-    deleteShapes(shapes, shapeCount);
+    printFrameRect(getCombinedFrameRect(shapes, shape_count));
+    deleteShapes(shapes, shape_count);
   }
-  catch (const std::exception& error) {
+  catch (const std::exception& error)
+  {
     std::cerr << "Error: " << error.what() << '\n';
-    deleteShapes(shapes, shapeCount);
+    deleteShapes(shapes, shape_count);
     return 1;
   }
 
