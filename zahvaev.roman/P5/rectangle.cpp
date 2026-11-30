@@ -6,8 +6,9 @@
 zakhvaev::Rectangle::Rectangle(double width, double height, zakhvaev::point_t pos):
   rect_{width, height, pos}
 {
-  if (!std::isfinite(width) || !std::isfinite(height) || !(width > 0.0)
-      || !(height > 0.0))
+  const bool valid_width = std::isfinite(width) && width > 0.0;
+  const bool valid_height = std::isfinite(height) && height > 0.0;
+  if (!valid_width || !valid_height)
   {
     throw std::invalid_argument("Rectangle dimensions must be positive and finite");
   }

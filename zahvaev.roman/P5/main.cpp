@@ -93,10 +93,11 @@ namespace
       shapes[i]->move(zakhvaev::point_t{0.0, 0.0});
       const zakhvaev::rectangle_t frame_after = shapes[i]->getFrameRect();
 
-      const zakhvaev::point_t old_center = {frame_before.pos.x - frame_after.pos.x,
-          frame_before.pos.y - frame_after.pos.y};
-      const zakhvaev::point_t new_center = {point.x + (factor * (old_center.x - point.x)),
-          point.y + (factor * (old_center.y - point.y))};
+      const double old_x = frame_before.pos.x - frame_after.pos.x;
+      const double old_y = frame_before.pos.y - frame_after.pos.y;
+      const double new_x = point.x + (factor * (old_x - point.x));
+      const double new_y = point.y + (factor * (old_y - point.y));
+      const zakhvaev::point_t new_center = {new_x, new_y};
 
       shapes[i]->scale(factor);
       shapes[i]->move(new_center);
@@ -132,8 +133,7 @@ int main(int argc, char* argv[])
 
     shapes[0] = new zakhvaev::Rectangle(rectangle_width, rectangle_height, {-rectangle_offset, 0.0});
     shapes[1] = new zakhvaev::Rectangle(second_rectangle_width, rectangle_width, {rectangle_offset, 0.0});
-    shapes[2] = new zakhvaev::Complexquad(
-        {-quad_x, -quad_y}, {-quad_x, quad_y}, {quad_x, -quad_y}, {quad_x, quad_y});
+    shapes[2] = new zakhvaev::Complexquad({-quad_x, -quad_y}, {-quad_x, quad_y}, {quad_x, -quad_y}, {quad_x, quad_y});
     shapes[3] = new zakhvaev::Complexquad({-large_quad_x, -large_quad_y}, {-large_quad_x, large_quad_y},
         {large_quad_x, -large_quad_y}, {large_quad_x, large_quad_y});
 
