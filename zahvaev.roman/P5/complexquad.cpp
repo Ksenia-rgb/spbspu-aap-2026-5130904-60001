@@ -8,7 +8,7 @@ namespace {
 point_t getIntersection(const point_t& a, const point_t& b, const point_t& c, const point_t& d) {
     const double denominator = (a.x - b.x) * (c.y - d.y) - (a.y - b.y) * (c.x - d.x);
     if (std::abs(denominator) < 1e-10) {
-        throw std::invalid_argument("Complexquad sides do not have a unique intersection");
+        throw std::invalid_argument("Complexquad has no unique intersection");
     }
 
     const double det1 = a.x * b.y - a.y * b.x;
@@ -29,12 +29,12 @@ point_t getIntersection(const point_t& a, const point_t& b, const point_t& c, co
     return intersection;
 }
 
-double triangleArea(const point_t& a, const point_t& b, const point_t& c) {
-    return std::abs((a.x - c.x) * (b.y - c.y) - (b.x - c.x) * (a.y - c.y)) / 2.0;
-}
-
 point_t getCenter(const point_t& a, const point_t& b, const point_t& c, const point_t& d) {
     return getIntersection(b, c, d, a);
+}
+
+double triangleArea(const point_t& a, const point_t& b, const point_t& c) {
+    return std::abs((a.x - c.x) * (b.y - c.y) - (b.x - c.x) * (a.y - c.y)) / 2.0;
 }
 }
 
