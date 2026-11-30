@@ -4,10 +4,8 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace zhdaneev
-{
-  class Circle final: public Shape
-  {
+namespace zhdaneev {
+  class Circle final: public Shape {
   public:
     Circle(const point_t & center, double radius);
 

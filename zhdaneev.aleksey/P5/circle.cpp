@@ -4,14 +4,12 @@
 
 #include "constants.hpp"
 
-namespace zhdaneev
-{
+namespace zhdaneev {
   Circle::Circle(const point_t & center, double radius):
     center_(center),
     radius_(radius)
   {
-    if (!(radius > 0.0))
-    {
+    if (!(radius > 0.0)) {
       throw std::invalid_argument("circle radius must be positive");
     }
   }
@@ -39,8 +37,7 @@ namespace zhdaneev
 
   void Circle::scale(double factor)
   {
-    if (!(factor > 0.0))
-    {
+    if (!(factor > 0.0)) {
       throw std::invalid_argument("scale factor must be positive");
     }
     radius_ *= factor;

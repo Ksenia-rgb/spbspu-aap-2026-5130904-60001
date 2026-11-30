@@ -4,10 +4,8 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace zhdaneev
-{
-  class Rectangle final: public Shape
-  {
+namespace zhdaneev {
+  class Rectangle final: public Shape {
   public:
     Rectangle(const point_t & pos, double width, double height);
 

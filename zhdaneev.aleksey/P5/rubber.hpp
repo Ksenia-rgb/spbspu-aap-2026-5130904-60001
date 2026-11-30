@@ -4,13 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace zhdaneev
-{
-  class Rubber final: public Shape
-  {
+namespace zhdaneev {
+  class Rubber final: public Shape {
   public:
-    Rubber(const point_t & center, double innerRadius,
-      const point_t & outerCenter, double outerRadius);
+    Rubber(const point_t & center, double innerRadius, const point_t & outerCenter, double outerRadius);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;

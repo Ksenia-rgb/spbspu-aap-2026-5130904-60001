@@ -3,10 +3,8 @@
 
 #include "base-types.hpp"
 
-namespace zhdaneev
-{
-  class Shape
-  {
+namespace zhdaneev {
+  class Shape {
   public:
     virtual ~Shape() = default;
 

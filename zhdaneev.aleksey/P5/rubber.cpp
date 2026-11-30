@@ -5,26 +5,21 @@
 
 #include "constants.hpp"
 
-namespace zhdaneev
-{
-  Rubber::Rubber(const point_t & center, double innerRadius,
-    const point_t & outerCenter, double outerRadius):
+namespace zhdaneev {
+  Rubber::Rubber(const point_t & center, double innerRadius, const point_t & outerCenter, double outerRadius):
     center_(center),
     innerRadius_(innerRadius),
     outerCenter_(outerCenter),
     outerRadius_(outerRadius)
   {
-    if (!(innerRadius > 0.0) || !(outerRadius > innerRadius))
-    {
+    if (!(innerRadius > 0.0) || !(outerRadius > innerRadius)) {
       throw std::invalid_argument("rubber radii must satisfy 0 < inner < outer");
     }
     const double distance = std::hypot(center.x - outerCenter.x, center.y - outerCenter.y);
-    if (!(distance > 0.0))
-    {
+    if (!(distance > 0.0)) {
       throw std::invalid_argument("rubber circles must not be concentric");
     }
-    if (distance + innerRadius > outerRadius)
-    {
+    if (distance + innerRadius > outerRadius) {
       throw std::invalid_argument("rubber inner circle must lie inside outer circle");
     }
   }
@@ -54,8 +49,7 @@ namespace zhdaneev
 
   void Rubber::scale(double factor)
   {
-    if (!(factor > 0.0))
-    {
+    if (!(factor > 0.0)) {
       throw std::invalid_argument("scale factor must be positive");
     }
     innerRadius_ *= factor;
