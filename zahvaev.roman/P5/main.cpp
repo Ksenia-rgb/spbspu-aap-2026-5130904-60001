@@ -1,3 +1,4 @@
+// clang-format off
 #include "complexquad.hpp"
 #include "rectangle.hpp"
 

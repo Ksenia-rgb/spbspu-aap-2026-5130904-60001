@@ -1,3 +1,4 @@
+// clang-format off
 #include "rectangle.hpp"
 
 #include <cmath>

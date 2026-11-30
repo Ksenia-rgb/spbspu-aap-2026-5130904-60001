@@ -1,3 +1,4 @@
+// clang-format off
 #ifndef COMPLEXQUAD_HPP
 #define COMPLEXQUAD_HPP
 

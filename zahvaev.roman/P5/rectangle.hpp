@@ -1,3 +1,4 @@
+// clang-format off
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
