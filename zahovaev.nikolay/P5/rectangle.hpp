@@ -1,3 +1,5 @@
+#ifndef RECTANGLE_HPP_FILE
+#define RECTANGLE_HPP_FILE
 #include "Shape.hpp"
 
 class Rectangle : public Shape
@@ -13,5 +15,7 @@ public:
   void move(double x, double y) override;
   void scale(double k) override;
 private:
-  rectangle_t rectangle_;
+  rectangle_t rectangle;
 }
+
+#endif

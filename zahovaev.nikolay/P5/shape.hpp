@@ -1,3 +1,5 @@
+#ifndef SHAPE_HPP_FILE
+#define SHAPE_HPP_FILE
 #include "base-types.hpp"
 
 class Shape
@@ -9,3 +11,4 @@ public:
   virtual void moveFor(double x, double y) = 0;
   virtual void scale(double k) = 0;
 }
+#endif
