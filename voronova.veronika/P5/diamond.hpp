@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace voronova {
-  class Diamond: public Shape {
+namespace voronova
+{
+  class Diamond: public Shape
+  {
   public:
     Diamond(const point_t &pos, double horizontal, double vertical);
     double getArea() const override;
