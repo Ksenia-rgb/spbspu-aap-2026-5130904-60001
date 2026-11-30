@@ -1,10 +1,14 @@
 #include "concave.hpp"
-#include <cmath>
 #include <algorithm>
+#include <cmath>
+#include "base-types.hpp"
 
-double kuryanov::triangleArea(point_t p1, point_t p2, point_t p3)
+namespace kuryanov
 {
-  return (std::abs((p2.x - p1.x) * (p3.y - p1.y) - (p3.x - p1.x) * (p2.y - p1.y))) / 2.0;
+  static double triangleArea(point_t p1, point_t p2, point_t p3)
+  {
+    return (std::abs((p2.x - p1.x) * (p3.y - p1.y) - (p3.x - p1.x) * (p2.y - p1.y))) / 2.0;
+  }
 }
 
 kuryanov::Concave::Concave(point_t a, point_t b, point_t center, point_t d):
@@ -12,9 +16,7 @@ kuryanov::Concave::Concave(point_t a, point_t b, point_t center, point_t d):
   b_(b),
   cen_(center),
   d_(d)
-{
-
-}
+{}
 double kuryanov::Concave::getArea() const
 {
   return triangleArea(a_, b_, cen_) + triangleArea(a_, cen_, d_);

@@ -1,7 +1,6 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-
 namespace kuryanov
 {
   struct point_t

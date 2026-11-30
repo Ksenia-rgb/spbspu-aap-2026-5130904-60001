@@ -1,11 +1,11 @@
 #ifndef CONCAVE_HPP
 #define CONCAVE_HPP
 
+#include "base-types.hpp"
 #include "shape.hpp"
+
 namespace kuryanov
 {
-  double triangleArea(point_t p1, point_t p2, point_t p3);
-
   class Concave: public Shape
   {
   public:

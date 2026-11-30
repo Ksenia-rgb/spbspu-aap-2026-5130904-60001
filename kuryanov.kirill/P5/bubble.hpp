@@ -1,8 +1,11 @@
 #ifndef BUBBLE_HPP
 #define BUBBLE_HPP
 
+#include "base-types.hpp"
 #include "shape.hpp"
-namespace kuryanov {
+
+namespace kuryanov
+{
   class Bubble: public Shape
   {
   public:
@@ -13,9 +16,9 @@ namespace kuryanov {
     void move(point_t oth) override;
     void scale(double k) override;
   private:
-  double r_;
-  point_t circle_cen_;
-  point_t bubble_cen_;
+    double r_;
+    point_t circle_cen_;
+    point_t bubble_cen_;
   };
 }
 

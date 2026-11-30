@@ -1,12 +1,12 @@
 #include "rectangle.hpp"
-#include "base-types.hpp"
 #include <stdexcept>
-
+#include "base-types.hpp"
 
 kuryanov::Rectangle::Rectangle(double width, double height, point_t center):
-  rect {width, height, center}
+  rect{width, height, center}
 {
-  if (width <= 0 || height <= 0) {
+  if (width <= 0 || height <= 0)
+  {
     throw std::logic_error("Invalid rectangle size");
   }
 }

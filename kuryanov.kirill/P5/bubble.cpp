@@ -1,19 +1,22 @@
 #include "bubble.hpp"
-#include "base-types.hpp"
 #include <stdexcept>
+#include "base-types.hpp"
 
 kuryanov::Bubble::Bubble(point_t circleCenter, double radius, point_t bubbleCenter):
   r_(radius),
   circle_cen_(circleCenter),
   bubble_cen_(bubbleCenter)
 {
-  if (radius < 0) {
-    throw std::logic_error ("invalid radius value");
+  if (radius < 0)
+  {
+    throw std::logic_error("invalid radius value");
   }
-  if ((circle_cen_.x - bubble_cen_.x) * (circle_cen_.x - bubble_cen_.x) + 
-      (circle_cen_.y - bubble_cen_.y) * (circle_cen_.y - bubble_cen_.y) >= radius * radius || 
-      (circle_cen_.x == bubble_cen_.x && circle_cen_.y == bubble_cen_.y)) {
-    throw std::logic_error ("invalid Center value");
+  if ((circle_cen_.x - bubble_cen_.x) * (circle_cen_.x - bubble_cen_.x)
+              + (circle_cen_.y - bubble_cen_.y) * (circle_cen_.y - bubble_cen_.y)
+          >= radius * radius
+      || (circle_cen_.x == bubble_cen_.x && circle_cen_.y == bubble_cen_.y))
+  {
+    throw std::logic_error("invalid Center value");
   }
 }
 double kuryanov::Bubble::getArea() const
