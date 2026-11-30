@@ -9,16 +9,11 @@ namespace
   constexpr double epsilon = 1e-10;
   constexpr double half = 0.5;
 
-  zakhvaev::point_t getIntersection(
-    const zakhvaev::point_t& point1,
-    const zakhvaev::point_t& point2,
-    const zakhvaev::point_t& point3,
-    const zakhvaev::point_t& point4
-  )
+  zakhvaev::point_t getIntersection(const zakhvaev::point_t& point1, const zakhvaev::point_t& point2,
+      const zakhvaev::point_t& point3, const zakhvaev::point_t& point4)
   {
-    const double denominator =
-      (point1.x - point2.x) * (point3.y - point4.y) -
-      (point1.y - point2.y) * (point3.x - point4.x);
+    const double denominator = (point1.x - point2.x) * (point3.y - point4.y)
+        - (point1.y - point2.y) * (point3.x - point4.x);
     if (std::abs(denominator) < epsilon)
     {
       throw std::invalid_argument("Complexquad has no unique intersection");
@@ -26,21 +21,20 @@ namespace
 
     const double determinant1 = point1.x * point2.y - point1.y * point2.x;
     const double determinant2 = point3.x * point4.y - point3.y * point4.x;
-    const zakhvaev::point_t intersection = {
-      (determinant1 * (point3.x - point4.x) - (point1.x - point2.x) * determinant2) /
-        denominator,
-      (determinant1 * (point3.y - point4.y) - (point1.y - point2.y) * determinant2) /
-        denominator
-    };
+    const double intersection_x = (determinant1 * (point3.x - point4.x) - (point1.x - point2.x) * determinant2)
+        / denominator;
+    const double intersection_y = (determinant1 * (point3.y - point4.y) - (point1.y - point2.y) * determinant2)
+        / denominator;
+    const zakhvaev::point_t intersection = {intersection_x, intersection_y};
 
-    if (intersection.x < std::min(point1.x, point2.x) - epsilon ||
-        intersection.x > std::max(point1.x, point2.x) + epsilon ||
-        intersection.y < std::min(point1.y, point2.y) - epsilon ||
-        intersection.y > std::max(point1.y, point2.y) + epsilon ||
-        intersection.x < std::min(point3.x, point4.x) - epsilon ||
-        intersection.x > std::max(point3.x, point4.x) + epsilon ||
-        intersection.y < std::min(point3.y, point4.y) - epsilon ||
-        intersection.y > std::max(point3.y, point4.y) + epsilon)
+    if (intersection.x < std::min(point1.x, point2.x) - epsilon
+        || intersection.x > std::max(point1.x, point2.x) + epsilon
+        || intersection.y < std::min(point1.y, point2.y) - epsilon
+        || intersection.y > std::max(point1.y, point2.y) + epsilon
+        || intersection.x < std::min(point3.x, point4.x) - epsilon
+        || intersection.x > std::max(point3.x, point4.x) + epsilon
+        || intersection.y < std::min(point3.y, point4.y) - epsilon
+        || intersection.y > std::max(point3.y, point4.y) + epsilon)
     {
       throw std::invalid_argument("Complexquad sides do not intersect");
     }
@@ -48,38 +42,24 @@ namespace
     return intersection;
   }
 
-  zakhvaev::point_t getCenter(
-    const zakhvaev::point_t& point1,
-    const zakhvaev::point_t& point2,
-    const zakhvaev::point_t& point3,
-    const zakhvaev::point_t& point4
-  )
+  zakhvaev::point_t getCenter(const zakhvaev::point_t& point1, const zakhvaev::point_t& point2,
+      const zakhvaev::point_t& point3, const zakhvaev::point_t& point4)
   {
     return getIntersection(point2, point3, point4, point1);
   }
 
-  double getTriangleArea(
-    const zakhvaev::point_t& point1,
-    const zakhvaev::point_t& point2,
-    const zakhvaev::point_t& point3
-  )
+  double getTriangleArea(const zakhvaev::point_t& point1, const zakhvaev::point_t& point2,
+      const zakhvaev::point_t& point3)
   {
-    return std::abs(
-      (point1.x - point3.x) * (point2.y - point3.y) -
-      (point2.x - point3.x) * (point1.y - point3.y)
-    ) * half;
+    const double determinant = (point1.x - point3.x) * (point2.y - point3.y)
+        - (point2.x - point3.x) * (point1.y - point3.y);
+    return std::abs(determinant) * half;
   }
 
-  zakhvaev::point_t scalePoint(
-    const zakhvaev::point_t& point,
-    const zakhvaev::point_t& center,
-    double factor
-  )
+  zakhvaev::point_t scalePoint(const zakhvaev::point_t& point, const zakhvaev::point_t& center, double factor)
   {
-    const zakhvaev::point_t scaled_point = {
-      center.x + (point.x - center.x) * factor,
-      center.y + (point.y - center.y) * factor
-    };
+    const zakhvaev::point_t scaled_point = {center.x + (point.x - center.x) * factor,
+        center.y + (point.y - center.y) * factor};
     if (!std::isfinite(scaled_point.x) || !std::isfinite(scaled_point.y))
     {
       throw std::overflow_error("Scaled Complexquad coordinates are out of range");
@@ -88,21 +68,17 @@ namespace
   }
 }
 
-zakhvaev::Complexquad::Complexquad(
-  const zakhvaev::point_t& point1,
-  const zakhvaev::point_t& point2,
-  const zakhvaev::point_t& point3,
-  const zakhvaev::point_t& point4
-):
+zakhvaev::Complexquad::Complexquad(const zakhvaev::point_t& point1, const zakhvaev::point_t& point2,
+    const zakhvaev::point_t& point3, const zakhvaev::point_t& point4):
   point1_(point1),
   point2_(point2),
   point3_(point3),
   point4_(point4)
 {
-  if (!std::isfinite(point1.x) || !std::isfinite(point1.y) ||
-      !std::isfinite(point2.x) || !std::isfinite(point2.y) ||
-      !std::isfinite(point3.x) || !std::isfinite(point3.y) ||
-      !std::isfinite(point4.x) || !std::isfinite(point4.y))
+  if (!std::isfinite(point1.x) || !std::isfinite(point1.y)
+      || !std::isfinite(point2.x) || !std::isfinite(point2.y)
+      || !std::isfinite(point3.x) || !std::isfinite(point3.y)
+      || !std::isfinite(point4.x) || !std::isfinite(point4.y))
   {
     throw std::invalid_argument("Complexquad coordinates must be finite");
   }
@@ -123,11 +99,7 @@ zakhvaev::rectangle_t zakhvaev::Complexquad::getFrameRect() const
   const double max_x = std::max({point1_.x, point2_.x, point3_.x, point4_.x});
   const double min_y = std::min({point1_.y, point2_.y, point3_.y, point4_.y});
   const double max_y = std::max({point1_.y, point2_.y, point3_.y, point4_.y});
-  return {
-    max_x - min_x,
-    max_y - min_y,
-    {(min_x + max_x) * half, (min_y + max_y) * half}
-  };
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) * half, (min_y + max_y) * half}};
 }
 
 void zakhvaev::Complexquad::move(const zakhvaev::point_t& point)

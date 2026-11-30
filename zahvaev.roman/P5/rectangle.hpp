@@ -20,4 +20,4 @@ namespace zakhvaev
   };
 }
 
-#endif // RECTANGLE_HPP
+#endif

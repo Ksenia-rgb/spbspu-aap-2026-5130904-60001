@@ -25,10 +25,8 @@ namespace
 
   void printFrameRect(const zakhvaev::rectangle_t& rect)
   {
-    std::cout << "width: " << rect.width
-          << ", height: " << rect.height
-          << ", center: (" << rect.pos.x
-          << ", " << rect.pos.y << ")\n";
+    std::cout << "width: " << rect.width << ", height: " << rect.height << ", center: (" << rect.pos.x << ", "
+              << rect.pos.y << ")\n";
   }
 
   void printShapesInfo(zakhvaev::Shape* const* shapes, std::size_t count)
@@ -45,8 +43,7 @@ namespace
     std::cout << "Total area: " << total_area << '\n';
   }
 
-  zakhvaev::rectangle_t getCombinedFrameRect(zakhvaev::Shape* const* shapes,
-    std::size_t count)
+  zakhvaev::rectangle_t getCombinedFrameRect(zakhvaev::Shape* const* shapes, std::size_t count)
   {
     if (count == 0)
     {
@@ -85,15 +82,10 @@ namespace
       }
     }
 
-    return {
-      max_x - min_x,
-      max_y - min_y,
-      {(min_x + max_x) * half, (min_y + max_y) * half}
-    };
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) * half, (min_y + max_y) * half}};
   }
 
-  void scaleShapes(zakhvaev::Shape* const* shapes, std::size_t count,
-    const zakhvaev::point_t& point, double factor)
+  void scaleShapes(zakhvaev::Shape* const* shapes, std::size_t count, const zakhvaev::point_t& point, double factor)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
@@ -101,14 +93,10 @@ namespace
       shapes[i]->move(zakhvaev::point_t{0.0, 0.0});
       const zakhvaev::rectangle_t frame_after = shapes[i]->getFrameRect();
 
-      const zakhvaev::point_t old_center = {
-        frame_before.pos.x - frame_after.pos.x,
-        frame_before.pos.y - frame_after.pos.y
-      };
-      const zakhvaev::point_t new_center = {
-        point.x + (factor * (old_center.x - point.x)),
-        point.y + (factor * (old_center.y - point.y))
-      };
+      const zakhvaev::point_t old_center = {frame_before.pos.x - frame_after.pos.x,
+          frame_before.pos.y - frame_after.pos.y};
+      const zakhvaev::point_t new_center = {point.x + (factor * (old_center.x - point.x)),
+          point.y + (factor * (old_center.y - point.y))};
 
       shapes[i]->scale(factor);
       shapes[i]->move(new_center);
@@ -142,28 +130,12 @@ int main(int argc, char* argv[])
     const double large_quad_x = 3.0;
     const double large_quad_y = 2.0;
 
-    shapes[0] = new zakhvaev::Rectangle(
-      rectangle_width,
-      rectangle_height,
-      {-rectangle_offset, 0.0}
-    );
-    shapes[1] = new zakhvaev::Rectangle(
-      second_rectangle_width,
-      rectangle_width,
-      {rectangle_offset, 0.0}
-    );
+    shapes[0] = new zakhvaev::Rectangle(rectangle_width, rectangle_height, {-rectangle_offset, 0.0});
+    shapes[1] = new zakhvaev::Rectangle(second_rectangle_width, rectangle_width, {rectangle_offset, 0.0});
     shapes[2] = new zakhvaev::Complexquad(
-      {-quad_x, -quad_y},
-      {-quad_x, quad_y},
-      {quad_x, -quad_y},
-      {quad_x, quad_y}
-    );
-    shapes[3] = new zakhvaev::Complexquad(
-      {-large_quad_x, -large_quad_y},
-      {-large_quad_x, large_quad_y},
-      {large_quad_x, -large_quad_y},
-      {large_quad_x, large_quad_y}
-    );
+        {-quad_x, -quad_y}, {-quad_x, quad_y}, {quad_x, -quad_y}, {quad_x, quad_y});
+    shapes[3] = new zakhvaev::Complexquad({-large_quad_x, -large_quad_y}, {-large_quad_x, large_quad_y},
+        {large_quad_x, -large_quad_y}, {large_quad_x, large_quad_y});
 
     std::cout << "Shapes before scaling:\n";
     printShapesInfo(shapes, shape_count);
@@ -196,10 +168,7 @@ int main(int argc, char* argv[])
       throw std::invalid_argument("Expected point coordinates and scale factor");
     }
 
-    const zakhvaev::point_t point = {
-      parseArgument(point_x.c_str()),
-      parseArgument(point_y.c_str())
-    };
+    const zakhvaev::point_t point = {parseArgument(point_x.c_str()), parseArgument(point_y.c_str())};
     const double factor = parseArgument(scale_factor.c_str());
     if (!(factor > 0.0))
     {
