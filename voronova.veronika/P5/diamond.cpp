@@ -1,7 +1,7 @@
 #include "diamond.hpp"
 
-voronova::Diamond::Diamond(const point_t &pos, double horizontal, double vertical): 
-  pos_(pos), 
+voronova::Diamond::Diamond(const point_t &pos, double horizontal, double vertical):
+  pos_(pos),
   horizontal_(horizontal),
   vertical_(vertical)
 {}
