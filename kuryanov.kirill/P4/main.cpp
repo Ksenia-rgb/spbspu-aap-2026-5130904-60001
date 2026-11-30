@@ -6,25 +6,24 @@
 
 namespace kuryanov
 {
-  char *resize(const char *arr, size_t &capacity, size_t size)
+
+  char *resize(const char *arr, size_t new_capacity, size_t old_capacity)
   {
-    const size_t new_capacity = capacity * 2;
-    char *const result = new char[new_capacity];
-    for (size_t i = 0; i < size; ++i)
+    char *const result = new char[new_capacity]{};
+    for (size_t i = 0; i < old_capacity; ++i)
     {
       result[i] = arr[i];
     }
     delete[] arr;
-    capacity = new_capacity;
     return result;
   }
-
+  
+  const size_t initial_capacity = 8;
   char *readLine(size_t &size)
   {
-    const size_t initial_capacity = 8;
     size = 0;
     size_t capacity = initial_capacity;
-    char *str = new char[capacity];
+    char *str = new char[capacity]{};
     char cur = '\0';
     try
     {
@@ -32,7 +31,9 @@ namespace kuryanov
       {
         if (size + 1 >= capacity)
         {
-          str = resize(str, capacity, size);
+          size_t new_capacity = capacity * 2;
+          str = resize(str, new_capacity, capacity);
+          capacity = new_capacity;
         }
         str[size++] = cur;
       }
