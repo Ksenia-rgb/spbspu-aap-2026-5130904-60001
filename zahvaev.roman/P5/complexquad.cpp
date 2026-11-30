@@ -49,10 +49,10 @@ namespace
     return getIntersection(point2, point3, point4, point1);
   }
 
-  double getTriangleArea(const zakhvaev::point_t& point1, const zakhvaev::point_t& point2, const zakhvaev::point_t& point3)
+  double getTriangleArea(const zakhvaev::point_t& a, const zakhvaev::point_t& b, const zakhvaev::point_t& c)
   {
-    const double first = (point1.x - point3.x) * (point2.y - point3.y);
-    const double second = (point2.x - point3.x) * (point1.y - point3.y);
+    const double first = (a.x - c.x) * (b.y - c.y);
+    const double second = (b.x - c.x) * (a.y - c.y);
     const double determinant = first - second;
     return std::abs(determinant) * half;
   }
