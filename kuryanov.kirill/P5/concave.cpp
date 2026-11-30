@@ -7,7 +7,9 @@ namespace kuryanov
 {
   static double triangleArea(point_t p1, point_t p2, point_t p3)
   {
-    return (std::abs((p2.x - p1.x) * (p3.y - p1.y) - (p3.x - p1.x) * (p2.y - p1.y))) / 2.0;
+    constexpr double half = 0.5;
+    const double twice_area = (p2.x - p1.x) * (p3.y - p1.y) - (p3.x - p1.x) * (p2.y - p1.y);
+    return std::abs(twice_area) * half;
   }
 }
 
@@ -24,14 +26,15 @@ double kuryanov::Concave::getArea() const
 
 kuryanov::rectangle_t kuryanov::Concave::getFrameRect() const
 {
-  const double minX = std::min({a_.x, b_.x, cen_.x, d_.x});
-  const double maxX = std::max({a_.x, b_.x, cen_.x, d_.x});
-  const double minY = std::min({a_.y, b_.y, cen_.y, d_.y});
-  const double maxY = std::max({a_.y, b_.y, cen_.y, d_.y});
+  const double min_x = std::min({a_.x, b_.x, cen_.x, d_.x});
+  const double max_x = std::max({a_.x, b_.x, cen_.x, d_.x});
+  const double min_y = std::min({a_.y, b_.y, cen_.y, d_.y});
+  const double max_y = std::max({a_.y, b_.y, cen_.y, d_.y});
 
-  const double width = maxX - minX;
-  const double height = maxY - minY;
-  return {width, height, {minX + width / 2, minY + height / 2}};
+  constexpr double half = 0.5;
+  const double width = max_x - min_x;
+  const double height = max_y - min_y;
+  return {width, height, {min_x + width * half, min_y + height * half}};
 }
 void kuryanov::Concave::move(double dx, double dy)
 {

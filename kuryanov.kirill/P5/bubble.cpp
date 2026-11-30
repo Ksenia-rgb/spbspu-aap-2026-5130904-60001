@@ -2,10 +2,10 @@
 #include <stdexcept>
 #include "base-types.hpp"
 
-kuryanov::Bubble::Bubble(point_t circleCenter, double radius, point_t bubbleCenter):
+kuryanov::Bubble::Bubble(point_t circle_center, double radius, point_t bubble_center):
   r_(radius),
-  circle_cen_(circleCenter),
-  bubble_cen_(bubbleCenter)
+  circle_cen_(circle_center),
+  bubble_cen_(bubble_center)
 {
   if (radius < 0)
   {
@@ -26,7 +26,8 @@ double kuryanov::Bubble::getArea() const
 }
 kuryanov::rectangle_t kuryanov::Bubble::getFrameRect() const
 {
-  return {2 * r_, 2 * r_, circle_cen_};
+  const double diameter = r_ + r_;
+  return {diameter, diameter, circle_cen_};
 }
 void kuryanov::Bubble::move(double dx, double dy)
 {

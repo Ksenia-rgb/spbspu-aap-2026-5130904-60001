@@ -9,7 +9,7 @@ namespace kuryanov
   class Bubble: public Shape
   {
   public:
-    Bubble(point_t circleCenter, double radius, point_t bubbleCenter);
+    Bubble(point_t circle_center, double radius, point_t bubble_center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(double dx, double dy) override;

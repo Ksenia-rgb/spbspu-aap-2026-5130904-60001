@@ -1,6 +1,6 @@
 #include <algorithm>
-#include <cstddef>
 #include <iostream>
+#include <cstddef>
 #include "base-types.hpp"
 #include "bubble.hpp"
 #include "concave.hpp"
@@ -9,7 +9,7 @@
 
 namespace kuryanov
 {
-  void scaleShapes(Shape* const* shapes, size_t count, point_t scale_center, double ratio)
+  void scaleShapes(Shape* const* const shapes, size_t count, point_t scale_center, double ratio)
   {
     for (size_t i = 0; i < count; ++i)
     {
@@ -29,40 +29,41 @@ namespace kuryanov
     std::cout << frame.width << ' ' << frame.height << ' ' << frame.pos.x << ' ' << frame.pos.y;
   }
 
-  rectangle_t getOverallFrame(const Shape* const* shapes, size_t count)
+  rectangle_t getOverallFrame(const Shape* const* const shapes, size_t count)
   {
-    const rectangle_t firstFrame = shapes[0]->getFrameRect();
-    double minX = firstFrame.pos.x - firstFrame.width / 2.0;
-    double maxX = firstFrame.pos.x + firstFrame.width / 2.0;
-    double minY = firstFrame.pos.y - firstFrame.height / 2.0;
-    double maxY = firstFrame.pos.y + firstFrame.height / 2.0;
+    constexpr double half = 0.5;
+    const rectangle_t first_frame = shapes[0]->getFrameRect();
+    double min_x = first_frame.pos.x - first_frame.width * half;
+    double max_x = first_frame.pos.x + first_frame.width * half;
+    double min_y = first_frame.pos.y - first_frame.height * half;
+    double max_y = first_frame.pos.y + first_frame.height * half;
     for (size_t i = 1; i < count; ++i)
     {
       const rectangle_t frame = shapes[i]->getFrameRect();
-      minX = std::min(minX, frame.pos.x - frame.width / 2.0);
-      maxX = std::max(maxX, frame.pos.x + frame.width / 2.0);
-      minY = std::min(minY, frame.pos.y - frame.height / 2.0);
-      maxY = std::max(maxY, frame.pos.y + frame.height / 2.0);
+      min_x = std::min(min_x, frame.pos.x - frame.width * half);
+      max_x = std::max(max_x, frame.pos.x + frame.width * half);
+      min_y = std::min(min_y, frame.pos.y - frame.height * half);
+      max_y = std::max(max_y, frame.pos.y + frame.height * half);
     }
 
-    const double width = maxX - minX;
-    const double height = maxY - minY;
-    return {width, height, {minX + width / 2.0, minY + height / 2.0}};
+    const double width = max_x - min_x;
+    const double height = max_y - min_y;
+    return {width, height, {min_x + width * half, min_y + height * half}};
   }
 
-  void printShapes(const Shape* const* shapes, size_t count)
+  void printShapes(const Shape* const* const shapes, size_t count)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
       std::cout << area << ' ';
       printFrame(shapes[i]->getFrameRect());
       std::cout << '\n';
     }
 
-    std::cout << totalArea << '\n';
+    std::cout << total_area << '\n';
     printFrame(getOverallFrame(shapes, count));
     std::cout << '\n';
   }
@@ -70,11 +71,23 @@ namespace kuryanov
 
 int main()
 {
-  kuryanov::Rectangle rectangle(4.0, 2.0, {0.0, 0.0});
-  kuryanov::Bubble bubble({5.0, 0.0}, 2.0, {6.0, 0.0});
-  kuryanov::Concave concave({0.0, 3.0}, {4.0, 3.0}, {1.0, 4.0}, {0.0, 7.0});
+  constexpr double rectangle_width = 4.0;
+  constexpr double rectangle_height = 2.0;
+  constexpr kuryanov::point_t rectangle_center{0.0, 0.0};
+  kuryanov::Rectangle rectangle(rectangle_width, rectangle_height, rectangle_center);
 
-  const size_t count = 3;
+  constexpr kuryanov::point_t circle_center{5.0, 0.0};
+  constexpr double bubble_radius = 2.0;
+  constexpr kuryanov::point_t bubble_center{6.0, 0.0};
+  kuryanov::Bubble bubble(circle_center, bubble_radius, bubble_center);
+
+  constexpr kuryanov::point_t concave_a{0.0, 3.0};
+  constexpr kuryanov::point_t concave_b{4.0, 3.0};
+  constexpr kuryanov::point_t concave_center{1.0, 4.0};
+  constexpr kuryanov::point_t concave_d{0.0, 7.0};
+  kuryanov::Concave concave(concave_a, concave_b, concave_center, concave_d);
+
+  constexpr size_t count = 3;
   kuryanov::Shape** const shapes = static_cast< kuryanov::Shape** >(std::malloc(count * sizeof(kuryanov::Shape*)));
   if (shapes == nullptr)
   {
@@ -82,21 +95,22 @@ int main()
     return 2;
   }
 
+  constexpr size_t concave_index = 2;
   shapes[0] = &rectangle;
   shapes[1] = &bubble;
-  shapes[2] = &concave;
+  shapes[concave_index] = &concave;
   kuryanov::printShapes(shapes, count);
 
-  kuryanov::point_t scaleCenter{};
+  kuryanov::point_t scale_center{};
   double ratio = 0.0;
-  if (!(std::cin >> scaleCenter.x >> scaleCenter.y >> ratio) || ratio < 0)
+  if (!(std::cin >> scale_center.x >> scale_center.y >> ratio) || ratio < 0)
   {
     std::cerr << "Invalid scaling parameters\n";
     std::free(shapes);
     return 1;
   }
 
-  kuryanov::scaleShapes(shapes, count, scaleCenter, ratio);
+  kuryanov::scaleShapes(shapes, count, scale_center, ratio);
   kuryanov::printShapes(shapes, count);
   std::free(shapes);
   return 0;
