@@ -1,4 +1,3 @@
-// clang-format off
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
@@ -6,7 +5,7 @@
 
 namespace zakhvaev
 {
-  class Rectangle : public Shape
+  class Rectangle: public Shape
   {
   public:
     Rectangle(double width, double height, point_t pos);
@@ -21,4 +20,4 @@ namespace zakhvaev
   };
 }
 
-#endif
+#endif // RECTANGLE_HPP

@@ -1,4 +1,3 @@
-// clang-format off
 #include "complexquad.hpp"
 
 #include <algorithm>
@@ -10,9 +9,12 @@ namespace
   constexpr double epsilon = 1e-10;
   constexpr double half = 0.5;
 
-  zakhvaev::point_t getIntersection(const zakhvaev::point_t& point1,
-    const zakhvaev::point_t& point2, const zakhvaev::point_t& point3,
-    const zakhvaev::point_t& point4)
+  zakhvaev::point_t getIntersection(
+    const zakhvaev::point_t& point1,
+    const zakhvaev::point_t& point2,
+    const zakhvaev::point_t& point3,
+    const zakhvaev::point_t& point4
+  )
   {
     const double denominator =
       (point1.x - point2.x) * (point3.y - point4.y) -
@@ -46,15 +48,21 @@ namespace
     return intersection;
   }
 
-  zakhvaev::point_t getCenter(const zakhvaev::point_t& point1,
-    const zakhvaev::point_t& point2, const zakhvaev::point_t& point3,
-    const zakhvaev::point_t& point4)
+  zakhvaev::point_t getCenter(
+    const zakhvaev::point_t& point1,
+    const zakhvaev::point_t& point2,
+    const zakhvaev::point_t& point3,
+    const zakhvaev::point_t& point4
+  )
   {
     return getIntersection(point2, point3, point4, point1);
   }
 
-  double getTriangleArea(const zakhvaev::point_t& point1,
-    const zakhvaev::point_t& point2, const zakhvaev::point_t& point3)
+  double getTriangleArea(
+    const zakhvaev::point_t& point1,
+    const zakhvaev::point_t& point2,
+    const zakhvaev::point_t& point3
+  )
   {
     return std::abs(
       (point1.x - point3.x) * (point2.y - point3.y) -
@@ -62,8 +70,11 @@ namespace
     ) * half;
   }
 
-  zakhvaev::point_t scalePoint(const zakhvaev::point_t& point,
-    const zakhvaev::point_t& center, double factor)
+  zakhvaev::point_t scalePoint(
+    const zakhvaev::point_t& point,
+    const zakhvaev::point_t& center,
+    double factor
+  )
   {
     const zakhvaev::point_t scaled_point = {
       center.x + (point.x - center.x) * factor,
@@ -77,9 +88,12 @@ namespace
   }
 }
 
-zakhvaev::Complexquad::Complexquad(const zakhvaev::point_t& point1,
-  const zakhvaev::point_t& point2, const zakhvaev::point_t& point3,
-  const zakhvaev::point_t& point4):
+zakhvaev::Complexquad::Complexquad(
+  const zakhvaev::point_t& point1,
+  const zakhvaev::point_t& point2,
+  const zakhvaev::point_t& point3,
+  const zakhvaev::point_t& point4
+):
   point1_(point1),
   point2_(point2),
   point3_(point3),

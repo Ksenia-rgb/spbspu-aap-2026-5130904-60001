@@ -1,4 +1,3 @@
-// clang-format off
 #ifndef COMPLEXQUAD_HPP
 #define COMPLEXQUAD_HPP
 
@@ -6,7 +5,7 @@
 
 namespace zakhvaev
 {
-  class Complexquad : public Shape
+  class Complexquad: public Shape
   {
   public:
     Complexquad(
@@ -29,4 +28,4 @@ namespace zakhvaev
   };
 }
 
-#endif
+#endif // COMPLEXQUAD_HPP
