@@ -1,0 +1,108 @@
+#include "words.hpp"
+
+namespace zahovaev {
+words::words():
+  con_el(0),
+  size(0),
+  the_words(nullptr)
+{}
+
+words::words(const size_t size, const char field):
+  con_el(size),
+  size(size),
+  the_words(new char[size])
+{
+  for (size_t i = 0; i < size; i++) {
+    the_words[i] = field;
+  }
+}
+
+words::words(const words& rhs):
+  con_el(rhs.con_el),
+  size(rhs.size),
+  the_words(new char[rhs.size])
+{
+  for (size_t i = 0; i < con_el; i++) {
+    the_words[i] = rhs.the_words[i];
+  }
+}
+
+words::words(const char* rhs, size_t size):
+  con_el(size),
+  size(size),
+  the_words(new char[size])
+{
+  for (size_t i = 1; i < size; i++) {
+    the_words[i] = rhs[i];
+  }
+}
+
+words& words::operator=(words&& rhs) noexcept
+{
+  std::swap(the_words, rhs.the_words);
+  std::swap(size, rhs.size);
+  std::swap(con_el, rhs.con_el);
+  return *this;
+}
+
+words& words::operator=(const words& rhs)
+{
+  words res(rhs);
+  std::swap(the_words, res.the_words);
+  std::swap(size, res.size);
+  std::swap(con_el, res.con_el);
+  return *this;
+}
+
+words::~words()
+{
+  delete[] the_words;
+}
+
+words words::expand()
+{
+  if (size > ULONG_MAX / 2) {
+    throw std::logic_error("words::expand: Overflow");
+  }
+  words res(size * 2 + (size == 0), '0');
+  for (size_t i = 0; i < con_el; i++) {
+    res.the_words[i] = the_words[i];
+  }
+  std::swap(the_words, res.the_words);
+  std::swap(size, res.size);
+  return *this;
+}
+
+words words::add(char el)
+{
+  words res(*this);
+  if (con_el >= size) {
+    res = res.expand();
+  }
+  res.the_words[con_el++] = el;
+  std::swap(the_words, res.the_words);
+  std::swap(size, res.size);
+  return *this;
+}
+
+size_t words::getSize() const
+{
+  return size;
+}
+
+size_t words::getCon() const
+{
+  return con_el;
+}
+
+char words::getChar(const size_t i) const noexcept
+{
+  return the_words[i];
+}
+
+char* words::getStr() const
+{
+  return the_words;
+}
+}
+
