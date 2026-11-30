@@ -8,7 +8,12 @@ namespace zakhvaev
   class Complexquad : public Shape
   {
   public:
-    Complexquad(const point_t& point1, const point_t& point2, const point_t& point3, const point_t& point4);
+    Complexquad(
+      const point_t& point1,
+      const point_t& point2,
+      const point_t& point3,
+      const point_t& point4
+    );
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& point) override;

@@ -1,8 +1,10 @@
-#include "rectangle.hpp"
 #include "complexquad.hpp"
+#include "rectangle.hpp"
 
+#include <cerrno>
 #include <cmath>
 #include <cstddef>
+#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 
@@ -23,9 +25,9 @@ namespace
   void printFrameRect(const zakhvaev::rectangle_t& rect)
   {
     std::cout << "width: " << rect.width
-      << ", height: " << rect.height
-      << ", center: (" << rect.pos.x
-      << ", " << rect.pos.y << ")\n";
+              << ", height: " << rect.height
+              << ", center: (" << rect.pos.x
+              << ", " << rect.pos.y << ")\n";
   }
 
   void printShapesInfo(zakhvaev::Shape* const* shapes, std::size_t count)
@@ -42,7 +44,10 @@ namespace
     std::cout << "Total area: " << total_area << '\n';
   }
 
-  zakhvaev::rectangle_t getCombinedFrameRect(zakhvaev::Shape* const* shapes, std::size_t count)
+  zakhvaev::rectangle_t getCombinedFrameRect(
+    zakhvaev::Shape* const* shapes,
+    std::size_t count
+  )
   {
     if (count == 0)
     {
@@ -114,13 +119,37 @@ namespace
       shapes[i]->move(new_center);
     }
   }
+
+  double parseArgument(const char* argument)
+  {
+    errno = 0;
+    char* end = nullptr;
+    const double value = std::strtod(argument, &end);
+    if (errno == ERANGE || end == argument || *end != '\0' || !std::isfinite(value))
+    {
+      throw std::invalid_argument("Arguments must be finite numbers");
+    }
+    return value;
+  }
 }
 
-int main()
+int main(int argc, char* argv[])
 {
   zakhvaev::Shape* shapes[shape_count] = {};
   try
   {
+    if (argc != 4)
+    {
+      throw std::invalid_argument("Usage: p5 <point_x> <point_y> <scale_factor>");
+    }
+
+    const zakhvaev::point_t point = {parseArgument(argv[1]), parseArgument(argv[2])};
+    const double factor = parseArgument(argv[3]);
+    if (!(factor > 0.0))
+    {
+      throw std::invalid_argument("Scale factor must be positive");
+    }
+
     const double rectangle_width = 2.0;
     const double rectangle_height = 3.0;
     const double second_rectangle_width = 4.0;
@@ -131,32 +160,32 @@ int main()
     const double large_quad_y = 2.0;
 
     shapes[0] = new zakhvaev::Rectangle(
-      rectangle_width, rectangle_height, {-rectangle_offset, 0.0}
+      rectangle_width,
+      rectangle_height,
+      {-rectangle_offset, 0.0}
     );
     shapes[1] = new zakhvaev::Rectangle(
-      second_rectangle_width, rectangle_width, {rectangle_offset, 0.0}
+      second_rectangle_width,
+      rectangle_width,
+      {rectangle_offset, 0.0}
     );
     shapes[2] = new zakhvaev::Complexquad(
-      {-quad_x, -quad_y}, {-quad_x, quad_y}, {quad_x, -quad_y}, {quad_x, quad_y}
+      {-quad_x, -quad_y},
+      {-quad_x, quad_y},
+      {quad_x, -quad_y},
+      {quad_x, quad_y}
     );
     shapes[3] = new zakhvaev::Complexquad(
-      {-large_quad_x, -large_quad_y}, {-large_quad_x, large_quad_y},
-      {large_quad_x, -large_quad_y}, {large_quad_x, large_quad_y}
+      {-large_quad_x, -large_quad_y},
+      {-large_quad_x, large_quad_y},
+      {large_quad_x, -large_quad_y},
+      {large_quad_x, large_quad_y}
     );
 
     std::cout << "Shapes before scaling:\n";
     printShapesInfo(shapes, shape_count);
     std::cout << "Combined frame rectangle: ";
     printFrameRect(getCombinedFrameRect(shapes, shape_count));
-
-    zakhvaev::point_t point = {};
-    double factor = 0.0;
-    if (!(std::cin >> point.x >> point.y >> factor)
-      || !std::isfinite(point.x) || !std::isfinite(point.y)
-      || !std::isfinite(factor) || !(factor > 0.0))
-    {
-      throw std::invalid_argument("Invalid input: expected finite x, y and positive scale factor");
-    }
 
     scaleShapes(shapes, shape_count, point, factor);
 
