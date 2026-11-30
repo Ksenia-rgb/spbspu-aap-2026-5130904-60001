@@ -1,4 +1,5 @@
 #include "circle.hpp"
+#include "base-types.hpp"
 #include <stdexcept>
 
 namespace zaharov

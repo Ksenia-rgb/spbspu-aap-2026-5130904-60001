@@ -1,4 +1,5 @@
 #include "rubber.hpp"
+#include "base-types.hpp"
 #include <stdexcept>
 #include <algorithm>
 
@@ -34,15 +35,15 @@ namespace zaharov
 
   rec_t Rubber::getFrameRect() const
   {
-    double min_x = pos_.x - small_radius_;
-    double max_x = pos_.x + small_radius_;
-    double min_y = pos_.y - small_radius_;
-    double max_y = pos_.y + small_radius_;
+    const double small_min_x = pos_.x - small_radius_;
+    const double small_max_x = pos_.x + small_radius_;
+    const double small_min_y = pos_.y - small_radius_;
+    const double small_max_y = pos_.y + small_radius_;
 
-    min_x = std::min(min_x, big_pos_.x - big_radius_);
-    max_x = std::max(max_x, big_pos_.x + big_radius_);
-    min_y = std::min(min_y, big_pos_.y - big_radius_);
-    max_y = std::max(max_y, big_pos_.y + big_radius_);
+    const double min_x = std::min(small_min_x, big_pos_.x - big_radius_);
+    const double max_x = std::max(small_max_x, big_pos_.x + big_radius_);
+    const double min_y = std::min(small_min_y, big_pos_.y - big_radius_);
+    const double max_y = std::max(small_max_y, big_pos_.y + big_radius_);
 
     const double width = max_x - min_x;
     const double height = max_y - min_y;

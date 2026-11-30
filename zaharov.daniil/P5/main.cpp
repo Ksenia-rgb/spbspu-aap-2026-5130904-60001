@@ -1,14 +1,23 @@
 #include <iostream>
+#include <cstddef>
 #include <stdexcept>
 #include "rectangle.hpp"
 #include "circle.hpp"
 #include "rubber.hpp"
+#include "shape.hpp"
+#include "base-types.hpp"
 
 const double rect_w = 4.0;
 const double rect_h = 2.0;
 const double circ_r = 3.0;
 const double rub_sm = 1.0;
 const double rub_bg = 3.0;
+const double circ_x = 5.0;
+const double circ_y = 5.0;
+const double rub_x = 10.0;
+const double rub_y = 10.0;
+const double rub_big_x = 11.0;
+const double rub_big_y = 11.0;
 
 void printShape(const zaharov::Shape* shape, const char* name)
 {
@@ -25,8 +34,8 @@ int main()
   try
   {
     shapes[0] = new zaharov::Rectangle(rect_w, rect_h, {0.0, 0.0});
-    shapes[1] = new zaharov::Circle(circ_r, {5.0, 5.0});
-    shapes[2] = new zaharov::Rubber(rub_sm, rub_bg, {10.0, 10.0}, {11.0, 11.0});
+    shapes[1] = new zaharov::Circle(circ_r, {circ_x, circ_y});
+    shapes[2] = new zaharov::Rubber(rub_sm, rub_bg, {rub_x, rub_y}, {rub_big_x, rub_big_y});
   }
   catch (const std::exception& e)
   {
