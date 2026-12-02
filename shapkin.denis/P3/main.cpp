@@ -1,3 +1,6 @@
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -9,13 +12,14 @@ long long countLocalMax(long long* a, long long rows, long long cols) {
     for (long long i = 1; i < rows - 1; i++) {
         for (long long j = 1; j < cols - 1; j++) {
             bool isMax = true;
-            for (long long di = -1; di <= 1; di++) {
+            for (long long di = -1; di <= 1 && isMax; di++) {
                 for (long long dj = -1; dj <= 1; dj++) {
                     if (di == 0 && dj == 0) {
                         continue;
                     }
                     if (a[(i + di) * cols + (j + dj)] >= a[i * cols + j]) {
                         isMax = false;
+                        break;
                     }
                 }
             }
@@ -57,15 +61,14 @@ void spiral(long long* a, long long rows, long long cols) {
 
         if (top <= bottom) {
             for (long long j = right; j >= left; j--) {
-
-a[bottom * cols + j] -= step;
+                a[bottom * cols + j] -= step;
                 step++;
             }
             bottom--;
         }
     }
 }
- 
+
 bool readNumber(const char* s, long long& num) {
     if (s[0] == '\0') {
         return false;
@@ -110,12 +113,12 @@ void writeResult(std::ofstream& out, long long* a, long long rows, long long col
 }
 
 }
- 
+
 int main(int argc, char* argv[]) {
     if (argc != 4) {
         std::cerr << "Wrong number of arguments\n";
         return 1;
-}
+    }
 
     long long num;
     if (!shapkin::readNumber(argv[1], num)) {
@@ -145,35 +148,27 @@ int main(int argc, char* argv[]) {
     long long n = rows * cols;
 
     std::ofstream out(argv[3]);
-
-    if (num == 1) {
-        if (n > 10000) {
-            std::cerr << "Matrix is too big\n";
-            return 2;
-        }
-        long long a[10000];
-        if (!shapkin::readArray(in, a, n)) {
-            std::cerr << "Input is not a two-dimensional array\n";
-            return 2;
-        }
-        shapkin::writeResult(out, a, rows, cols);
-    } else {
-        long long* a = 0;
-        try {
-            a = new long long[n];
-        } catch (...) {
-
-std::cerr << "Not enough memory\n";
-            return 2;
-        }
-        if (!shapkin::readArray(in, a, n)) {
-            std::cerr << "Input is not a two-dimensional array\n";
-            delete[] a;
-            return 2;
-        }
-        shapkin::writeResult(out, a, rows, cols);
-        delete[] a;
+    if (!out) {
+        std::cerr << "Cannot open output file\n";
+        return 2;
     }
+
+    if (static_cast<unsigned long long>(n) > SIZE_MAX / sizeof(long long)) {
+        std::cerr << "Not enough memory\n";
+        return 2;
+    }
+    long long* a = static_cast<long long*>(std::malloc((n > 0 ? n : 1) * sizeof(long long)));
+    if (a == nullptr) {
+        std::cerr << "Not enough memory\n";
+        return 2;
+    }
+    if (!shapkin::readArray(in, a, n)) {
+        std::cerr << "Input is not a two-dimensional array\n";
+        std::free(a);
+        return 2;
+    }
+    shapkin::writeResult(out, a, rows, cols);
+    std::free(a);
 
     return 0;
 }
