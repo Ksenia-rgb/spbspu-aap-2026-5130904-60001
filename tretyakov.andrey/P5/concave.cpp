@@ -5,7 +5,7 @@
 
 namespace tretyakov
 {
-  const double two = 2;
+  constexpr double two = 2;
   Concave::Concave(point_t a, point_t b, point_t c, point_t d):
     a_(a),
     b_(b),

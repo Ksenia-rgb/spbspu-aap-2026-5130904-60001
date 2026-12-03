@@ -5,8 +5,8 @@
 
 namespace tretyakov
 {
-  const double two = 2;
-  const double three = 3;
+  constexpr double two = 2;
+  constexpr double three = 3;
   Triangle::Triangle(point_t a, point_t b, point_t c):
     a_(a),
     b_(b),

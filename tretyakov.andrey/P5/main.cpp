@@ -28,7 +28,7 @@ namespace tretyakov
 
 int main()
 {
-  const int five = 5;
+  constexpr int five = 5;
   const size_t n = 3;
   tretyakov::Shape **const shapes = reinterpret_cast< tretyakov::Shape ** >(malloc(n * sizeof(tretyakov::Shape *)));
   if (!shapes)
