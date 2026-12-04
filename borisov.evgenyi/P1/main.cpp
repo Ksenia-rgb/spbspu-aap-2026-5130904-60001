@@ -1,41 +1,51 @@
-#include<iostream>
-int col_ch_more_sum2()
+#include <iostream>
+
+namespace borisov
 {
-	int col = 0,sum=0;
-	int b = 1,a=0,c=0,d =0,e=0;
-	while (b != 0)
-	{
+  const int inputError = 1;
+  const int shortSequence = 2;
+  const int minLength = 3;
 
-		std::cin >> a;
-		if (!cin)
-		{
-			stdd::cerr << "imput error\n";
-			return 1;
-		}
-		d = c;
-		c = e;
-		e = a;
-		b *= a;
-		std::cout << a, "\n";
-		std::cout << c, "\n";
-		std::cout << d, "\n";
-		if c+d < a:
-		return
-
-	}
-	return col;
+  int countSumDup()
+  {
+    int count = 0;
+    int current = 0;
+    int prev = 0;
+    int prevPrev = 0;
+    int length = 0;
+    while ((std::cin >> current) && (current != 0))
+    {
+      ++length;
+      if ((length >= minLength) && (current == prev + prevPrev))
+      {
+        ++count;
+      }
+      prevPrev = prev;
+      prev = current;
+    }
+    if (!std::cin)
+    {
+      return inputError;
+    }
+    if (length < minLength)
+    {
+      return shortSequence;
+    }
+    std::cout << count << "\n";
+    return 0;
+  }
 }
-
 
 int main()
 {
-	col_ch_more_sum2() ;
-	return 0;
+  const int status = borisov::countSumDup();
+  if (status == borisov::inputError)
+  {
+    std::cerr << "input error\n";
+  }
+  if (status == borisov::shortSequence)
+  {
+    std::cerr << "sequence is too short\n";
+  }
+  return status;
 }
-
-
-//демонических массивов нет
-//- и +
-//может быть слишком короткой или длинной 
-// retrun 1 (для cin err) retyrn 2 (для п3) 
-//каждый вывод должен быть в отдельное строке
