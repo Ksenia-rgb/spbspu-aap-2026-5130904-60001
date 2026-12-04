@@ -16,7 +16,7 @@ namespace borisov
     while ((std::cin >> current) && (current != 0))
     {
       ++length;
-      if ((length >= minLength) && (current == prev + prev_prev))
+      if ((length >= min_length) && (current == prev + prev_prev))
       {
         ++count;
       }
