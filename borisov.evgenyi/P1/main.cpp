@@ -27,7 +27,7 @@ namespace borisov
     {
       return input_error;
     }
-    if (length < minLength)
+    if (length < min_length)
     {
       return short_sequence;
     }
