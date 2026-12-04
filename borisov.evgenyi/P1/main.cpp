@@ -2,34 +2,34 @@
 
 namespace borisov
 {
-  const int inputError = 1;
-  const int shortSequence = 2;
-  const int minLength = 3;
+  const int input_error = 1;
+  const int short_sequence = 2;
+  const int min_length = 3;
 
   int countSumDup()
   {
     int count = 0;
     int current = 0;
     int prev = 0;
-    int prevPrev = 0;
+    int prev_prev = 0;
     int length = 0;
     while ((std::cin >> current) && (current != 0))
     {
       ++length;
-      if ((length >= minLength) && (current == prev + prevPrev))
+      if ((length >= minLength) && (current == prev + prev_prev))
       {
         ++count;
       }
-      prevPrev = prev;
+      prev_prev = prev;
       prev = current;
     }
     if (!std::cin)
     {
-      return inputError;
+      return input_error;
     }
     if (length < minLength)
     {
-      return shortSequence;
+      return short_sequence;
     }
     std::cout << count << "\n";
     return 0;
@@ -39,11 +39,11 @@ namespace borisov
 int main()
 {
   const int status = borisov::countSumDup();
-  if (status == borisov::inputError)
+  if (status == borisov::input_error)
   {
     std::cerr << "input error\n";
   }
-  if (status == borisov::shortSequence)
+  if (status == borisov::short_sequence)
   {
     std::cerr << "sequence is too short\n";
   }
