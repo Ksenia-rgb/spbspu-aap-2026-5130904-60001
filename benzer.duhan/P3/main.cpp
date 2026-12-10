@@ -1,207 +1,175 @@
-
-
-#include <iostream>
+#include <cstddef>
+#include <cstdlib>
 #include <fstream>
-#include <new>
+#include <iostream>
 #include <limits>
+#include <memory>
+#include <new>
 
 namespace benzer {
 
-    int countLocalMax(const int* matrix, int rows, int cols) {
-        int count = 0;
+  std::size_t countLocalMax(const int* matrix, std::size_t rows, std::size_t cols)
+  {
+    std::size_t count = 0;
 
-        for (int i = 1; i < rows - 1; ++i) {
-            for (int j = 1; j < cols - 1; ++j) {
-                int value = matrix[i * cols + j];
-                bool isMax = true;
+    for (std::size_t i = 1; i + 1 < rows; ++i) {
+      for (std::size_t j = 1; j + 1 < cols; ++j) {
+        const int value = matrix[i * cols + j];
+        bool is_max = true;
 
-                for (int di = -1; di <= 1; ++di) {
-                    for (int dj = -1; dj <= 1; ++dj) {
-                        if (di == 0 && dj == 0) {
-                            continue;
-                        }
-
-                        int neighbor =
-                            matrix[(i + di) * cols + (j + dj)];
-
-                        if (value <= neighbor) {
-                            isMax = false;
-                        }
-                    }
-                }
-
-                if (isMax) {
-                    ++count;
-                }
+        for (std::size_t di = 0; di < 3; ++di) {
+          for (std::size_t dj = 0; dj < 3; ++dj) {
+            if (di == 1 && dj == 1) {
+              continue;
             }
+
+            const std::size_t neighbor_row = i + di - 1;
+            const std::size_t neighbor_col = j + dj - 1;
+
+            const int neighbor = matrix[neighbor_row * cols + neighbor_col];
+
+            if (value <= neighbor) {
+              is_max = false;
+            }
+          }
         }
 
-        return count;
+        if (is_max) {
+          ++count;
+        }
+      }
     }
 
-    int countLocalMin(const int* matrix, int rows, int cols) {
-        int count = 0;
+    return count;
+  }
 
-        for (int i = 1; i < rows - 1; ++i) {
-            for (int j = 1; j < cols - 1; ++j) {
-                int value = matrix[i * cols + j];
-                bool isMin = true;
+  std::size_t countLocalMin(const int* matrix, std::size_t rows, std::size_t cols)
+  {
+    std::size_t count = 0;
 
-                for (int di = -1; di <= 1; ++di) {
-                    for (int dj = -1; dj <= 1; ++dj) {
-                        if (di == 0 && dj == 0) {
-                            continue;
-                        }
+    for (std::size_t i = 1; i + 1 < rows; ++i) {
+      for (std::size_t j = 1; j + 1 < cols; ++j) {
+        const int value = matrix[i * cols + j];
+        bool is_min = true;
 
-                        int neighbor =
-                            matrix[(i + di) * cols + (j + dj)];
-
-                        if (value >= neighbor) {
-                            isMin = false;
-                        }
-                    }
-                }
-
-                if (isMin) {
-                    ++count;
-                }
+        for (std::size_t di = 0; di < 3; ++di) {
+          for (std::size_t dj = 0; dj < 3; ++dj) {
+            if (di == 1 && dj == 1) {
+              continue;
             }
+
+            const std::size_t neighbor_row = i + di - 1;
+            const std::size_t neighbor_col = j + dj - 1;
+
+            const int neighbor = matrix[neighbor_row * cols + neighbor_col];
+
+            if (value >= neighbor) {
+              is_min = false;
+            }
+          }
         }
 
-        return count;
+        if (is_min) {
+          ++count;
+        }
+      }
     }
+
+    return count;
+  }
 
 }
 
-int main(int argc, char* argv[]) {
-    if (argc != 4) {
-        std::cerr << "Error: expected 3 arguments\n";
-        return 1;
-    }
+int main(int argc, char* argv[])
+{
+  if (argc != 4) {
+    std::cerr << "Error: expected 3 arguments\n";
+    return 1;
+  }
 
-    int mode = 0;
+  if ((argv[1][0] != '1' && argv[1][0] != '2') || argv[1][1] != '\0') {
+    std::cerr << "Error: invalid mode\n";
+    return 1;
+  }
 
+  const int mode = argv[1][0] - '0';
+
+  std::ifstream input(argv[2]);
+
+  if (!input) {
+    std::cerr << "Error: cannot open input file\n";
+    return 2;
+  }
+
+  long long input_rows = 0;
+  long long input_cols = 0;
+
+  if (!(input >> input_rows >> input_cols) || input_rows < 0 || input_cols < 0
+      || ((input_rows == 0) != (input_cols == 0))) {
+    std::cerr << "Error: invalid matrix dimensions\n";
+    return 2;
+  }
+
+  const std::size_t rows = static_cast< std::size_t >(input_rows);
+  const std::size_t cols = static_cast< std::size_t >(input_cols);
+
+  if (rows != 0 && cols > std::numeric_limits< std::size_t >::max() / rows) {
+    std::cerr << "Error: matrix is too large\n";
+    return 2;
+  }
+
+  const std::size_t size = rows * cols;
+
+  constexpr std::size_t fixed_capacity = 10000;
+
+  if (mode == 1 && size > fixed_capacity) {
+    std::cerr << "Error: matrix exceeds fixed array limit\n";
+    return 2;
+  }
+
+  int fixed_matrix[fixed_capacity] = {};
+  int* dynamic_matrix = nullptr;
+  int* matrix = std::addressof(fixed_matrix[0]);
+
+  if (mode == 2) {
     try {
-        std::size_t pos = 0;
-        mode = std::stoi(argv[1], &pos);
-
-        if (pos != std::string(argv[1]).size() ||
-            (mode != 1 && mode != 2)) {
-            std::cerr << "Error: invalid mode\n";
-            return 1;
-        }
-    } catch (...) {
-        std::cerr << "Error: invalid mode\n";
-        return 1;
+      dynamic_matrix = new int[size];
+    } catch (const std::bad_alloc&) {
+      std::cerr << "Error: memory allocation failed\n";
+      return 2;
     }
 
-    std::ifstream input(argv[2]);
+    matrix = dynamic_matrix;
+  }
 
-    if (!input.is_open()) {
-        std::cerr << "Error: cannot open input file\n";
-        return 2;
+  for (std::size_t i = 0; i < size; ++i) {
+    long long value = 0;
+
+    if (!(input >> value) || value < std::numeric_limits< int >::min() || value > std::numeric_limits< int >::max()) {
+      std::cerr << "Error: invalid matrix data\n";
+      delete[] dynamic_matrix;
+      return 2;
     }
 
-    long long r, c;
+    matrix[i] = static_cast< int >(value);
+  }
 
-    if (!(input >> r >> c) || r < 0 || c < 0 ||
-        ((r == 0) != (c == 0)) ||
-        r > std::numeric_limits<int>::max() ||
-        c > std::numeric_limits<int>::max()) {
-        std::cerr << "Error: invalid matrix dimensions\n";
-        return 2;
-    }
+  std::ofstream output(argv[3]);
 
-    if (r != 0 && c > std::numeric_limits<int>::max() / r) {
-        std::cerr << "Error: matrix is too large\n";
-        return 2;
-    }
+  if (!output) {
+    std::cerr << "Error: cannot open output file\n";
+    delete[] dynamic_matrix;
+    return 2;
+  }
 
-    int rows = static_cast<int>(r);
-    int cols = static_cast<int>(c);
-    int size = rows * cols;
+  const std::size_t max_count = benzer::countLocalMax(matrix, rows, cols);
 
-    if (mode == 1 && size > 10000) {
-        std::cerr << "Error: matrix exceeds fixed array limit\n";
-        return 2;
-    }
+  const std::size_t min_count = benzer::countLocalMin(matrix, rows, cols);
 
-    int fixedMatrix[10000];
-    int* matrix = nullptr;
+  output << max_count << '\n';
+  output << min_count << '\n';
 
-    if (size > 0) {
-        if (mode == 2) {
-            matrix = new (std::nothrow) int[size];
+  delete[] dynamic_matrix;
 
-            if (matrix == nullptr) {
-                std::cerr << "Error: memory allocation failed\n";
-                return 2;
-            }
-        } else {
-            matrix = fixedMatrix;
-        }
-    }
-
-    for (int i = 0; i < size; ++i) {
-        long long value;
-
-        if (!(input >> value) ||
-            value < std::numeric_limits<int>::min() ||
-            value > std::numeric_limits<int>::max()) {
-            std::cerr << "Error: invalid matrix data\n";
-
-            if (mode == 2) {
-                delete[] matrix;
-            }
-
-            return 2;
-        }
-
-        matrix[i] = static_cast<int>(value);
-    }
-
-    std::string extra;
-
-    if (input >> extra) {
-        std::cerr << "Error: extra data in input file\n";
-
-        if (mode == 2) {
-            delete[] matrix;
-        }
-
-        return 2;
-    }
-
-    input.close();
-
-    std::ofstream output(argv[3]);
-
-    if (!output.is_open()) {
-        std::cerr << "Error: cannot open output file\n";
-
-        if (mode == 2) {
-            delete[] matrix;
-        }
-
-        return 2;
-    }
-
-    int maxCount = 0;
-    int minCount = 0;
-
-    if (size > 0) {
-        maxCount = benzer::countLocalMax(matrix, rows, cols);
-        minCount = benzer::countLocalMin(matrix, rows, cols);
-    }
-
-    output << maxCount << '\n';
-    output << minCount << '\n';
-
-    output.close();
-
-    if (mode == 2) {
-        delete[] matrix;
-    }
-
-    return 0;
+  return 0;
 }
