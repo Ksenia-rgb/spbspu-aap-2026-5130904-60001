@@ -5,16 +5,16 @@
 #include <type_traits>
 #include <vector>
 
-#include <circle.hpp>
-#include <diamond.hpp>
-#include <ellipse.hpp>
-#include <rectangle.hpp>
-#include <ring.hpp>
-#include <rubber.hpp>
-#include <shape-utils.hpp>
-#include <shape.hpp>
-#include <square.hpp>
-#include <triangle.hpp>
+#include "../common/circle.hpp"
+#include "../common/diamond.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/rubber.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/shape.hpp"
+#include "../common/square.hpp"
+#include "../common/triangle.hpp"
 
 static_assert(std::is_trivially_copyable< sharov::point_t >::value, "point_t must be trivially copyable");
 static_assert(std::is_standard_layout< sharov::point_t >::value, "point_t must have the standard layout");

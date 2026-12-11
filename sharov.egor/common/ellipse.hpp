@@ -1,8 +1,8 @@
 #ifndef ELLIPSE_HPP
 #define ELLIPSE_HPP
 
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace sharov {
   class Ellipse: public Shape {

@@ -1,6 +1,6 @@
-#include <rectangle.hpp>
+#include "rectangle.hpp"
 
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 namespace sharov {
   Rectangle::Rectangle(double width, double height, const point_t &center):

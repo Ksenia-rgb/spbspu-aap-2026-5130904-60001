@@ -1,6 +1,6 @@
-#include <square.hpp>
+#include "square.hpp"
 
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 namespace sharov {
   Square::Square(double side, const point_t &center):

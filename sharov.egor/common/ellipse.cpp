@@ -1,6 +1,6 @@
-#include <ellipse.hpp>
+#include "ellipse.hpp"
 
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 namespace sharov {
   Ellipse::Ellipse(double horizontal_radius, double vertical_radius, const point_t &center):

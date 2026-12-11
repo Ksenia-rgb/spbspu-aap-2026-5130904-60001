@@ -1,6 +1,6 @@
-#include <ring.hpp>
+#include "ring.hpp"
 
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 namespace sharov {
   Ring::Ring(double outer_radius, double inner_radius, const point_t &center):

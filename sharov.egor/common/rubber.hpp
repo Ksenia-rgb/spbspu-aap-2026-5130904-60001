@@ -1,8 +1,8 @@
 #ifndef RUBBER_HPP
 #define RUBBER_HPP
 
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace sharov {
   class Rubber: public Shape {

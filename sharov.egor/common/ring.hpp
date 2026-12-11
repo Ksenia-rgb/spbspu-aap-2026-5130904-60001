@@ -1,8 +1,8 @@
 #ifndef RING_HPP
 #define RING_HPP
 
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace sharov {
   class Ring: public Shape {

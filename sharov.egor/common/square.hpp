@@ -1,8 +1,8 @@
 #ifndef SQUARE_HPP
 #define SQUARE_HPP
 
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace sharov {
   class Square: public Shape {

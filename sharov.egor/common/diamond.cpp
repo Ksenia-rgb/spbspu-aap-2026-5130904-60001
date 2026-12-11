@@ -1,6 +1,6 @@
-#include <diamond.hpp>
+#include "diamond.hpp"
 
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 namespace sharov {
   Diamond::Diamond(double horizontal_diagonal, double vertical_diagonal, const point_t &center):

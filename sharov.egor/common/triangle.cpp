@@ -1,10 +1,10 @@
-#include <triangle.hpp>
+#include "triangle.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 
 namespace sharov {
   namespace {
