@@ -2,10 +2,10 @@
 #include <stdexcept>
 
 #include "composite-shape.hpp"
-#include "polygon.hpp"
-#include "rectangle.hpp"
-#include "regular.hpp"
-#include "shape-utils.hpp"
+#include "../common/polygon.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/regular.hpp"
+#include "../common/shape-utils.hpp"
 
 namespace degtyarev
 {
