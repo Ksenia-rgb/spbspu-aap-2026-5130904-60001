@@ -1,32 +1,14 @@
 #ifndef MATRIX_IO_HPP
 #define MATRIX_IO_HPP
 
+#include <cstddef>
 #include <istream>
 #include <ostream>
 
-#include "matrix.hpp"
-
 namespace sharov {
-  enum class MatrixReadStatus {
-    success,
-    emptyInput,
-    notEnoughElements,
-    invalidToken,
-    valueOverflow,
-    negativeDimension,
-    elementLimitExceeded,
-    extraElements
-  };
-
-  struct MatrixSize {
-    int rows;
-    int columns;
-  };
-
-  MatrixReadStatus readMatrixSize(std::istream &input, int max_element_count, MatrixSize &size);
-  MatrixReadStatus readMatrixElements(std::istream &input, Matrix &matrix);
-  const char *getMatrixReadMessage(MatrixReadStatus status);
-  void writeMatrix(std::ostream &output, const Matrix &matrix);
+  std::istream &readMatrixSize(std::istream &input, std::size_t &rows, std::size_t &columns);
+  std::istream &readMatrix(std::istream &input, long long *data, std::size_t element_count);
+  std::ostream &writeMatrix(std::ostream &output, const long long *data, std::size_t rows, std::size_t columns);
 }
 
 #endif

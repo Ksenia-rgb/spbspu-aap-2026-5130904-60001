@@ -1,26 +1,23 @@
 #include "variants.hpp"
 
-#include "matrix.hpp"
+#include <cstddef>
 
 namespace sharov {
-  long long getMinAntiDiagonalSum(const Matrix &matrix)
+  long long getMinAntiDiagonalSum(const long long *data, std::size_t rows, std::size_t columns)
   {
-    const int rows = matrix.getRows();
-    const int columns = matrix.getCols();
-    const int size = rows < columns ? rows : columns;
+    const std::size_t size = rows < columns ? rows : columns;
     if (size == 0) {
       return 0;
     }
     long long minimum = 0;
     bool has_value = false;
-    const int diagonalCount = 2 * size - 1;
-    for (int diagonal_index = 0; diagonal_index < diagonalCount; ++diagonal_index) {
+    const std::size_t diagonal_count = 2 * size - 1;
+    for (std::size_t diagonal_index = 0; diagonal_index < diagonal_count; ++diagonal_index) {
+      const std::size_t first_row = diagonal_index < size ? 0 : diagonal_index - size + 1;
+      const std::size_t last_row = diagonal_index < size ? diagonal_index : size - 1;
       long long sum = 0;
-      for (int row = 0; row < size; ++row) {
-        const int column = diagonal_index - row;
-        if (column >= 0 && column < size) {
-          sum += matrix.at(row, column);
-        }
+      for (std::size_t row = first_row; row <= last_row; ++row) {
+        sum += data[row * columns + (diagonal_index - row)];
       }
       if (!has_value || sum < minimum) {
         minimum = sum;
@@ -30,22 +27,20 @@ namespace sharov {
     return minimum;
   }
 
-  void addWaveLayerIncrements(Matrix &matrix)
+  void addWaveLayerIncrements(long long *data, std::size_t rows, std::size_t columns)
   {
-    const int rows = matrix.getRows();
-    const int columns = matrix.getCols();
-    for (int row = 0; row < rows; ++row) {
-      const int oppositeRow = rows - 1 - row;
-      for (int column = 0; column < columns; ++column) {
-        const int oppositeColumn = columns - 1 - column;
-        int layer = row < column ? row : column;
-        if (oppositeRow < layer) {
-          layer = oppositeRow;
+    for (std::size_t row = 0; row < rows; ++row) {
+      const std::size_t opposite_row = rows - 1 - row;
+      for (std::size_t column = 0; column < columns; ++column) {
+        const std::size_t opposite_column = columns - 1 - column;
+        std::size_t layer = row < column ? row : column;
+        if (opposite_row < layer) {
+          layer = opposite_row;
         }
-        if (oppositeColumn < layer) {
-          layer = oppositeColumn;
+        if (opposite_column < layer) {
+          layer = opposite_column;
         }
-        matrix.at(row, column) += layer + 1;
+        data[row * columns + column] += static_cast< long long >(layer) + 1;
       }
     }
   }
