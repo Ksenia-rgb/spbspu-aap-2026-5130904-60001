@@ -1,10 +1,10 @@
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <fstream>
 #include <iostream>
 #include <new>
-#include <string>
 
 #include "matrix-io.hpp"
 #include "variants.hpp"
@@ -69,7 +69,7 @@ int main(int argc, char *argv[])
     return DATA_ERROR_CODE;
   }
   input >> std::ws;
-  if (input.peek() != std::char_traits< char >::eof()) {
+  if (input.peek() != EOF) {
     std::cerr << "input error: file contains extra numbers\n";
     delete[] dynamic_data;
     return DATA_ERROR_CODE;
