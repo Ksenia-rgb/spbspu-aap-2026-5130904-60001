@@ -2,9 +2,9 @@
 #include <utility>
 #include <stdexcept>
 #include <cstddef>
-#include <base-types.hpp>
-#include <shape.hpp>
-#include <shape-utils.hpp>
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/shape-utils.hpp"
 
 nosov::CompositeShape::CompositeShape():
   shapes_(nullptr),

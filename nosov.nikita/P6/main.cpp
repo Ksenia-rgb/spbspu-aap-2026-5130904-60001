@@ -1,9 +1,9 @@
 #include <iostream>
 #include <exception>
-#include <base-types.hpp>
-#include <rectangle.hpp>
-#include <ellipse.hpp>
-#include <shape-utils.hpp>
+#include "../common/base-types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/shape-utils.hpp"
 #include "composite-shape.hpp"
 
 int main()

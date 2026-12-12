@@ -1,11 +1,11 @@
-#include <shape-utils.hpp>
+#include "shape-utils.hpp"
 #include <stdexcept>
 #include <iostream>
 #include <istream>
 #include <cmath>
 #include <cstddef>
-#include <base-types.hpp>
-#include <shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 bool nosov::readScale(std::istream& input, point_t& pos, double& factor)
 {
