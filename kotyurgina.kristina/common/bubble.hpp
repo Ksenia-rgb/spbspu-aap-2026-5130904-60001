@@ -16,6 +16,8 @@ namespace kotyurgina
     void move(double dx, double dy) override;
     void scale(double factor) override;
 
+    Shape* clone() const override;
+
   private:
     double radius_;
     point_t circle_center_;

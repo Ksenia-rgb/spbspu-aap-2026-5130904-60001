@@ -40,3 +40,8 @@ void kotyurgina::Rectangle::scale(double factor)
   rect_.width *= factor;
   rect_.height *= factor;
 }
+
+kotyurgina::Shape* kotyurgina::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

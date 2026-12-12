@@ -52,3 +52,8 @@ void kotyurgina::Bubble::scale(double factor)
   circle_center_.y = pos_.y + (circle_center_.y - pos_.y) * factor;
   radius_ *= factor;
 }
+
+kotyurgina::Shape* kotyurgina::Bubble::clone() const
+{
+  return new Bubble(*this);
+}

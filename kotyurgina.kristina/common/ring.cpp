@@ -44,3 +44,8 @@ void kotyurgina::Ring::scale(double factor)
   outer_radius_ *= factor;
   inner_radius_ *= factor;
 }
+
+kotyurgina::Shape* kotyurgina::Ring::clone() const
+{
+  return new Ring(*this);
+}
