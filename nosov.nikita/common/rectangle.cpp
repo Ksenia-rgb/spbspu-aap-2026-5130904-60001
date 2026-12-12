@@ -1,12 +1,13 @@
 #include "rectangle.hpp"
 #include <stdexcept>
+#include <cmath>
 
 nosov::Rectangle::Rectangle(const point_t& pos, double width, double height):
   width_(width),
   height_(height),
   pos_(pos)
 {
-  if (width <= 0 || height <= 0)
+  if (!std::isfinite(width) || !std::isfinite(height) || width <= 0 || height <= 0)
   {
     throw std::invalid_argument("Bad Input");
   }
@@ -35,10 +36,15 @@ void nosov::Rectangle::move(double dx, double dy)
 
 void nosov::Rectangle::scale(double k)
 {
-  if (k <= 0)
+  if (!std::isfinite(k) || k <= 0)
   {
     throw std::invalid_argument("Bad Input");
   }
   width_ *= k;
   height_ *= k;
+}
+
+nosov::Shape* nosov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }

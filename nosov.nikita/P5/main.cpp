@@ -2,33 +2,9 @@
 #include <cstddef>
 #include <exception>
 #include <cmath>
-#include "rectangle.hpp"
-#include "ellipse.hpp"
-#include "shape-utils.hpp"
-
-namespace nosov
-{
-  void printShapes(const Shape* const* shapes, std::size_t count);
-}
-
-void nosov::printShapes(const Shape* const* shapes, std::size_t count)
-{
-  double sum = 0.0;
-  for (std::size_t i = 0; i < count; ++i)
-  {
-    const double area = shapes[i]->getArea();
-    std::cout << area << '\n';
-    sum += area;
-
-    const rectangle_t frame = shapes[i]->getFrameRect();
-    std::cout << frame.width << ' ' << frame.height << ' ' << frame.pos.x << ' ' << frame.pos.y << '\n';
-  }
-
-  std::cout << sum << '\n';
-
-  const rectangle_t frame = getFrameRect(shapes, count);
-  std::cout << frame.width << ' ' << frame.height << ' ' << frame.pos.x << ' ' << frame.pos.y << '\n';
-}
+#include "../common/rectangle.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/shape-utils.hpp"
 
 int main()
 {
