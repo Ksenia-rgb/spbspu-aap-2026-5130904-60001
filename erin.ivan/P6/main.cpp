@@ -4,6 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <rectangle.hpp>
+#include <square.hpp>
 #include "composite-shape.hpp"
 
 namespace erin
@@ -64,10 +65,11 @@ int main()
   try
   {
     constexpr erin::rectangle_t first = {4.0, 6.0, {1.0, 2.0}};
-    constexpr erin::rectangle_t second = {2.0, 4.0, {-3.0, 1.0}};
+    constexpr double side = 5.0;
+    constexpr erin::point_t squarePos = {-3.0, 1.0};
     erin::CompositeShape shapes;
     shapes.append(erin::Rectangle(first.pos, first.width, first.height));
-    shapes.append(erin::Rectangle(second.pos, second.width, second.height));
+    shapes.append(erin::Square(squarePos, side));
     std::cout << std::fixed << std::setprecision(2) << "Before:\n";
     erin::printAll(std::cout, shapes);
     erin::point_t point{};
