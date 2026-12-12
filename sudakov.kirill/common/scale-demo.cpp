@@ -1,6 +1,7 @@
 #include "scale-demo.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <istream>
 #include <ostream>
 #include <stdexcept>
