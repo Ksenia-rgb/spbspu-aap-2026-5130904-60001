@@ -14,6 +14,11 @@ namespace sudakov
     }
   }
 
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
   double Rectangle::getArea() const
   {
     return rect_.width * rect_.height;

@@ -1,16 +1,17 @@
-#ifndef DIAMOND_HPP
-#define DIAMOND_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace sudakov
 {
-  class Diamond: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Diamond(double d1, double d2, point_t pos);
+    Rectangle(double width, double height, point_t pos);
 
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t pos) override;
@@ -18,9 +19,7 @@ namespace sudakov
     void scale(double factor) override;
 
   private:
-    double d1_;
-    double d2_;
-    point_t pos_;
+    rectangle_t rect_;
   };
 }
 

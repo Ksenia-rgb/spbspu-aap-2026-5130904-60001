@@ -16,6 +16,11 @@ namespace sudakov
     }
   }
 
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
+
   double Diamond::getArea() const
   {
     return d1_ * d2_ / 2;
