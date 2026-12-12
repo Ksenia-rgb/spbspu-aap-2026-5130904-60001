@@ -2,7 +2,7 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 namespace erin
 {
@@ -25,12 +25,9 @@ namespace erin
     const Shape &last() const;
     Shape &at(std::size_t index);
     const Shape &at(std::size_t index) const;
-    // Precondition for get: index < size().
     Shape &get(std::size_t index) noexcept;
     const Shape &get(std::size_t index) const noexcept;
-    // Throws std::out_of_range for an invalid index.
     void remove(std::size_t index);
-    // Both operations throw std::out_of_range when empty.
     void dropFirst();
     void dropLast();
     void clear() noexcept;

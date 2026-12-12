@@ -62,11 +62,11 @@ namespace erin
     {
       throw std::out_of_range("Invalid insertion index");
     }
-    if (size_ == std::numeric_limits<std::size_t>::max())
+    if (size_ == std::numeric_limits< std::size_t >::max())
     {
       throw std::length_error("Too many shapes");
     }
-    std::unique_ptr<Shape *[]> next(new Shape *[size_ + 1]);
+    std::unique_ptr< Shape *[] > next(new Shape *[size_ + 1]);
     for (std::size_t i = 0; i < index; ++i)
     {
       next[i] = items_[i];

@@ -29,8 +29,9 @@ double erin::Triangle::getArea() const
 erin::point_t erin::Triangle::center() const
 {
   constexpr double count = 3.0;
-  return {(vertices_[0].x + vertices_[1].x + vertices_[2].x) / count,
-    (vertices_[0].y + vertices_[1].y + vertices_[2].y) / count};
+  const double x = (vertices_[0].x + vertices_[1].x + vertices_[2].x) / count;
+  const double y = (vertices_[0].y + vertices_[1].y + vertices_[2].y) / count;
+  return {x, y};
 }
 
 erin::rectangle_t erin::Triangle::getFrameRect() const
@@ -39,7 +40,7 @@ erin::rectangle_t erin::Triangle::getFrameRect() const
   double right = left;
   double bottom = vertices_[0].y;
   double top = bottom;
-  for (const point_t &p: vertices_)
+  for (const point_t &p : vertices_)
   {
     left = std::min(left, p.x);
     right = std::max(right, p.x);
@@ -58,7 +59,7 @@ void erin::Triangle::move(const point_t &pos)
 
 void erin::Triangle::move(double dx, double dy)
 {
-  for (point_t &p: vertices_)
+  for (point_t &p : vertices_)
   {
     p.x += dx;
     p.y += dy;
@@ -72,7 +73,7 @@ void erin::Triangle::scale(double k)
     throw std::invalid_argument("Invalid scale factor");
   }
   const point_t mid = center();
-  for (point_t &p: vertices_)
+  for (point_t &p : vertices_)
   {
     p.x = mid.x + (p.x - mid.x) * k;
     p.y = mid.y + (p.y - mid.y) * k;
