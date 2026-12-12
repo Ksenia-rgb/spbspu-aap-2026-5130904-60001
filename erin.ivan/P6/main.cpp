@@ -20,10 +20,10 @@ namespace erin
     return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
   }
 
-  void printRect(std::ostream &out, const rectangle_t &r)
+  void printRect(std::ostream &out, const rectangle_t &box)
   {
-    out << "w=" << r.width << " h=" << r.height;
-    out << " pos=(" << r.pos.x << ", " << r.pos.y << ")\n";
+    out << "w=" << box.width << " h=" << box.height;
+    out << " pos=(" << box.pos.x << ", " << box.pos.y << ")\n";
   }
 
   void printAll(std::ostream &out, const CompositeShape &shapes)
@@ -33,17 +33,17 @@ namespace erin
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
       const Shape &shape = shapes.get(i);
-      const rectangle_t r = shape.getFrameRect();
-      frame = i == 0 ? r : frameUnion(frame, r);
+      const rectangle_t box = shape.getFrameRect();
+      frame = i == 0 ? box : frameUnion(frame, box);
       sum += shape.getArea();
       out << "Shape " << i + 1 << ": area=" << shape.getArea() << ", frame: ";
-      printRect(out, r);
+      printRect(out, box);
     }
     out << "Total area: " << sum << "\nTotal frame: ";
     printRect(out, frame);
   }
 
-  void scaleAll(CompositeShape &shapes, const point_t &pt, double k)
+  void scaleAll(CompositeShape &shapes, const point_t &pivot, double k)
   {
     if (!(k > 0.0))
     {
@@ -53,7 +53,7 @@ namespace erin
     {
       Shape &shape = shapes.get(i);
       const point_t before = shape.getFrameRect().pos;
-      shape.move(pt);
+      shape.move(pivot);
       const point_t after = shape.getFrameRect().pos;
       shape.scale(k);
       shape.move((before.x - after.x) * k, (before.y - after.y) * k);
@@ -65,24 +65,24 @@ int main()
 {
   try
   {
-    constexpr erin::rectangle_t first = {4.0, 6.0, {1.0, 2.0}};
+    constexpr erin::rectangle_t rect = {4.0, 6.0, {1.0, 2.0}};
     constexpr double side = 5.0;
-    constexpr erin::point_t squarePos = {-3.0, 1.0};
+    constexpr erin::point_t sqPos = {-3.0, 1.0};
     erin::CompositeShape shapes;
-    shapes.append(erin::Rectangle(first.pos, first.width, first.height));
-    shapes.append(erin::Square(squarePos, side));
+    shapes.append(erin::Rectangle(rect.pos, rect.width, rect.height));
+    shapes.append(erin::Square(sqPos, side));
     constexpr erin::point_t b = {4.0, 0.0};
     constexpr erin::point_t c = {0.0, 3.0};
     shapes.append(erin::Triangle({0.0, 0.0}, b, c));
     std::cout << std::fixed << std::setprecision(2) << "Before:\n";
     erin::printAll(std::cout, shapes);
-    erin::point_t point{};
+    erin::point_t pivot{};
     double k = 0.0;
-    if (!(std::cin >> point.x >> point.y >> k))
+    if (!(std::cin >> pivot.x >> pivot.y >> k))
     {
       throw std::invalid_argument("Invalid input");
     }
-    erin::scaleAll(shapes, point, k);
+    erin::scaleAll(shapes, pivot, k);
     std::cout << "After:\n";
     erin::printAll(std::cout, shapes);
   }
