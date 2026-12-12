@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <rectangle.hpp>
 #include <square.hpp>
+#include <triangle.hpp>
 #include "composite-shape.hpp"
 
 namespace erin
@@ -70,6 +71,9 @@ int main()
     erin::CompositeShape shapes;
     shapes.append(erin::Rectangle(first.pos, first.width, first.height));
     shapes.append(erin::Square(squarePos, side));
+    constexpr erin::point_t b = {4.0, 0.0};
+    constexpr erin::point_t c = {0.0, 3.0};
+    shapes.append(erin::Triangle({0.0, 0.0}, b, c));
     std::cout << std::fixed << std::setprecision(2) << "Before:\n";
     erin::printAll(std::cout, shapes);
     erin::point_t point{};
