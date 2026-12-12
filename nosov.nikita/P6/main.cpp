@@ -1,52 +1,36 @@
 #include <iostream>
 #include <exception>
-#include <cmath>
-#include "../common/base-types.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/ellipse.hpp"
+#include <base-types.hpp>
+#include <rectangle.hpp>
+#include <ellipse.hpp>
+#include <shape-utils.hpp>
 #include "composite-shape.hpp"
-#include "composite-shape-utils.hpp"
 
 int main()
 {
   try
   {
-    const double r1_width = 4.0;
-    const double r1_height = 6.0;
-
-    const double e1_x = 2.0;
-    const double e1_y = 3.0;
-    const double e1_a = 2.0;
-    const double e1_b = 3.0;
-
-    const double r2_x = 5.0;
-    const double r2_y = 5.0;
-    const double r2_width = 2.0;
-    const double r2_height = 4.0;
-
-    const nosov::Rectangle r1({0.0, 0.0}, r1_width, r1_height);
-    const nosov::Ellipse e1({e1_x, e1_y}, e1_a, e1_b);
-    const nosov::Rectangle r2({r2_x, r2_y}, r2_width, r2_height);
+    const nosov::rectangle_t first{4.0, 6.0, {0.0, 0.0}};
+    const nosov::rectangle_t last{2.0, 4.0, {5.0, 5.0}};
+    const nosov::point_t center{2.0, 3.0};
+    const double radius_x = 2.0;
+    const double radius_y = 3.0;
 
     nosov::CompositeShape shapes;
-    shapes.append(r1);
-    shapes.append(e1);
-    shapes.append(r2);
+    shapes.append(nosov::Rectangle(last.pos, last.width, last.height));
+    shapes.preappend(nosov::Rectangle(first.pos, first.width, first.height));
+    shapes.add(1, nosov::Ellipse(center, radius_x, radius_y));
 
     nosov::printShapes(shapes);
 
-    double x = 0;
-    double y = 0;
-    double k = 0;
-
-    std::cin >> x >> y >> k;
-    if (!std::cin || k <= 0 || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k))
+    nosov::point_t pos{};
+    double k = 0.0;
+    if (!nosov::readScale(std::cin, pos, k))
     {
       std::cerr << "Bad Input" << '\n';
       return 1;
     }
 
-    const nosov::point_t pos{x, y};
     nosov::scaleShapes(shapes, pos, k);
 
     nosov::printShapes(shapes);

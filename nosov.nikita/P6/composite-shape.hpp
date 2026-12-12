@@ -2,7 +2,9 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include "../common/shape.hpp"
+#include <stdexcept>
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace nosov
 {
@@ -42,7 +44,22 @@ namespace nosov
   private:
     Shape** shapes_;
     std::size_t size_;
+
+    void eraseUnchecked(std::size_t index);
   };
+
+  void printShapes(const CompositeShape& shapes);
+  void scaleShapes(CompositeShape& shapes, const point_t& pos, double k);
+  rectangle_t getFrameRect(const CompositeShape& shapes);
+}
+
+inline void nosov::CompositeShape::remove(std::size_t index)
+{
+  if (index >= size())
+  {
+    throw std::out_of_range("Index out of range");
+  }
+  eraseUnchecked(index);
 }
 
 #endif

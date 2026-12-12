@@ -2,7 +2,9 @@
 #include <utility>
 #include <stdexcept>
 #include <cstddef>
-#include "../common/shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
+#include <shape-utils.hpp>
 
 nosov::CompositeShape::CompositeShape():
   shapes_(nullptr),
@@ -198,13 +200,8 @@ const nosov::Shape& nosov::CompositeShape::last() const
   return get(size_ - 1);
 }
 
-void nosov::CompositeShape::remove(std::size_t index)
+void nosov::CompositeShape::eraseUnchecked(std::size_t index)
 {
-  if (index >= size_)
-  {
-    throw std::out_of_range("Index out of range");
-  }
-
   if (size_ == 1)
   {
     clear();
@@ -252,4 +249,19 @@ nosov::Shape* const* nosov::CompositeShape::data() noexcept
 const nosov::Shape* const* nosov::CompositeShape::data() const noexcept
 {
   return shapes_;
+}
+
+void nosov::printShapes(const CompositeShape& shapes)
+{
+  printShapes(shapes.data(), shapes.size());
+}
+
+void nosov::scaleShapes(CompositeShape& shapes, const point_t& pos, double k)
+{
+  scaleShapes(shapes.data(), shapes.size(), pos, k);
+}
+
+nosov::rectangle_t nosov::getFrameRect(const CompositeShape& shapes)
+{
+  return getFrameRect(shapes.data(), shapes.size());
 }

@@ -1,10 +1,20 @@
-#include "shape-utils.hpp"
+#include <shape-utils.hpp>
 #include <stdexcept>
 #include <iostream>
+#include <istream>
 #include <cmath>
 #include <cstddef>
-#include "base-types.hpp"
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
+
+bool nosov::readScale(std::istream& input, point_t& pos, double& factor)
+{
+  if (!(input >> pos.x >> pos.y >> factor))
+  {
+    return false;
+  }
+  return std::isfinite(pos.x) && std::isfinite(pos.y) && std::isfinite(factor) && factor > 0;
+}
 
 void nosov::scaleShapes(Shape* const* const shapes, std::size_t count, const point_t& pos, double k)
 {

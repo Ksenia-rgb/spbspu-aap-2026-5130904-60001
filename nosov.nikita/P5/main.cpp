@@ -1,12 +1,11 @@
 #include <iostream>
 #include <cstddef>
 #include <exception>
-#include <cmath>
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/ellipse.hpp"
-#include "../common/shape-utils.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
+#include <rectangle.hpp>
+#include <ellipse.hpp>
+#include <shape-utils.hpp>
 
 int main()
 {
@@ -34,18 +33,14 @@ int main()
 
     nosov::printShapes(shapes, count);
 
-    double x = 0;
-    double y = 0;
-    double k = 0;
-
-    std::cin >> x >> y >> k;
-    if (!std::cin || k <= 0 || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k))
+    nosov::point_t pos{};
+    double k = 0.0;
+    if (!nosov::readScale(std::cin, pos, k))
     {
       std::cerr << "Bad Input" << '\n';
       return 1;
     }
 
-    const nosov::point_t pos{x, y};
     nosov::scaleShapes(shapes, count, pos, k);
 
     nosov::printShapes(shapes, count);
