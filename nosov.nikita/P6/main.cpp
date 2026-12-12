@@ -1,9 +1,10 @@
 #include <iostream>
-#include <cstddef>
 #include <exception>
 #include <cmath>
+#include "../common/base-types.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/ellipse.hpp"
+#include "composite-shape.hpp"
 #include "composite-shape-utils.hpp"
 
 int main()
@@ -23,9 +24,9 @@ int main()
     const double r2_width = 2.0;
     const double r2_height = 4.0;
 
-    nosov::Rectangle r1({0.0, 0.0}, r1_width, r1_height);
-    nosov::Ellipse e1({e1_x, e1_y}, e1_a, e1_b);
-    nosov::Rectangle r2({r2_x, r2_y}, r2_width, r2_height);
+    const nosov::Rectangle r1({0.0, 0.0}, r1_width, r1_height);
+    const nosov::Ellipse e1({e1_x, e1_y}, e1_a, e1_b);
+    const nosov::Rectangle r2({r2_x, r2_y}, r2_width, r2_height);
 
     nosov::CompositeShape shapes;
     shapes.append(r1);
@@ -53,7 +54,8 @@ int main()
   catch (const std::exception& e)
   {
     std::cerr << e.what() << '\n';
-    return 2;
+    const int shape_error = 2;
+    return shape_error;
   }
   return 0;
 }

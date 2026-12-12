@@ -2,8 +2,11 @@
 #include <stdexcept>
 #include <iostream>
 #include <cmath>
+#include <cstddef>
+#include "base-types.hpp"
+#include "shape.hpp"
 
-void nosov::scaleShapes(Shape* const* shapes, std::size_t count, const point_t& pos, double k)
+void nosov::scaleShapes(Shape* const* const shapes, std::size_t count, const point_t& pos, double k)
 {
   if (!std::isfinite(k) || k <= 0 || !std::isfinite(pos.x) || !std::isfinite(pos.y))
   {
@@ -21,7 +24,7 @@ void nosov::scaleShapes(Shape* const* shapes, std::size_t count, const point_t& 
   }
 }
 
-nosov::rectangle_t nosov::getFrameRect(const Shape* const* shapes, std::size_t count)
+nosov::rectangle_t nosov::getFrameRect(const Shape* const* const shapes, std::size_t count)
 {
   if (count == 0)
   {
@@ -74,7 +77,7 @@ nosov::rectangle_t nosov::getFrameRect(const Shape* const* shapes, std::size_t c
   return {width, height, pos};
 }
 
-void nosov::printShapes(const Shape* const* shapes, std::size_t count)
+void nosov::printShapes(const Shape* const* const shapes, std::size_t count)
 {
   double sum = 0.0;
   for (std::size_t i = 0; i < count; ++i)

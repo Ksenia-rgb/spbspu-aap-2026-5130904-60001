@@ -1,6 +1,8 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 #include <cmath>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 nosov::Rectangle::Rectangle(const point_t& pos, double width, double height):
   width_(width),

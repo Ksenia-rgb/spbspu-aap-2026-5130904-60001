@@ -1,6 +1,8 @@
 #include "composite-shape.hpp"
 #include <utility>
 #include <stdexcept>
+#include <cstddef>
+#include "../common/shape.hpp"
 
 nosov::CompositeShape::CompositeShape():
   shapes_(nullptr),
@@ -21,7 +23,7 @@ nosov::CompositeShape::CompositeShape(const CompositeShape& other):
     return;
   }
 
-  shapes_ = new Shape*[size_]{};
+  shapes_ = new Shape*[size_]();
 
   try
   {
@@ -241,7 +243,6 @@ void nosov::CompositeShape::dropLast()
   }
   remove(size_ - 1);
 }
-
 
 nosov::Shape* const* nosov::CompositeShape::data() noexcept
 {

@@ -1,6 +1,7 @@
 #ifndef ELLIPSE_HPP
 #define ELLIPSE_HPP
 
+#include "base-types.hpp"
 #include "shape.hpp"
 
 namespace nosov

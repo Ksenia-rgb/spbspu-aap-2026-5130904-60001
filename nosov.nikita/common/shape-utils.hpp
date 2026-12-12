@@ -2,6 +2,7 @@
 #define SHAPE_UTILS_HPP
 
 #include <cstddef>
+#include "base-types.hpp"
 #include "shape.hpp"
 
 namespace nosov

@@ -1,4 +1,6 @@
 #include "composite-shape-utils.hpp"
+#include "composite-shape.hpp"
+#include "../common/base-types.hpp"
 #include "../common/shape-utils.hpp"
 
 void nosov::printShapes(const CompositeShape& shapes)
