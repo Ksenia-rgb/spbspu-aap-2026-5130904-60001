@@ -3,7 +3,7 @@
 #include "shape-utils.hpp"
 #include "rectangle.hpp"
 #include "concave.hpp"
-#include "rectangle.hpp"
+#include "triangle.hpp"
 
 int main()
 {
