@@ -4,7 +4,7 @@
 
 namespace tretyakov
 {
-  void printShapes(Shape **shapes, size_t count)
+  void printShapes(Shape** shapes, size_t count)
   {
     for (size_t i = 0; i < count; ++i)
     {
@@ -37,7 +37,7 @@ namespace tretyakov
     }
   }
 
-  double getTotalArea(Shape **shapes, size_t count)
+  double getTotalArea(Shape** shapes, size_t count)
   {
     double total_area = 0.0;
     for (size_t i = 0; i < count; ++i)
@@ -50,7 +50,7 @@ namespace tretyakov
     return total_area;
   }
 
-  void deleteShapes(tretyakov::Shape **const shapes, size_t count)
+  void deleteShapes(tretyakov::Shape** const shapes, size_t count)
   {
     if (!shapes)
     {
@@ -61,5 +61,26 @@ namespace tretyakov
       delete shapes[i];
     }
     free(shapes);
+  }
+
+  void printShape(const Shape& shape, const char* name)
+  {
+    if (name != nullptr && name[0] != '\0')
+    {
+      std::cout << name << ":\n";
+    }
+    const rectangle_t rect = shape.getFrameRect();
+    std::cout << "Area: " << shape.getArea() << "\n";
+    std::cout << "Frame Rectangle: width = " << rect.width << "\n";
+    std::cout << "Frame Rectangle: height = " << rect.height << "\n";
+    std::cout << "Frame Rectangle: center = " << rect.pos.x << " " << rect.pos.y << "\n";
+  }
+
+  void scaleShape(Shape& shape, const point_t& center, double k)
+  {
+    const point_t old_center = shape.getCenter();
+    shape.move(center);
+    shape.scale(k);
+    shape.move(old_center);
   }
 }
