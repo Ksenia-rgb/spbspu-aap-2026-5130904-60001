@@ -64,7 +64,7 @@ namespace borisov
 
 int main(int argc, char * argv[])
 {
-  if (argc != borisov::arg_count)
+  if (argc != borisov::arg_cpunt)
   {
     std::cerr << "usage: num input output\n";
     return borisov::invalid_arguments;
