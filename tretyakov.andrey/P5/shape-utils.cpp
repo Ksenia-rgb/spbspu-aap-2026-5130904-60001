@@ -22,7 +22,7 @@ namespace tretyakov
     }
   }
 
-  void scaleAll(Shape **shapes, size_t count, const point_t &center, double k)
+  void scaleAll(Shape** shapes, size_t count, const point_t& center, double k)
   {
     for (size_t i = 0; i < count; ++i)
     {
