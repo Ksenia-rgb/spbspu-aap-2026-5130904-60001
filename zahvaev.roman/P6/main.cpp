@@ -4,8 +4,8 @@
 #include <stdexcept>
 
 #include "composite-shape.hpp"
-#include <complexquad.hpp>
-#include <rectangle.hpp>
+#include "../common/complexquad.hpp"
+#include "../common/rectangle.hpp"
 
 namespace {
   zakhvaev::rectangle_t getCompositeFrame(const zakhvaev::CompositeShape& shapes)
@@ -174,8 +174,8 @@ int main()
       return 1;
     }
 
-    if (!std::isfinite(scaling_point.x) || !std::isfinite(scaling_point.y) || !std::isfinite(factor) ||
-        !(factor > 0.0)) {
+    if (!std::isfinite(scaling_point.x) || !std::isfinite(scaling_point.y) || !std::isfinite(factor)
+        || !(factor > 0.0)) {
       std::cerr << "Error: invalid scaling parameters\n";
       return 1;
     }

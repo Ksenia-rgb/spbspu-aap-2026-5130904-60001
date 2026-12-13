@@ -1,10 +1,10 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include <shape.hpp>
+#include "shape.hpp"
 
 namespace zakhvaev {
-  class Rectangle : public Shape {
+  class Rectangle: public Shape {
   public:
     Rectangle(double width, double height, point_t pos);
     Rectangle* clone() const override;

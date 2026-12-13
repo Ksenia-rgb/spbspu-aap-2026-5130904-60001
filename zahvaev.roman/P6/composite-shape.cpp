@@ -9,8 +9,7 @@
 zakhvaev::CompositeShape::CompositeShape():
   shapes_(nullptr),
   size_(0)
-{
-}
+{}
 
 zakhvaev::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_(nullptr),
@@ -20,7 +19,9 @@ zakhvaev::CompositeShape::CompositeShape(const CompositeShape& other):
     return;
   }
 
-  shapes_ = new Shape*[other.size_]{};
+  shapes_ = new Shape* [other.size_]
+  {
+  };
 
   try {
     for (; size_ < other.size_; ++size_) {
@@ -184,7 +185,9 @@ void zakhvaev::CompositeShape::insertCopies(const CompositeShape& other, std::si
   }
 
   const std::size_t new_size = size_ + other.size_;
-  Shape** new_shapes = new Shape*[new_size]{};
+  Shape** new_shapes = new Shape* [new_size]
+  {
+  };
 
   for (std::size_t i = 0; i < index; ++i) {
     new_shapes[i] = shapes_[i];

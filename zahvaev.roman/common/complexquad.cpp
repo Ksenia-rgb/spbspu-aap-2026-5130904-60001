@@ -1,4 +1,4 @@
-#include <complexquad.hpp>
+#include "complexquad.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -26,14 +26,14 @@ namespace {
     const double intersection_y = numerator_y / denominator;
     const zakhvaev::point_t intersection = {intersection_x, intersection_y};
 
-    if (intersection.x < std::min(point1.x, point2.x) - epsilon ||
-        intersection.x > std::max(point1.x, point2.x) + epsilon ||
-        intersection.y < std::min(point1.y, point2.y) - epsilon ||
-        intersection.y > std::max(point1.y, point2.y) + epsilon ||
-        intersection.x < std::min(point3.x, point4.x) - epsilon ||
-        intersection.x > std::max(point3.x, point4.x) + epsilon ||
-        intersection.y < std::min(point3.y, point4.y) - epsilon ||
-        intersection.y > std::max(point3.y, point4.y) + epsilon) {
+    if (intersection.x < std::min(point1.x, point2.x) - epsilon
+        || intersection.x > std::max(point1.x, point2.x) + epsilon
+        || intersection.y < std::min(point1.y, point2.y) - epsilon
+        || intersection.y > std::max(point1.y, point2.y) + epsilon
+        || intersection.x < std::min(point3.x, point4.x) - epsilon
+        || intersection.x > std::max(point3.x, point4.x) + epsilon
+        || intersection.y < std::min(point3.y, point4.y) - epsilon
+        || intersection.y > std::max(point3.y, point4.y) + epsilon) {
       throw std::invalid_argument("Complexquad sides do not intersect");
     }
 

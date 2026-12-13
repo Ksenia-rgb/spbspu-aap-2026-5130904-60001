@@ -2,7 +2,7 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 namespace zakhvaev {
   class CompositeShape {
@@ -92,7 +92,7 @@ namespace zakhvaev {
     std::size_t mergeMoves(CompositeShape&& other, std::size_t index);
   };
 
-  class PolymorphicCompositeShape : public CompositeShape, public Shape {
+  class PolymorphicCompositeShape: public CompositeShape, public Shape {
   public:
     PolymorphicCompositeShape() = default;
     PolymorphicCompositeShape(const PolymorphicCompositeShape& other) = default;
