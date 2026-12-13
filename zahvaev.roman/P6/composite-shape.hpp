@@ -65,6 +65,21 @@ namespace zakhvaev
     CompositeShape preappend(const CompositeShape& other) const;
     CompositeShape preappend(CompositeShape&& other) const;
 
+    std::size_t merge();
+    std::size_t merge() const;
+
+    std::size_t merge(CompositeShape& other);
+    std::size_t merge(const CompositeShape& other);
+    std::size_t merge(CompositeShape&& other);
+
+    std::size_t premerge(CompositeShape& other);
+    std::size_t premerge(const CompositeShape& other);
+    std::size_t premerge(CompositeShape&& other);
+
+    std::size_t mergeAt(CompositeShape& other, std::size_t index);
+    std::size_t mergeAt(const CompositeShape& other, std::size_t index);
+    std::size_t mergeAt(CompositeShape&& other, std::size_t index);
+
   private:
     Shape** shapes_;
     std::size_t size_;
@@ -74,6 +89,9 @@ namespace zakhvaev
     void insertClone(const Shape& shape, std::size_t index);
     void insertCopies(const CompositeShape& other, std::size_t index);
     void insertMoves(CompositeShape&& other, std::size_t index);
+
+    std::size_t mergeCopies(const CompositeShape& other, std::size_t index);
+    std::size_t mergeMoves(CompositeShape&& other, std::size_t index);
   };
 }
 

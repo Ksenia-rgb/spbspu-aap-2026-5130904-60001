@@ -463,6 +463,353 @@ zakhvaev::CompositeShape zakhvaev::CompositeShape::preappend(
   return result;
 }
 
+std::size_t zakhvaev::CompositeShape::merge() const
+{
+  std::size_t duplicates = 0;
+
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    for (std::size_t j = 0; j < i; ++j)
+    {
+      if (shapes_[i] == shapes_[j])
+      {
+        ++duplicates;
+        break;
+      }
+    }
+  }
+
+  return duplicates;
+}
+
+std::size_t zakhvaev::CompositeShape::merge()
+{
+  const std::size_t duplicates =
+      static_cast<const CompositeShape&>(*this).merge();
+
+  if (duplicates == 0)
+  {
+    return 0;
+  }
+
+  const std::size_t newSize = size_ - duplicates;
+  Shape** newShapes = new Shape*[newSize];
+
+  std::size_t newIndex = 0;
+
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    bool found = false;
+
+    for (std::size_t j = 0; j < newIndex; ++j)
+    {
+      if (newShapes[j] == shapes_[i])
+      {
+        found = true;
+        break;
+      }
+    }
+
+    if (!found)
+    {
+      newShapes[newIndex++] = shapes_[i];
+    }
+  }
+
+  delete[] shapes_;
+  shapes_ = newShapes;
+  size_ = newSize;
+
+  return duplicates;
+}
+
+std::size_t zakhvaev::CompositeShape::mergeCopies(
+    const CompositeShape& other, std::size_t index)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("CompositeShape index is out of range");
+  }
+
+  if (other.size_ >
+      std::numeric_limits<std::size_t>::max() - size_)
+  {
+    throw std::length_error("CompositeShape is too large");
+  }
+
+  const std::size_t maxSize = size_ + other.size_;
+  Shape** newShapes = maxSize == 0 ? nullptr : new Shape*[maxSize];
+
+  std::size_t newIndex = 0;
+  std::size_t duplicates = 0;
+
+  for (std::size_t i = 0; i < index; ++i)
+  {
+    bool found = false;
+
+    for (std::size_t j = 0; j < i; ++j)
+    {
+      if (shapes_[i] == shapes_[j])
+      {
+        found = true;
+        break;
+      }
+    }
+
+    if (found)
+    {
+      ++duplicates;
+    }
+    else
+    {
+      newShapes[newIndex++] = shapes_[i];
+    }
+  }
+
+  const std::size_t clonedStart = newIndex;
+
+  try
+  {
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      bool found = false;
+
+      for (std::size_t j = 0; j < size_; ++j)
+      {
+        if (other.shapes_[i] == shapes_[j])
+        {
+          found = true;
+          break;
+        }
+      }
+
+      for (std::size_t j = 0; j < i && !found; ++j)
+      {
+        if (other.shapes_[i] == other.shapes_[j])
+        {
+          found = true;
+        }
+      }
+
+      if (found)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        newShapes[newIndex++] = other.shapes_[i]->clone();
+      }
+    }
+  }
+  catch (...)
+  {
+    for (std::size_t i = clonedStart; i < newIndex; ++i)
+    {
+      delete newShapes[i];
+    }
+
+    delete[] newShapes;
+    throw;
+  }
+
+  for (std::size_t i = index; i < size_; ++i)
+  {
+    bool found = false;
+
+    for (std::size_t j = 0; j < i; ++j)
+    {
+      if (shapes_[i] == shapes_[j])
+      {
+        found = true;
+        break;
+      }
+    }
+
+    if (found)
+    {
+      ++duplicates;
+    }
+    else
+    {
+      newShapes[newIndex++] = shapes_[i];
+    }
+  }
+
+  delete[] shapes_;
+  shapes_ = newShapes;
+  size_ = newIndex;
+
+  return duplicates;
+}
+
+std::size_t zakhvaev::CompositeShape::mergeMoves(
+    CompositeShape&& other, std::size_t index)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("CompositeShape index is out of range");
+  }
+
+  if (this == &other)
+  {
+    return mergeCopies(static_cast<const CompositeShape&>(other), index);
+  }
+
+  if (other.size_ >
+      std::numeric_limits<std::size_t>::max() - size_)
+  {
+    throw std::length_error("CompositeShape is too large");
+  }
+
+  const std::size_t maxSize = size_ + other.size_;
+  Shape** newShapes = maxSize == 0 ? nullptr : new Shape*[maxSize];
+
+  std::size_t newIndex = 0;
+  std::size_t duplicates = 0;
+
+  for (std::size_t i = 0; i < index; ++i)
+  {
+    bool found = false;
+
+    for (std::size_t j = 0; j < i; ++j)
+    {
+      if (shapes_[i] == shapes_[j])
+      {
+        found = true;
+        break;
+      }
+    }
+
+    if (found)
+    {
+      ++duplicates;
+    }
+    else
+    {
+      newShapes[newIndex++] = shapes_[i];
+    }
+  }
+
+  for (std::size_t i = 0; i < other.size_; ++i)
+  {
+    bool found = false;
+
+    for (std::size_t j = 0; j < size_; ++j)
+    {
+      if (other.shapes_[i] == shapes_[j])
+      {
+        found = true;
+        break;
+      }
+    }
+
+    for (std::size_t j = 0; j < i && !found; ++j)
+    {
+      if (other.shapes_[i] == other.shapes_[j])
+      {
+        found = true;
+      }
+    }
+
+    if (found)
+    {
+      ++duplicates;
+    }
+    else
+    {
+      newShapes[newIndex++] = other.shapes_[i];
+    }
+  }
+
+  for (std::size_t i = index; i < size_; ++i)
+  {
+    bool found = false;
+
+    for (std::size_t j = 0; j < i; ++j)
+    {
+      if (shapes_[i] == shapes_[j])
+      {
+        found = true;
+        break;
+      }
+    }
+
+    if (found)
+    {
+      ++duplicates;
+    }
+    else
+    {
+      newShapes[newIndex++] = shapes_[i];
+    }
+  }
+
+  delete[] shapes_;
+  delete[] other.shapes_;
+
+  shapes_ = newShapes;
+  size_ = newIndex;
+
+  other.shapes_ = nullptr;
+  other.size_ = 0;
+
+  return duplicates;
+}
+
+std::size_t zakhvaev::CompositeShape::merge(
+    CompositeShape& other)
+{
+  return mergeCopies(other, size_);
+}
+
+std::size_t zakhvaev::CompositeShape::merge(
+    const CompositeShape& other)
+{
+  return mergeCopies(other, size_);
+}
+
+std::size_t zakhvaev::CompositeShape::merge(
+    CompositeShape&& other)
+{
+  return mergeMoves(std::move(other), size_);
+}
+
+std::size_t zakhvaev::CompositeShape::premerge(
+    CompositeShape& other)
+{
+  return mergeCopies(other, 0);
+}
+
+std::size_t zakhvaev::CompositeShape::premerge(
+    const CompositeShape& other)
+{
+  return mergeCopies(other, 0);
+}
+
+std::size_t zakhvaev::CompositeShape::premerge(
+    CompositeShape&& other)
+{
+  return mergeMoves(std::move(other), 0);
+}
+
+std::size_t zakhvaev::CompositeShape::mergeAt(
+    CompositeShape& other, std::size_t index)
+{
+  return mergeCopies(other, index);
+}
+
+std::size_t zakhvaev::CompositeShape::mergeAt(
+    const CompositeShape& other, std::size_t index)
+{
+  return mergeCopies(other, index);
+}
+
+std::size_t zakhvaev::CompositeShape::mergeAt(
+    CompositeShape&& other, std::size_t index)
+{
+  return mergeMoves(std::move(other), index);
+}
+
 void zakhvaev::CompositeShape::remove(std::size_t index)
 {
   if (index >= size_)
