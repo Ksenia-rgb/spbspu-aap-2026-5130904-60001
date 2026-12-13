@@ -1,4 +1,4 @@
-#include "complexquad.hpp"
+#include <complexquad.hpp>
 
 #include <algorithm>
 #include <cmath>
