@@ -22,6 +22,11 @@ namespace tretyakov
     return rectangle_;
   }
 
+  point_t Rectangle::getCenter() const
+  {
+    return rectangle_.pos;
+  }
+
   void Rectangle::move(point_t new_pos)
   {
     rectangle_.pos = new_pos; 

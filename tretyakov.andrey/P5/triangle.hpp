@@ -12,6 +12,7 @@ namespace tretyakov
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
+    point_t getCenter() const override;
     void move(point_t new_pos) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
@@ -19,7 +20,6 @@ namespace tretyakov
     point_t a_;
     point_t b_;
     point_t c_;
-    point_t getCenter() const;
   };
 }
 

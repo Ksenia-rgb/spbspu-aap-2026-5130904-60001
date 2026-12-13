@@ -30,7 +30,7 @@ namespace tretyakov
       {
         continue;
       }
-      const point_t old_center = shapes[i]->getFrameRect().pos;
+      const point_t old_center = shapes[i]->getCenter();
       shapes[i]->move(center);
       shapes[i]->scale(k);
       shapes[i]->move(old_center);
