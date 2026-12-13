@@ -76,11 +76,13 @@ namespace tretyakov
     {
       double area = shapes.get(i).getArea();
       total_area += area;
-      std::cout << area << " ";
+      std::cout << "Shape " << i << ":\n";
+      std::cout << "Area: " << area << "\n";
+      std::cout << "Frame Rectangle: "; 
       printFrame(shapes.get(i).getFrameRect());
       std::cout << "\n";
     }
-    std::cout << total_area << "\n";
+    std::cout << "Total Area: " << total_area << "\n";
     if (shapes.size() > 0)
     {
       rectangle_t all = shapes.get(0).getFrameRect();

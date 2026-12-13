@@ -17,6 +17,7 @@ int main()
     composite.add(concave, composite.size());
     composite.add(rectangle, composite.size());
     tretyakov::printComposite(composite);
+    std::cout << "Enter center(x, y) and coef k: \n";
     double x = 0.0;
     double y = 0.0;
     double k = 0.0;
