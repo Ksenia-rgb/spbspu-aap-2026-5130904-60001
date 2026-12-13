@@ -15,10 +15,3 @@ out
 update-student-stats.sh
 generate-stats
 .github/cg/linters/format/.useless-old
-.gitattributes
-.vscode/
-laba.exe
-main.exe
-main1.exe
-p4main.exe
-tretyakov.andrey/P1/main.exe
