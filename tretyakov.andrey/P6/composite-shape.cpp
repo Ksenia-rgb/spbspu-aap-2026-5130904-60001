@@ -15,7 +15,7 @@ namespace tretyakov
   {
     if (rhs.size_ != 0)
     {
-      Shape** const temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape* ) * rhs.size_));
+      Shape** const temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape*) * rhs.size_));
       if (temp_shapes == nullptr)
       {
         throw std::bad_alloc();
@@ -27,7 +27,7 @@ namespace tretyakov
           temp_shapes[i] = rhs.shapes_[i]->clone();
         }
       }
-      catch(const std::exception& e)
+      catch (const std::exception& e)
       {
         for (size_t i = 0; i < rhs.size_; ++i)
         {
