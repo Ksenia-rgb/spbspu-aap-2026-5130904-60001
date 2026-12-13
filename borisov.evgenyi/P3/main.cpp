@@ -50,7 +50,7 @@ namespace borisov
 
   bool processMatrix(int* data, int rows, int cols, std::istream& in, std::ostream& out)
   {
-    const std::size_t size = static_cast<std::size_t>(rows) * static_cast<std::size_t>(cols);
+    const std::size_t size = static_cast< std::size_t >(rows) * static_cast< std::size_t >(cols);
     for (std::size_t i = 0; i < size; ++i)
     {
       if (!(in >> data[i]))
@@ -89,7 +89,7 @@ int main()
     return borisov::invalid_matrix;
   }
 
-  const std::size_t size = static_cast<std::size_t>(rows) * static_cast<std::size_t>(cols);
+  const std::size_t size = static_cast< std::size_t >(rows) * static_cast< std::size_t >(cols);
   bool success = false;
   if (mode == borisov::fixed_mode)
   {
@@ -103,7 +103,7 @@ int main()
   }
   else
   {
-    std::unique_ptr< int[] > matrix = std::make_unique< int[] >(size);
+    const std::unique_ptr< int[] > matrix = std::make_unique< int[] >(size);
     success = borisov::processMatrix(matrix.get(), rows, cols, input, output);
   }
   if (!success)
