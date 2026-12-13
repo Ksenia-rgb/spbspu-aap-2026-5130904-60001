@@ -79,10 +79,30 @@ namespace tretyakov
   void preappend(const Shape& shape);
   void append(const Shape& shape);
 
-  Shape& get(size_t pos);
-  const Shape& get(size_t pos) const;
-  Shape& at(size_t pos);
-  const Shape& at(size_t pos) const;
+  Shape& CompositeShape::get(size_t pos)
+  {
+    return *(shapes_[pos]);
+  }
+  const Shape& CompositeShape::get(size_t pos) const
+  {
+    return *(shapes_[pos]);
+  }
+  Shape& CompositeShape::at(size_t pos)
+  {
+    if (pos >= size_)
+    {
+      throw std::out_of_range("Incorrect position");
+    }
+    return get(pos);
+  }
+  const Shape& CompositeShape::at(size_t pos) const
+  {
+    if (pos >= size_)
+    {
+      throw std::out_of_range("Incorrect position");
+    }
+    return get(pos);
+  }
 
   Shape& first();
   const Shape& first() const;
