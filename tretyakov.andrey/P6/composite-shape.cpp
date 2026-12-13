@@ -130,8 +130,51 @@ namespace tretyakov
     return size_ == 0;
   }
 
-  void clear();
-  void remove(size_t pos);
-  void dropFirst();
-  void dropLast();
+  void CompositeShape::clear()
+  {
+    for (size_t i = 0; i < size_; ++i)
+    {
+      delete shapes_[i];
+    }
+    free(shapes_);
+    shapes_ = nullptr;
+    size_ = 0;
+  }
+  void CompositeShape::remove(size_t pos)
+  {
+    if (pos >= size_)
+    {
+      throw std::out_of_range("Incorrect position");
+    }
+    if (size_ == 1)
+    {
+      clear();
+      return;
+    }
+    Shape** temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape*) * (size_ - 1)));
+    if (temp_shapes == nullptr)
+    {
+      throw std::bad_alloc();
+    }
+    for (size_t i = 0; i < pos; ++i)
+    {
+      temp_shapes[i] = shapes_[i];
+    }
+    for (size_t i = pos; i < size_ - 1; ++i)
+    {
+      temp_shapes[i] = shapes_[i + 1];
+    }
+    delete shapes_[pos];
+    free(shapes_);
+    shapes_ = temp_shapes;
+    --size_;
+  }
+  void CompositeShape::dropFirst()
+  {
+    remove(0);
+  }
+  void CompositeShape::dropLast()
+  {
+    remove(size_ - 1);
+  }
 }
