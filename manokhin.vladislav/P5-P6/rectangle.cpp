@@ -37,7 +37,8 @@ namespace manokhin
     rect.height *= k;
   }
 
-  Shape * Rectangle::clone() {
+  Shape * Rectangle::clone()
+  {
     return new Rectangle(*this);
   }
 }

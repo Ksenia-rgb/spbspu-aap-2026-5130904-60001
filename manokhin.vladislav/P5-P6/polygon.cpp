@@ -100,7 +100,8 @@ namespace manokhin
     }
   }
 
-  Shape * Polygon::clone() {
+  Shape * Polygon::clone()
+  {
     return new Polygon(*this);
   }
 }

@@ -9,7 +9,7 @@ namespace manokhin
   {
     Rectangle(double width, double height, point_t pos);
 
-    Shape * clone() override;
+    Shape *clone() override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -24,7 +24,7 @@ namespace manokhin
   {
     Polygon(point_t *vertices, size_t size);
 
-    Shape * clone() override;
+    Shape *clone() override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -41,7 +41,7 @@ namespace manokhin
   {
     Regular(point_t center, size_t n, double a);
 
-    Shape * clone() override;
+    Shape *clone() override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;

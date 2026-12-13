@@ -2,7 +2,8 @@
 #include "math_oper.hpp"
 #include <iostream>
 
-namespace manokhin {
+namespace manokhin
+{
   void deleteShapes(Shape *arr[], size_t const size)
   {
     for (size_t i = 0; i < size; i++)
@@ -22,7 +23,8 @@ namespace manokhin {
     }
   }
 
-  void isotropScale(CompositeFigure &figure, point_t const p, const double k) {
+  void isotropScale(CompositeFigure &figure, point_t const p, const double k)
+  {
     isotropScale(figure.data(), figure.size(), p, k);
   }
 
@@ -68,7 +70,8 @@ namespace manokhin {
     return out;
   }
 
-  std::ostream &print(std::ostream &out, const CompositeFigure& figure) {
+  std::ostream &print(std::ostream &out, const CompositeFigure &figure)
+  {
     return print(out, figure.data(), figure.size());
   }
 
