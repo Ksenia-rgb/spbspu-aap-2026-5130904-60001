@@ -15,7 +15,7 @@ namespace tretyakov
   {
     if (rhs.size_ != 0)
     {
-      Shape** temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape* ) * rhs.size_));
+      Shape** const temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape* ) * rhs.size_));
       if (temp_shapes == nullptr)
       {
         throw std::bad_alloc();
@@ -81,7 +81,7 @@ namespace tretyakov
     {
       throw std::out_of_range("Incorrect position: from 0 to size of array");
     }
-    Shape** temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape*) * (size_ + 1)));
+    Shape** const temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape*) * (size_ + 1)));
     if (temp_shapes == nullptr)
     {
       throw std::bad_alloc();
@@ -180,7 +180,7 @@ namespace tretyakov
       clear();
       return;
     }
-    Shape** temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape*) * (size_ - 1)));
+    Shape** const temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape*) * (size_ - 1)));
     if (temp_shapes == nullptr)
     {
       throw std::bad_alloc();

@@ -4,6 +4,7 @@
 
 namespace tretyakov
 {
+  constexpr double two = 2;
   void printFrame(const rectangle_t& rect)
   {
     std::cout << "{" << rect.width << ", " << rect.height << "} ";
@@ -15,7 +16,7 @@ namespace tretyakov
     double total_area = 0.0;
     for (size_t i = 0; i < shapes.size(); ++i)
     {
-      double area = shapes.get(i).getArea();
+      const double area = shapes.get(i).getArea();
       total_area += area;
       std::cout << "Shape " << i << ":\n";
       std::cout << "Area: " << area << "\n";
@@ -29,15 +30,15 @@ namespace tretyakov
       rectangle_t all = shapes.get(0).getFrameRect();
       for (size_t i = 1; i < shapes.size(); ++i)
       {
-        rectangle_t current = shapes.get(i).getFrameRect();
-        double min_x = std::min(all.pos.x - all.width / 2.0, current.pos.x - current.width / 2.0);
-        double max_x = std::max(all.pos.x + all.width / 2.0, current.pos.x + current.width / 2.0);
-        double min_y = std::min(all.pos.y - all.height / 2.0, current.pos.y - current.height / 2.0);
-        double max_y = std::max(all.pos.y + all.height / 2.0, current.pos.y + current.height / 2.0);
+        const rectangle_t current = shapes.get(i).getFrameRect();
+        const double min_x = std::min(all.pos.x - all.width / two, current.pos.x - current.width / two);
+        const double max_x = std::max(all.pos.x + all.width / two, current.pos.x + current.width / two);
+        const double min_y = std::min(all.pos.y - all.height / two, current.pos.y - current.height / two);
+        const double max_y = std::max(all.pos.y + all.height / two, current.pos.y + current.height / two);
         all.width = max_x - min_x;
         all.height = max_y - min_y;
-        all.pos.x = (min_x + max_x) / 2.0;
-        all.pos.y = (min_y + max_y) / 2.0;
+        all.pos.x = (min_x + max_x) / two;
+        all.pos.y = (min_y + max_y) / two;
       }
       printFrame(all);
       std::cout << "\n";

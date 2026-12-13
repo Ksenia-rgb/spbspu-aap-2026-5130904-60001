@@ -7,11 +7,12 @@
 
 int main()
 {
+  constexpr int five = 5;
   try
   {
-    tretyakov::Triangle triangle({0, 0}, {4, 0}, {0, 3});
-    tretyakov::Concave concave({0, 0}, {4, 0}, {2, 1}, {2, 4});
-    tretyakov::Rectangle rectangle({4, 2, {5, 5}});
+    const tretyakov::Triangle triangle({0, 0}, {4, 0}, {0, 3});
+    const tretyakov::Concave concave({0, 0}, {4, 0}, {2, 1}, {2, 4});
+    const tretyakov::Rectangle rectangle({4, 2, {five, five}});
     tretyakov::CompositeShape composite;
     composite.add(triangle, composite.size());
     composite.add(concave, composite.size());
