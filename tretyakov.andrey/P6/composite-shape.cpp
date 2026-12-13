@@ -75,9 +75,38 @@ namespace tretyakov
     free(shapes_);
   }
 
-  void add(const Shape& shape, size_t pos);
-  void preappend(const Shape& shape);
-  void append(const Shape& shape);
+  void CompositeShape::add(const Shape& shape, size_t pos)
+  {
+    if (pos > size_)
+    {
+      throw std::out_of_range("Incorrect position: from 0 to size of array");
+    }
+    Shape** temp_shapes = reinterpret_cast< Shape** >(malloc(sizeof(Shape*) * (size_ + 1)));
+    if (temp_shapes == nullptr)
+    {
+      throw std::bad_alloc();
+    }
+    for (size_t i = 0; i < pos; ++i)
+    {
+      temp_shapes[i] = shapes_[i];
+    }
+    temp_shapes[pos] = shape.clone();
+    for (size_t i = pos; i < size_; ++i)
+    {
+      temp_shapes[i + 1] = shapes_[i];
+    }
+    free(shapes_);
+    shapes_ = temp_shapes;
+    ++size_;
+  }
+  void CompositeShape::preappend(const Shape& shape)
+  {
+    add(shape, 0);
+  }
+  void CompositeShape::append(const Shape& shape)
+  {
+    add(shape, size_);
+  }
 
   Shape& CompositeShape::get(size_t pos)
   {
@@ -91,7 +120,7 @@ namespace tretyakov
   {
     if (pos >= size_)
     {
-      throw std::out_of_range("Incorrect position");
+      throw std::out_of_range("Incorrect position: from 0 to (size of array - 1)");
     }
     return get(pos);
   }
@@ -99,7 +128,7 @@ namespace tretyakov
   {
     if (pos >= size_)
     {
-      throw std::out_of_range("Incorrect position");
+      throw std::out_of_range("Incorrect position: from 0 to (size of array - 1)");
     }
     return get(pos);
   }
@@ -144,7 +173,7 @@ namespace tretyakov
   {
     if (pos >= size_)
     {
-      throw std::out_of_range("Incorrect position");
+      throw std::out_of_range("Incorrect position: from 0 to (size of array - 1)");
     }
     if (size_ == 1)
     {
