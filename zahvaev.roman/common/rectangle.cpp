@@ -18,6 +18,11 @@ zakhvaev::Rectangle::Rectangle(double width, double height, zakhvaev::point_t po
   }
 }
 
+zakhvaev::Rectangle* zakhvaev::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double zakhvaev::Rectangle::getArea() const
 {
   return rect_.width * rect_.height;

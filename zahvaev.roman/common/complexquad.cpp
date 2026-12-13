@@ -96,6 +96,11 @@ double zakhvaev::Complexquad::getArea() const
   return first_area + second_area;
 }
 
+zakhvaev::Complexquad* zakhvaev::Complexquad::clone() const
+{
+  return new Complexquad(*this);
+}
+
 zakhvaev::rectangle_t zakhvaev::Complexquad::getFrameRect() const
 {
   const double min_x = std::min({point1_.x, point2_.x, point3_.x, point4_.x});
