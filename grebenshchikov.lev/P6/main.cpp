@@ -33,7 +33,7 @@ int main()
     shapes.scale(pos, factor);
     shapes.print();
   }
-  catch (const std::bad_alloc&)
+  catch (const std::bad_alloc &)
   {
     std::cerr << "Not enough memory\n";
     return memory_error;
