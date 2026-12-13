@@ -2,7 +2,7 @@
 #define SHAPE_UTILS_HPP
 
 #include <cstddef>
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 namespace tretyakov
 {
