@@ -37,7 +37,7 @@ int main()
     tretyakov::scaleAll(shapes, n, {x, y}, k);
     std::cout << "After scailing: \n";
     tretyakov::printShapes(shapes, n);
-    double total_area = tretyakov::getTotalArea(shapes, n);
+    const double total_area = tretyakov::getTotalArea(shapes, n);
     std::cout << "Total area of shapes: " << total_area << "\n";
   }
   catch (const std::exception &e)
