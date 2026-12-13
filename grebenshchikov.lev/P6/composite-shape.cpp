@@ -7,8 +7,8 @@
 #include <new>
 #include <stdexcept>
 #include <utility>
-#include "base-types.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
 
 grebenshchikov::CompositeShape::CompositeShape() noexcept:
   shapes_(nullptr),

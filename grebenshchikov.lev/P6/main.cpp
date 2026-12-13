@@ -1,9 +1,9 @@
 #include <iostream>
 #include <new>
-#include "base-types.hpp"
-#include "circle.hpp"
+#include "../common/base-types.hpp"
+#include "../common/circle.hpp"
 #include "composite-shape.hpp"
-#include "rectangle.hpp"
+#include "../common/rectangle.hpp"
 
 int main()
 {
