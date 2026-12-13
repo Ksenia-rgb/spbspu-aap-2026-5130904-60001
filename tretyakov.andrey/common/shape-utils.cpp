@@ -78,7 +78,7 @@ namespace tretyakov
       total_area += area;
       std::cout << "Shape " << i << ":\n";
       std::cout << "Area: " << area << "\n";
-      std::cout << "Frame Rectangle: "; 
+      std::cout << "Frame Rectangle: ";
       printFrame(shapes.get(i).getFrameRect());
       std::cout << "\n";
     }
@@ -112,5 +112,5 @@ namespace tretyakov
       shapes.get(i).scale(k);
       shapes.get(i).move(old_center);
     }
-  }  
+  }
 }

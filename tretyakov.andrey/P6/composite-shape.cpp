@@ -37,7 +37,7 @@ namespace tretyakov
         throw e.what();
       }
       shapes_ = temp_shapes;
-      size_ = rhs.size_; 
+      size_ = rhs.size_;
     }
   }
   CompositeShape::CompositeShape(CompositeShape&& rhs) noexcept:
