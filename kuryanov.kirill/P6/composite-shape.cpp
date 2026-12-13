@@ -84,7 +84,6 @@ void kuryanov::CompositeShape::add(const Shape& shp, size_t id)
   {
     temp[i + 1] = Shapes_[i];
   }
-  
   free(Shapes_);
   Shapes_ = temp;
   ++size_;
