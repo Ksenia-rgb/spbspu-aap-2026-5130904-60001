@@ -7,7 +7,7 @@
 namespace kuryanov
 {
   class CompositeShape
-{
+  {
   public:
     ~CompositeShape();
     CompositeShape();
@@ -35,11 +35,10 @@ namespace kuryanov
 
 
   private:
-  Shape** Shapes_;
-  size_t size_;
-};
+    Shape** shapes_;
+    size_t size_;
+  };
 
 }
-
 
 #endif

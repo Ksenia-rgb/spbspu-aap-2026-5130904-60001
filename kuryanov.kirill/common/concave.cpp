@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 namespace kuryanov
 {

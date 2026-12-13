@@ -1,11 +1,12 @@
 #include <algorithm>
 #include <exception>
 #include <iostream>
-#include <base-types.hpp>
-#include <bubble.hpp>
-#include <concave.hpp>
-#include <rectangle.hpp>
-#include <shape.hpp>
+#include <stddef.h>
+#include "../common/base-types.hpp"
+#include "../common/bubble.hpp"
+#include "../common/concave.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
 #include "composite-shape.hpp"
 
 namespace kuryanov

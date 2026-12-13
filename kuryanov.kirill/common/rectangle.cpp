@@ -1,6 +1,7 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 kuryanov::Rectangle::Rectangle(double width, double height, point_t center):
   rect_{width, height, center}

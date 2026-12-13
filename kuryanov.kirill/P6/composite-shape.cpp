@@ -1,6 +1,10 @@
 #include "composite-shape.hpp"
-#include <iostream>
+#include <cstdlib>
+#include <new>
+#include <stdexcept>
 #include <utility>
+#include <stddef.h>
+#include "../common/shape.hpp"
 
 kuryanov::CompositeShape::~CompositeShape()
 {
@@ -8,7 +12,7 @@ kuryanov::CompositeShape::~CompositeShape()
 }
 
 kuryanov::CompositeShape::CompositeShape():
-  Shapes_(nullptr),
+  shapes_(nullptr),
   size_(0)
 {}
 
@@ -22,15 +26,14 @@ kuryanov::CompositeShape::CompositeShape(const CompositeShape& rhs):
 }
 
 kuryanov::CompositeShape::CompositeShape(CompositeShape&& rhs) noexcept:
-  Shapes_(rhs.Shapes_),
+  shapes_(rhs.shapes_),
   size_(rhs.size_)
 {
-  rhs.Shapes_ = nullptr;
+  rhs.shapes_ = nullptr;
   rhs.size_ = 0;
 }
 
-kuryanov::CompositeShape& kuryanov::CompositeShape::operator=(
-    const CompositeShape& rhs)
+kuryanov::CompositeShape& kuryanov::CompositeShape::operator=(const CompositeShape& rhs)
 {
   if (this != &rhs)
   {
@@ -45,9 +48,9 @@ kuryanov::CompositeShape& kuryanov::CompositeShape::operator=(CompositeShape&& r
   if (this != &rhs)
   {
     clear();
-    Shapes_ = rhs.Shapes_;
+    shapes_ = rhs.shapes_;
     size_ = rhs.size_;
-    rhs.Shapes_ = nullptr;
+    rhs.shapes_ = nullptr;
     rhs.size_ = 0;
   }
   return *this;
@@ -70,22 +73,23 @@ void kuryanov::CompositeShape::add(const Shape& shp, size_t id)
     throw std::out_of_range("Invalid index");
   }
   Shape* const copy = shp.clone();
-  Shape** const temp = static_cast< Shape** >(malloc((size_ + 1) * sizeof(Shape*)));
+  Shape** const temp = static_cast< Shape** >(std::malloc((size_ + 1) * sizeof(Shape*)));
   if (temp == nullptr)
   {
     delete copy;
     throw std::bad_alloc();
   }
-  for (size_t i = 0; i < id; ++i) {
-    temp[i] = Shapes_[i];
+  for (size_t i = 0; i < id; ++i)
+  {
+    temp[i] = shapes_[i];
   }
   temp[id] = copy;
   for (size_t i = id; i < size_; ++i)
   {
-    temp[i + 1] = Shapes_[i];
+    temp[i + 1] = shapes_[i];
   }
-  free(Shapes_);
-  Shapes_ = temp;
+  std::free(shapes_);
+  shapes_ = temp;
   ++size_;
 }
 
@@ -95,7 +99,7 @@ kuryanov::Shape& kuryanov::CompositeShape::last()
   {
     throw std::out_of_range("CompositeShape is empty");
   }
-  return *Shapes_[size_ - 1];
+  return *shapes_[size_ - 1];
 }
 
 const kuryanov::Shape& kuryanov::CompositeShape::last() const
@@ -104,7 +108,7 @@ const kuryanov::Shape& kuryanov::CompositeShape::last() const
   {
     throw std::out_of_range("CompositeShape is empty");
   }
-  return *Shapes_[size_ - 1];
+  return *shapes_[size_ - 1];
 }
 
 kuryanov::Shape& kuryanov::CompositeShape::first()
@@ -113,7 +117,7 @@ kuryanov::Shape& kuryanov::CompositeShape::first()
   {
     throw std::out_of_range("CompositeShape is empty");
   }
-  return *Shapes_[0];
+  return *shapes_[0];
 }
 
 const kuryanov::Shape& kuryanov::CompositeShape::first() const
@@ -122,7 +126,7 @@ const kuryanov::Shape& kuryanov::CompositeShape::first() const
   {
     throw std::out_of_range("CompositeShape is empty");
   }
-  return *Shapes_[0];
+  return *shapes_[0];
 }
 
 const kuryanov::Shape& kuryanov::CompositeShape::at(size_t id) const
@@ -131,7 +135,7 @@ const kuryanov::Shape& kuryanov::CompositeShape::at(size_t id) const
   {
     throw std::out_of_range("Invalid index");
   }
-  return *Shapes_[id];
+  return *shapes_[id];
 }
 
 kuryanov::Shape& kuryanov::CompositeShape::at(size_t id)
@@ -140,17 +144,17 @@ kuryanov::Shape& kuryanov::CompositeShape::at(size_t id)
   {
     throw std::out_of_range("Invalid index");
   }
-  return *Shapes_[id];
+  return *shapes_[id];
 }
 
 const kuryanov::Shape& kuryanov::CompositeShape::get(size_t id) const noexcept
 {
-  return *Shapes_[id];
+  return *shapes_[id];
 }
 
 kuryanov::Shape& kuryanov::CompositeShape::get(size_t id) noexcept
 {
-  return *Shapes_[id];
+  return *shapes_[id];
 }
 
 void kuryanov::CompositeShape::remove(size_t id)
@@ -159,13 +163,13 @@ void kuryanov::CompositeShape::remove(size_t id)
   {
     throw std::out_of_range("Invalid index");
   }
-  delete(Shapes_[id]);
+  delete (shapes_[id]);
   for (size_t i = id; i < size_ - 1; ++i)
   {
-    Shapes_[i] = Shapes_[i + 1];
+    shapes_[i] = shapes_[i + 1];
   }
   --size_;
-  Shapes_[size_] = nullptr;
+  shapes_[size_] = nullptr;
 }
 
 void kuryanov::CompositeShape::dropFirst()
@@ -184,11 +188,12 @@ void kuryanov::CompositeShape::dropLast()
 
 void kuryanov::CompositeShape::clear()
 {
-  for (size_t i = 0; i < size_; ++i) {
-    delete (Shapes_[i]);
+  for (size_t i = 0; i < size_; ++i)
+  {
+    delete (shapes_[i]);
   }
-  free (Shapes_);
-  Shapes_ = nullptr;
+  std::free(shapes_);
+  shapes_ = nullptr;
   size_ = 0;
 }
 

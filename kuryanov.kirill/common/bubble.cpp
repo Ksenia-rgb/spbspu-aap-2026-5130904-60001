@@ -1,6 +1,7 @@
 #include "bubble.hpp"
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 kuryanov::Bubble::Bubble(point_t circle_center, double radius, point_t bubble_center):
   r_(radius),
