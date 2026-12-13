@@ -102,12 +102,7 @@ int main()
     manokhin::deleteShapes(arr, j);
     return 1;
   }
-  if (k <= 0)
-  {
-    std::cerr << "Coef can't be negative";
-    manokhin::deleteShapes(arr, j);
-    return 1;
-  }
+
   const manokhin::point_t p = {x, y};
 
   try
