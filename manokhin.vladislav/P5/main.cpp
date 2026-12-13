@@ -94,6 +94,7 @@ int main()
   }
 
   manokhin::print(std::cout, arr, j);
+  std::cout << '\n';
 
   double x = 0.0, y = 0.0, k = 0.0;
   if (!(std::cin >> x >> y >> k))
