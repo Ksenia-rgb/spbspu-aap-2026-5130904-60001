@@ -104,13 +104,31 @@ namespace tretyakov
     return get(pos);
   }
 
-  Shape& first();
-  const Shape& first() const;
-  Shape& last();
-  const Shape& last() const;
+  Shape& CompositeShape::first()
+  {
+    return at(0);
+  }
+  const Shape& CompositeShape::first() const
+  {
+    return at(0);
+  }
+  Shape& CompositeShape::last()
+  {
+    return at(size_ - 1);
+  }
+  const Shape& CompositeShape::last() const
+  {
+    return at(size_ - 1);
+  }
 
-  size_t size() const;
-  bool empty() const;
+  size_t CompositeShape::size() const
+  {
+    return size_;
+  }
+  bool CompositeShape::empty() const
+  {
+    return size_ == 0;
+  }
 
   void clear();
   void remove(size_t pos);
