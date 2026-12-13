@@ -14,7 +14,6 @@ int main()
   constexpr double circle_radius = 1.0;
   const grebenshchikov::Rectangle rect(rectangle_center, rectangle_width, rectangle_height);
   const grebenshchikov::Circle circle(circle_center, circle_radius);
-
   constexpr int memory_error = 2;
 
   try
