@@ -10,8 +10,7 @@ namespace tretyakov
     a_(a),
     b_(b),
     c_(c),
-    d_(d),
-    center_(c)
+    d_(d)
   {}
 
   double Concave::triangleArea(point_t p1, point_t p2, point_t p3) const
@@ -28,14 +27,14 @@ namespace tretyakov
   {
     const double min_x = std::min({a_.x, b_.x, c_.x, d_.x});
     const double max_x = std::max({a_.x, b_.x, c_.x, d_.x});
-    const double min_y = std::min({a_.x, b_.x, c_.x, d_.x});
-    const double max_y = std::max({a_.x, b_.x, c_.x, d_.x});
+    const double min_y = std::min({a_.y, b_.y, c_.y, d_.y});
+    const double max_y = std::max({a_.y, b_.y, c_.y, d_.y});
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) / two, (min_y + max_y) / two}};
   }
 
   void Concave::move(point_t new_pos)
   {
-    move(new_pos.x - center_.x, new_pos.y - center_.y);
+    move(new_pos.x - c_.x, new_pos.y - c_.y);
   }
 
   void Concave::move(double dx, double dy)
@@ -56,13 +55,13 @@ namespace tretyakov
     {
       throw std::logic_error("Scale must be positive");
     }
-    a_.x = center_.x + (a_.x - center_.x) * k;
-    a_.y = center_.y + (a_.y - center_.y) * k;
-    b_.x = center_.x + (b_.x - center_.x) * k;
-    b_.y = center_.y + (b_.y - center_.y) * k;
-    c_.x = center_.x + (c_.x - center_.x) * k;
-    c_.y = center_.y + (c_.y - center_.y) * k;
-    d_.x = center_.x + (d_.x - center_.x) * k;
-    d_.y = center_.y + (d_.y - center_.y) * k;
+    a_.x = c_.x + (a_.x - c_.x) * k;
+    a_.y = c_.y + (a_.y - c_.y) * k;
+    b_.x = c.x + (b_.x - c_.x) * k;
+    b_.y = c_.y + (b_.y - c_.y) * k;
+    c_.x = c_.x + (c_.x - c_.x) * k;
+    c_.y = c_.y + (c_.y - c_.y) * k;
+    d_.x = c_.x + (d_.x - c_.x) * k;
+    d_.y = c_.y + (d_.y - c_.y) * k;
   }
 }

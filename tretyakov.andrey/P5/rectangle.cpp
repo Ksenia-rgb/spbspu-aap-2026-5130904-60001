@@ -24,7 +24,7 @@ namespace tretyakov
 
   void Rectangle::move(point_t new_pos)
   {
-    rectangle_.pos = new_pos;
+    rectangle_.pos = new_pos; 
   }
 
   void Rectangle::move(double dx, double dy)

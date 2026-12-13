@@ -20,7 +20,6 @@ namespace tretyakov
     point_t b_;
     point_t c_;
     point_t d_;
-    point_t center_;
     double triangleArea(point_t p1, point_t p2, point_t p3) const;
   };
 }
