@@ -1,7 +1,7 @@
 #include <iostream>
 #include <stdexcept>
 #include "shape-utils.hpp"
-#include "triangle.hpp"
+#include "rectangle.hpp"
 #include "concave.hpp"
 #include "rectangle.hpp"
 
