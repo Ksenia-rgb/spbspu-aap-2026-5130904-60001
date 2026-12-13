@@ -10,10 +10,6 @@ namespace tretyakov
   void scaleAll(Shape** shapes, size_t count, const point_t& center, double k);
   double getTotalArea(Shape** shapes, size_t count);
   void deleteShapes(Shape** shapes, size_t count);
-  class CompositeShape;
-  void printComposite(const CompositeShape& shapes);
-  void scaleComposite(CompositeShape& shapes, const point_t& center, double k);
-  void printFrame(const rectangle_t& rect);
 }
 
 #endif
