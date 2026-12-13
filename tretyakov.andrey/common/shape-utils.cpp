@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdlib>
 #include "shape-utils.hpp"
+#include "../P6/composite-shape.hpp"
 
 namespace tretyakov
 {
