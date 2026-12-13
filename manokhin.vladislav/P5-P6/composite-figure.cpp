@@ -5,11 +5,7 @@ namespace manokhin {
     size_(0), data_(nullptr)
   {}
 
-  CompositeFigure::CompositeFigure(size_t size):
-  size_(size), data_(new Shape * [size])
-  {}
-
-  CompositeFigure::CompositeFigure(size_t size, Shape ** data):
+  CompositeFigure::CompositeFigure(const size_t size, Shape ** data):
   size_(size), data_(data)
   {}
 
@@ -25,6 +21,7 @@ namespace manokhin {
       delete data_[i];
     }
     delete [] data_;
+    data_ = nullptr;
     size_ = 0;
   }
 
@@ -52,14 +49,11 @@ namespace manokhin {
     return *this;
   }
 
-  CompositeFigure::CompositeFigure(CompositeFigure && rhs) noexcept {
-    if (&rhs != this) {
-      clear();
-      data_ = nullptr;
-
-      std::swap(data_, rhs.data_);
-      std::swap(size_, rhs.size_);
-    }
+  CompositeFigure::CompositeFigure(CompositeFigure && rhs) noexcept:
+    size_(rhs.size_), data_(rhs.data_)
+  {
+    rhs.size_ = 0;
+    rhs.data_ = nullptr;
   }
 
   CompositeFigure & CompositeFigure::operator=(CompositeFigure && rhs) noexcept {
@@ -70,7 +64,8 @@ namespace manokhin {
   }
 
   void CompositeFigure::add(Shape * shp, const size_t pos) {
-    Shape ** temp = new Shape * [size_+1];
+    const size_t new_size = size_+1;
+    Shape ** temp = new Shape * [new_size];
     size_t p = 0;
     for (size_t i = 0; i < size_+1; i++) {
       if (i == pos) {
@@ -79,7 +74,9 @@ namespace manokhin {
       }
       temp[i] = data_[p++];
     }
+    delete [] data_;
     data_ = temp;
+    size_ = new_size;
   }
 
   void CompositeFigure::preappend(Shape * shp) {
@@ -127,16 +124,11 @@ namespace manokhin {
   }
 
   void CompositeFigure::remove(const size_t pos) noexcept {
-    Shape ** temp = new Shape * [size_-1];
-    const size_t tmp_size = size_-1;
-    size_t p = 0;
-    for (size_t i = 0; i < size_; i++) {
-      if (i == pos) continue;
-      temp[p++] = data_[i];
+    delete data_[pos];
+    for (size_t i = pos+1; i < size_; i++) {
+      data_[i-1] = data_[i];
     }
-    clear();
-    data_ = temp;
-    size_ = tmp_size;
+    size_--;
   }
 
   void CompositeFigure::dropFirst() noexcept {

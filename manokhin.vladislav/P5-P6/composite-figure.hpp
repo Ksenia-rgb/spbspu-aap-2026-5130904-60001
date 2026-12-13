@@ -7,8 +7,7 @@ namespace manokhin {
   class CompositeFigure {
   public:
     CompositeFigure();
-    explicit CompositeFigure(size_t);
-    CompositeFigure(size_t, Shape **);
+    CompositeFigure(const size_t, Shape **);
 
     ~CompositeFigure();
 

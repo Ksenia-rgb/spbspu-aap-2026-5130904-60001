@@ -12,7 +12,7 @@ namespace manokhin {
 
 int main()
 {
-  manokhin::CompositeFigure figure(manokhin::COMPOSITE_FIGURE_SIZE);
+  manokhin::CompositeFigure figure;
   manokhin::point_t points[manokhin::POINTS_SIZE] = {{1, 1}, {2, 2}, {3, 5}, {6, 7}, {0, -1}};
   manokhin::Shape * rect = nullptr;
   manokhin::Shape * polygon = nullptr;
@@ -39,6 +39,7 @@ int main()
   }
 
   manokhin::print(std::cout, figure);
+  std::cout << '\n';
 
   double x = 0.0, y = 0.0, k = 0.0;
   if (!(std::cin >> x >> y >> k))
