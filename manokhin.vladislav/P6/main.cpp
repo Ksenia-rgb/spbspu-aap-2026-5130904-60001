@@ -13,17 +13,28 @@ namespace manokhin {
 int main()
 {
   manokhin::CompositeFigure figure(manokhin::COMPOSITE_FIGURE_SIZE);
-  manokhin::Shape * rect = new manokhin::Rectangle(manokhin::WIDTH, manokhin::HEIGHT, {1, 1});
   manokhin::point_t points[manokhin::POINTS_SIZE] = {{1, 1}, {2, 2}, {3, 5}, {6, 7}, {0, -1}};
-  manokhin::Shape * polygon = new manokhin::Polygon(points, manokhin::POINTS_SIZE);
-  manokhin::Shape * regular = new manokhin::Regular({-1, -2}, 6, 2);
+  manokhin::Shape * rect = nullptr;
+  manokhin::Shape * polygon = nullptr;
+  manokhin::Shape * regular = nullptr;
 
   try {
+    rect = new manokhin::Rectangle(manokhin::WIDTH, manokhin::HEIGHT, {1, 1});
     figure.append(rect);
+    rect = nullptr;
+
+    polygon = new manokhin::Polygon(points, manokhin::POINTS_SIZE);
     figure.preappend(polygon);
+    polygon = nullptr;
+
+    regular = new manokhin::Regular({-1, -2}, 6, 2);
     figure.add(regular, 1);
+    regular = nullptr;
   } catch (const std::bad_alloc &) {
     std::cerr << "Bad alloc";
+    delete rect;
+    delete polygon;
+    delete regular;
     return 1;
   }
 
@@ -33,13 +44,31 @@ int main()
   if (!(std::cin >> x >> y >> k))
   {
     std::cerr << "Bad input";
+    delete rect;
+    delete polygon;
+    delete regular;
     return 1;
   }
-  if (k <= 0)
-  {
-    std::cerr << "Coef can't be negative";
-    return 1;
-  }
+
   const manokhin::point_t p = {x, y};
 
+  try {
+    manokhin::isotropScale(figure, p, k);
+  }
+  catch (const std::exception &e)
+  {
+    std::cerr << e.what();
+    delete rect;
+    delete polygon;
+    delete regular;
+    return 1;
+  }
+
+  manokhin::print(std::cout, figure);
+
+  delete rect;
+  delete polygon;
+  delete regular;
+
+  return 0;
 }

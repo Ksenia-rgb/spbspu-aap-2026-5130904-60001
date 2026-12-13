@@ -22,6 +22,10 @@ namespace manokhin {
     }
   }
 
+  void isotropScale(const CompositeFigure &figure, point_t const p, const double k) {
+    isotropScale(figure.data(), figure.size(), p, k);
+  }
+
   std::ostream &print(std::ostream &out, Shape *arr[], size_t const size)
   {
     out << "Areas:";
