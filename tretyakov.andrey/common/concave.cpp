@@ -66,4 +66,9 @@ namespace tretyakov
     d_.x = c_.x + (d_.x - c_.x) * k;
     d_.y = c_.y + (d_.y - c_.y) * k;
   }
+
+  Shape* Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }
