@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include "shape.hpp"
+#include "composite-shape.hpp"
 
 namespace tretyakov
 {
@@ -10,8 +11,9 @@ namespace tretyakov
   void scaleAll(Shape** shapes, size_t count, const point_t& center, double k);
   double getTotalArea(Shape** shapes, size_t count);
   void deleteShapes(Shape** shapes, size_t count);
-  void printShape(const Shape& shape, const char* name);
-  void scaleShape(Shape& shape, const point_t& center, double k);
+  void printComposite(const CompositeShape& shapes);
+  void scaleComposite(CompositeShape& shapes, const point_t& center, double k);
+  void printFrame(const rectangle_t& rect);
 }
 
 #endif
