@@ -26,4 +26,20 @@ int main()
     std::cerr << "Bad alloc";
     return 1;
   }
+
+  manokhin::print(std::cout, figure);
+
+  double x = 0.0, y = 0.0, k = 0.0;
+  if (!(std::cin >> x >> y >> k))
+  {
+    std::cerr << "Bad input";
+    return 1;
+  }
+  if (k <= 0)
+  {
+    std::cerr << "Coef can't be negative";
+    return 1;
+  }
+  const manokhin::point_t p = {x, y};
+
 }

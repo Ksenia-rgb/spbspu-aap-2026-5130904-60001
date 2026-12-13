@@ -40,6 +40,7 @@ namespace manokhin {
     void dropLast() noexcept;
 
     size_t size() const noexcept;
+    Shape ** data() const noexcept;
 
     bool empty() const noexcept;
 

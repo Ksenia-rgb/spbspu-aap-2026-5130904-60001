@@ -151,6 +151,10 @@ namespace manokhin {
     return size_;
   }
 
+  Shape ** CompositeFigure::data() const noexcept {
+    return data_;
+  }
+
   bool CompositeFigure::empty() const noexcept {
     return size_ == 0;
   }

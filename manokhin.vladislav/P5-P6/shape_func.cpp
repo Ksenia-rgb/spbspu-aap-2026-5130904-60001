@@ -64,5 +64,8 @@ namespace manokhin {
     return out;
   }
 
+  std::ostream &print(std::ostream &out, CompositeFigure& figure) {
+    return print(out, figure.data(), figure.size());
+  }
 
 }
