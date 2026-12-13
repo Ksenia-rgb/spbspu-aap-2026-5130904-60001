@@ -1,6 +1,6 @@
 #include <iostream>
 #include "composite-shape.hpp"
-#include "../common/shape-utils.hpp"
+#include "composite-shape-utils.hpp"
 #include "../common/triangle.hpp"
 #include "../common/concave.hpp"
 #include "../common/rectangle.hpp"
