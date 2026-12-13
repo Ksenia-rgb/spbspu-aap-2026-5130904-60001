@@ -19,6 +19,12 @@ namespace zakhvaev
 
     Shape& at(std::size_t index);
     const Shape& at(std::size_t index) const;
+    Shape& get(std::size_t index);
+    const Shape& get(std::size_t index) const;
+
+    void add(const Shape& shape, std::size_t index);
+    void append(const Shape& shape);
+    void preappend(const Shape& shape);
 
     Shape& first();
     const Shape& first() const;
@@ -39,6 +45,7 @@ namespace zakhvaev
     std::size_t size_;
 
     void swap(CompositeShape& other) noexcept;
+    void insertClone(const Shape& shape, std::size_t index);
   };
 }
 

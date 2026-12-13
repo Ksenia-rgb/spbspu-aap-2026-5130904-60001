@@ -133,6 +133,43 @@ bool zakhvaev::CompositeShape::empty() const noexcept
   return size_ == 0;
 }
 
+void zakhvaev::CompositeShape::insertClone(const Shape& shape, std::size_t index)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("CompositeShape index is out of range");
+  }
+
+  Shape* newShape = shape.clone();
+  Shape** newShapes = nullptr;
+
+  try
+  {
+    newShapes = new Shape*[size_ + 1];
+  }
+  catch (...)
+  {
+    delete newShape;
+    throw;
+  }
+
+  for (std::size_t i = 0; i < index; ++i)
+  {
+    newShapes[i] = shapes_[i];
+  }
+
+  newShapes[index] = newShape;
+
+  for (std::size_t i = index; i < size_; ++i)
+  {
+    newShapes[i + 1] = shapes_[i];
+  }
+
+  delete[] shapes_;
+  shapes_ = newShapes;
+  ++size_;
+}
+
 void zakhvaev::CompositeShape::remove(std::size_t index)
 {
   if (index >= size_)
@@ -155,6 +192,15 @@ void zakhvaev::CompositeShape::remove(std::size_t index)
     shapes_ = nullptr;
   }
 }
+zakhvaev::Shape& zakhvaev::CompositeShape::get(std::size_t index)
+{
+  return at(index);
+}
+
+const zakhvaev::Shape& zakhvaev::CompositeShape::get(std::size_t index) const
+{
+  return at(index);
+}
 
 void zakhvaev::CompositeShape::dropFirst()
 {
@@ -172,6 +218,21 @@ void zakhvaev::CompositeShape::dropLast()
     throw std::out_of_range("CompositeShape is empty");
   }
   remove(size_ - 1);
+}
+
+void zakhvaev::CompositeShape::add(const Shape& shape, std::size_t index)
+{
+  insertClone(shape, index);
+}
+
+void zakhvaev::CompositeShape::append(const Shape& shape)
+{
+  insertClone(shape, size_);
+}
+
+void zakhvaev::CompositeShape::preappend(const Shape& shape)
+{
+  insertClone(shape, 0);
 }
 
 void zakhvaev::CompositeShape::clear() noexcept
