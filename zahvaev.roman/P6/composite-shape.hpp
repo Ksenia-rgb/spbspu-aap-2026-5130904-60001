@@ -1,0 +1,45 @@
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
+
+#include <shape.hpp>
+#include <cstddef>
+
+namespace zakhvaev
+{
+  class CompositeShape
+  {
+  public:
+    CompositeShape();
+    CompositeShape(const CompositeShape& other);
+    CompositeShape(CompositeShape&& other) noexcept;
+    ~CompositeShape();
+
+    CompositeShape& operator=(const CompositeShape& other);
+    CompositeShape& operator=(CompositeShape&& other) noexcept;
+
+    Shape& at(std::size_t index);
+    const Shape& at(std::size_t index) const;
+
+    Shape& first();
+    const Shape& first() const;
+
+    Shape& last();
+    const Shape& last() const;
+
+    std::size_t size() const noexcept;
+    bool empty() const noexcept;
+
+    void remove(std::size_t index);
+    void dropFirst();
+    void dropLast();
+    void clear() noexcept;
+
+  private:
+    Shape** shapes_;
+    std::size_t size_;
+
+    void swap(CompositeShape& other) noexcept;
+  };
+}
+
+#endif
