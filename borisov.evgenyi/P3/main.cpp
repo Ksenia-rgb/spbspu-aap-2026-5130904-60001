@@ -7,8 +7,7 @@
 namespace borisov
 {
   const int max_fixed_size = 10000;
-  const int fixed_mode = 1;
-  const int dynamic_mode = 2;
+  const int arg_cpunt = 4;
   const int invalid_arguments = 1;
   const int invalid_matrix = 2;
 
@@ -63,24 +62,22 @@ namespace borisov
   }
 }
 
-int main()
+int main(int argc, char * argv[])
 {
-  int mode = 0;
-  std::string input_name;
-  std::string output_name;
-  if (!(std::cin >> mode >> input_name >> output_name))
+  if (argc != borisov::arg_count)
   {
     std::cerr << "usage: num input output\n";
     return borisov::invalid_arguments;
   }
-  if ((mode != borisov::fixed_mode) && (mode != borisov::dynamic_mode))
+  const std::string mode = argv[1];
+  if ((mode != "1") && (mode != "2"))
   {
     std::cerr << "first parameter must be 1 or 2\n";
     return borisov::invalid_arguments;
   }
 
-  std::ifstream input(input_name);
-  std::ofstream output(output_name);
+  std::ifstream input(argv[2]);
+  std::ofstream output(argv[3]);
   int rows = 0;
   int cols = 0;
   if (!(input >> rows >> cols) || (rows < 0) || (cols < 0) || !output)
@@ -91,7 +88,7 @@ int main()
 
   const std::size_t size = static_cast< std::size_t >(rows) * static_cast< std::size_t >(cols);
   bool success = false;
-  if (mode == borisov::fixed_mode)
+  if (mode == "1")
   {
     if (size > borisov::max_fixed_size)
     {
