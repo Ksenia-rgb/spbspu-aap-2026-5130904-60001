@@ -1,6 +1,6 @@
 #include <iostream>
 #include <stdexcept>
-#include "../common/shape-utils.hpp"
+#include "shape-utils.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/concave.hpp"
 #include "../common/triangle.hpp"
