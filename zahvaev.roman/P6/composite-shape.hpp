@@ -12,7 +12,7 @@ namespace zakhvaev
     CompositeShape();
     CompositeShape(const CompositeShape& other);
     CompositeShape(CompositeShape&& other) noexcept;
-    ~CompositeShape();
+    virtual ~CompositeShape();
 
     CompositeShape& operator=(const CompositeShape& other);
     CompositeShape& operator=(CompositeShape&& other) noexcept;
@@ -92,6 +92,29 @@ namespace zakhvaev
 
     std::size_t mergeCopies(const CompositeShape& other, std::size_t index);
     std::size_t mergeMoves(CompositeShape&& other, std::size_t index);
+  };
+
+  class PolymorphicCompositeShape: public CompositeShape, public Shape
+  {
+  public:
+    PolymorphicCompositeShape() = default;
+    PolymorphicCompositeShape(const PolymorphicCompositeShape& other) = default;
+    PolymorphicCompositeShape(PolymorphicCompositeShape&& other) noexcept = default;
+
+    PolymorphicCompositeShape& operator=(
+        const PolymorphicCompositeShape& other) = default;
+
+    PolymorphicCompositeShape& operator=(
+        PolymorphicCompositeShape&& other) noexcept = default;
+
+    ~PolymorphicCompositeShape() override = default;
+
+    PolymorphicCompositeShape* clone() const override;
+    double getArea() const override;
+    rectangle_t getFrameRect() const override;
+    void move(const point_t& point) override;
+    void move(double dx, double dy) override;
+    void scale(double factor) override;
   };
 }
 
