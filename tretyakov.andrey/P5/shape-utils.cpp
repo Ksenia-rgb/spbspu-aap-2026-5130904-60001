@@ -61,5 +61,5 @@ namespace tretyakov
       delete shapes[i];
     }
     free(shapes);
-  }  
+  }
 }

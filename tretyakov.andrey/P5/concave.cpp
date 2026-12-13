@@ -15,7 +15,11 @@ namespace tretyakov
 
   double Concave::getArea() const
   {
-    return std::abs((a_.x * b_.y - b_.x * a_.y) + (b_.x * c_.y - c_.x * b_.y) + (c_.x * d_.y - d_.x * c_.y) + (d_.x * a_.y - a_.x * d_.y)) / two;
+    const double term1 = a_.x * b_.y - b_.x * a_.y;
+    const double term2 = b_.x * c_.y - c_.x * b_.y;
+    const double term3 = c_.x * d_.y - d_.x * c_.y;
+    const double term4 = d_.x * a_.y - a_.x * d_.y;
+    return std::abs(term1 + term2 + term3 + term4) / two;
   }
 
   rectangle_t Concave::getFrameRect() const
