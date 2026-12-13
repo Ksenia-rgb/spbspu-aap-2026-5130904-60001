@@ -9,28 +9,24 @@
 zakhvaev::CompositeShape::CompositeShape():
   shapes_(nullptr),
   size_(0)
-{}
+{
+}
 
 zakhvaev::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_(nullptr),
   size_(0)
 {
-  if (other.size_ == 0)
-  {
+  if (other.size_ == 0) {
     return;
   }
 
   shapes_ = new Shape*[other.size_]{};
 
-  try
-  {
-    for (; size_ < other.size_; ++size_)
-    {
+  try {
+    for (; size_ < other.size_; ++size_) {
       shapes_[size_] = other.shapes_[size_]->clone();
     }
-  }
-  catch (...)
-  {
+  } catch (...) {
     clear();
     throw;
   }
@@ -49,22 +45,18 @@ zakhvaev::CompositeShape::~CompositeShape()
   clear();
 }
 
-zakhvaev::CompositeShape& zakhvaev::CompositeShape::operator=(
-    const CompositeShape& other)
+zakhvaev::CompositeShape& zakhvaev::CompositeShape::operator=(const CompositeShape& other)
 {
-  if (this != &other)
-  {
+  if (this != &other) {
     CompositeShape copy(other);
     swap(copy);
   }
   return *this;
 }
 
-zakhvaev::CompositeShape& zakhvaev::CompositeShape::operator=(
-    CompositeShape&& other) noexcept
+zakhvaev::CompositeShape& zakhvaev::CompositeShape::operator=(CompositeShape&& other) noexcept
 {
-  if (this != &other)
-  {
+  if (this != &other) {
     clear();
     shapes_ = other.shapes_;
     size_ = other.size_;
@@ -76,18 +68,15 @@ zakhvaev::CompositeShape& zakhvaev::CompositeShape::operator=(
 
 zakhvaev::Shape& zakhvaev::CompositeShape::at(std::size_t index)
 {
-  if (index >= size_)
-  {
+  if (index >= size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
   return *shapes_[index];
 }
 
-const zakhvaev::Shape& zakhvaev::CompositeShape::at(
-    std::size_t index) const
+const zakhvaev::Shape& zakhvaev::CompositeShape::at(std::size_t index) const
 {
-  if (index >= size_)
-  {
+  if (index >= size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
   return *shapes_[index];
@@ -98,16 +87,14 @@ zakhvaev::Shape& zakhvaev::CompositeShape::get(std::size_t index)
   return at(index);
 }
 
-const zakhvaev::Shape& zakhvaev::CompositeShape::get(
-    std::size_t index) const
+const zakhvaev::Shape& zakhvaev::CompositeShape::get(std::size_t index) const
 {
   return at(index);
 }
 
 zakhvaev::Shape& zakhvaev::CompositeShape::first()
 {
-  if (empty())
-  {
+  if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
   return *shapes_[0];
@@ -115,8 +102,7 @@ zakhvaev::Shape& zakhvaev::CompositeShape::first()
 
 const zakhvaev::Shape& zakhvaev::CompositeShape::first() const
 {
-  if (empty())
-  {
+  if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
   return *shapes_[0];
@@ -124,8 +110,7 @@ const zakhvaev::Shape& zakhvaev::CompositeShape::first() const
 
 zakhvaev::Shape& zakhvaev::CompositeShape::last()
 {
-  if (empty())
-  {
+  if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
   return *shapes_[size_ - 1];
@@ -133,8 +118,7 @@ zakhvaev::Shape& zakhvaev::CompositeShape::last()
 
 const zakhvaev::Shape& zakhvaev::CompositeShape::last() const
 {
-  if (empty())
-  {
+  if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
   return *shapes_[size_ - 1];
@@ -150,157 +134,129 @@ bool zakhvaev::CompositeShape::empty() const noexcept
   return size_ == 0;
 }
 
-void zakhvaev::CompositeShape::insertClone(
-    const Shape& shape, std::size_t index)
+void zakhvaev::CompositeShape::insertClone(const Shape& shape, std::size_t index)
 {
-  if (index > size_)
-  {
+  if (index > size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
-  if (size_ == std::numeric_limits<std::size_t>::max())
-  {
+  if (size_ == std::numeric_limits< std::size_t >::max()) {
     throw std::length_error("CompositeShape is too large");
   }
 
-  Shape* newShape = shape.clone();
-  Shape** newShapes = nullptr;
+  Shape* new_shape = shape.clone();
+  Shape** new_shapes = nullptr;
 
-  try
-  {
-    newShapes = new Shape*[size_ + 1];
-  }
-  catch (...)
-  {
-    delete newShape;
+  try {
+    new_shapes = new Shape*[size_ + 1];
+  } catch (...) {
+    delete new_shape;
     throw;
   }
 
-  for (std::size_t i = 0; i < index; ++i)
-  {
-    newShapes[i] = shapes_[i];
+  for (std::size_t i = 0; i < index; ++i) {
+    new_shapes[i] = shapes_[i];
   }
 
-  newShapes[index] = newShape;
+  new_shapes[index] = new_shape;
 
-  for (std::size_t i = index; i < size_; ++i)
-  {
-    newShapes[i + 1] = shapes_[i];
+  for (std::size_t i = index; i < size_; ++i) {
+    new_shapes[i + 1] = shapes_[i];
   }
 
   delete[] shapes_;
-  shapes_ = newShapes;
+  shapes_ = new_shapes;
   ++size_;
 }
 
-void zakhvaev::CompositeShape::insertCopies(
-    const CompositeShape& other, std::size_t index)
+void zakhvaev::CompositeShape::insertCopies(const CompositeShape& other, std::size_t index)
 {
-  if (index > size_)
-  {
+  if (index > size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
-  if (other.size_ == 0)
-  {
+  if (other.size_ == 0) {
     return;
   }
 
-  if (other.size_ > std::numeric_limits<std::size_t>::max() - size_)
-  {
+  if (other.size_ > std::numeric_limits< std::size_t >::max() - size_) {
     throw std::length_error("CompositeShape is too large");
   }
 
-  const std::size_t newSize = size_ + other.size_;
-  Shape** newShapes = new Shape*[newSize]{};
+  const std::size_t new_size = size_ + other.size_;
+  Shape** new_shapes = new Shape*[new_size]{};
 
-  for (std::size_t i = 0; i < index; ++i)
-  {
-    newShapes[i] = shapes_[i];
+  for (std::size_t i = 0; i < index; ++i) {
+    new_shapes[i] = shapes_[i];
   }
 
-  try
-  {
-    for (std::size_t i = 0; i < other.size_; ++i)
-    {
-      newShapes[index + i] = other.shapes_[i]->clone();
+  try {
+    for (std::size_t i = 0; i < other.size_; ++i) {
+      new_shapes[index + i] = other.shapes_[i]->clone();
     }
-  }
-  catch (...)
-  {
-    for (std::size_t i = 0; i < other.size_; ++i)
-    {
-      delete newShapes[index + i];
+  } catch (...) {
+    for (std::size_t i = 0; i < other.size_; ++i) {
+      delete new_shapes[index + i];
     }
-    delete[] newShapes;
+    delete[] new_shapes;
     throw;
   }
 
-  for (std::size_t i = index; i < size_; ++i)
-  {
-    newShapes[i + other.size_] = shapes_[i];
+  for (std::size_t i = index; i < size_; ++i) {
+    new_shapes[i + other.size_] = shapes_[i];
   }
 
   delete[] shapes_;
-  shapes_ = newShapes;
-  size_ = newSize;
+  shapes_ = new_shapes;
+  size_ = new_size;
 }
 
-void zakhvaev::CompositeShape::insertMoves(
-    CompositeShape&& other, std::size_t index)
+void zakhvaev::CompositeShape::insertMoves(CompositeShape&& other, std::size_t index)
 {
-  if (this == &other)
-  {
+  if (this == &other) {
     insertCopies(other, index);
     return;
   }
 
-  if (index > size_)
-  {
+  if (index > size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
-  if (other.size_ == 0)
-  {
+  if (other.size_ == 0) {
     return;
   }
 
-  if (other.size_ > std::numeric_limits<std::size_t>::max() - size_)
-  {
+  if (other.size_ > std::numeric_limits< std::size_t >::max() - size_) {
     throw std::length_error("CompositeShape is too large");
   }
 
-  const std::size_t movedSize = other.size_;
-  const std::size_t newSize = size_ + movedSize;
-  Shape** newShapes = new Shape*[newSize];
+  const std::size_t moved_size = other.size_;
+  const std::size_t new_size = size_ + moved_size;
+  Shape** new_shapes = new Shape*[new_size];
 
-  for (std::size_t i = 0; i < index; ++i)
-  {
-    newShapes[i] = shapes_[i];
+  for (std::size_t i = 0; i < index; ++i) {
+    new_shapes[i] = shapes_[i];
   }
 
-  for (std::size_t i = 0; i < movedSize; ++i)
-  {
-    newShapes[index + i] = other.shapes_[i];
+  for (std::size_t i = 0; i < moved_size; ++i) {
+    new_shapes[index + i] = other.shapes_[i];
   }
 
-  for (std::size_t i = index; i < size_; ++i)
-  {
-    newShapes[i + movedSize] = shapes_[i];
+  for (std::size_t i = index; i < size_; ++i) {
+    new_shapes[i + moved_size] = shapes_[i];
   }
 
   delete[] shapes_;
   delete[] other.shapes_;
 
-  shapes_ = newShapes;
-  size_ = newSize;
+  shapes_ = new_shapes;
+  size_ = new_size;
 
   other.shapes_ = nullptr;
   other.size_ = 0;
 }
 
-void zakhvaev::CompositeShape::add(
-    const Shape& shape, std::size_t index)
+void zakhvaev::CompositeShape::add(const Shape& shape, std::size_t index)
 {
   insertClone(shape, index);
 }
@@ -315,51 +271,42 @@ void zakhvaev::CompositeShape::preappend(const Shape& shape)
   insertClone(shape, 0);
 }
 
-void zakhvaev::CompositeShape::add(
-    CompositeShape& other, std::size_t index)
+void zakhvaev::CompositeShape::add(CompositeShape& other, std::size_t index)
 {
   insertCopies(other, index);
 }
 
-void zakhvaev::CompositeShape::add(
-    const CompositeShape& other, std::size_t index)
+void zakhvaev::CompositeShape::add(const CompositeShape& other, std::size_t index)
 {
   insertCopies(other, index);
 }
 
-void zakhvaev::CompositeShape::add(
-    CompositeShape&& other, std::size_t index)
+void zakhvaev::CompositeShape::add(CompositeShape&& other, std::size_t index)
 {
   insertMoves(std::move(other), index);
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::add(
-    CompositeShape& other, std::size_t index) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::add(CompositeShape& other, std::size_t index) const
 {
   CompositeShape result(*this);
   result.add(other, index);
   return result;
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::add(
-    const CompositeShape& other, std::size_t index) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::add(const CompositeShape& other, std::size_t index) const
 {
   CompositeShape result(*this);
   result.add(other, index);
   return result;
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::add(
-    CompositeShape&& other, std::size_t index) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::add(CompositeShape&& other, std::size_t index) const
 {
   CompositeShape result(*this);
 
-  if (&other == this)
-  {
-    result.add(static_cast<const CompositeShape&>(other), index);
-  }
-  else
-  {
+  if (&other == this) {
+    result.add(static_cast< const CompositeShape& >(other), index);
+  } else {
     result.add(std::move(other), index);
   }
 
@@ -381,33 +328,27 @@ void zakhvaev::CompositeShape::append(CompositeShape&& other)
   insertMoves(std::move(other), size_);
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::append(
-    CompositeShape& other) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::append(CompositeShape& other) const
 {
   CompositeShape result(*this);
   result.append(other);
   return result;
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::append(
-    const CompositeShape& other) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::append(const CompositeShape& other) const
 {
   CompositeShape result(*this);
   result.append(other);
   return result;
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::append(
-    CompositeShape&& other) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::append(CompositeShape&& other) const
 {
   CompositeShape result(*this);
 
-  if (&other == this)
-  {
-    result.append(static_cast<const CompositeShape&>(other));
-  }
-  else
-  {
+  if (&other == this) {
+    result.append(static_cast< const CompositeShape& >(other));
+  } else {
     result.append(std::move(other));
   }
 
@@ -429,33 +370,27 @@ void zakhvaev::CompositeShape::preappend(CompositeShape&& other)
   insertMoves(std::move(other), 0);
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::preappend(
-    CompositeShape& other) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::preappend(CompositeShape& other) const
 {
   CompositeShape result(*this);
   result.preappend(other);
   return result;
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::preappend(
-    const CompositeShape& other) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::preappend(const CompositeShape& other) const
 {
   CompositeShape result(*this);
   result.preappend(other);
   return result;
 }
 
-zakhvaev::CompositeShape zakhvaev::CompositeShape::preappend(
-    CompositeShape&& other) const
+zakhvaev::CompositeShape zakhvaev::CompositeShape::preappend(CompositeShape&& other) const
 {
   CompositeShape result(*this);
 
-  if (&other == this)
-  {
-    result.preappend(static_cast<const CompositeShape&>(other));
-  }
-  else
-  {
+  if (&other == this) {
+    result.preappend(static_cast< const CompositeShape& >(other));
+  } else {
     result.preappend(std::move(other));
   }
 
@@ -466,12 +401,9 @@ std::size_t zakhvaev::CompositeShape::merge() const
 {
   std::size_t duplicates = 0;
 
-  for (std::size_t i = 0; i < size_; ++i)
-  {
-    for (std::size_t j = 0; j < i; ++j)
-    {
-      if (shapes_[i] == shapes_[j])
-      {
+  for (std::size_t i = 0; i < size_; ++i) {
+    for (std::size_t j = 0; j < i; ++j) {
+      if (shapes_[i] == shapes_[j]) {
         ++duplicates;
         break;
       }
@@ -483,267 +415,210 @@ std::size_t zakhvaev::CompositeShape::merge() const
 
 std::size_t zakhvaev::CompositeShape::merge()
 {
-  const std::size_t duplicates =
-      static_cast<const CompositeShape&>(*this).merge();
+  const std::size_t duplicates = static_cast< const CompositeShape& >(*this).merge();
 
-  if (duplicates == 0)
-  {
+  if (duplicates == 0) {
     return 0;
   }
 
-  Shape** newShapes = new Shape*[size_ - duplicates];
-  std::size_t newIndex = 0;
+  Shape** new_shapes = new Shape*[size_ - duplicates];
+  std::size_t new_index = 0;
 
-  for (std::size_t i = 0; i < size_; ++i)
-  {
+  for (std::size_t i = 0; i < size_; ++i) {
     bool found = false;
 
-    for (std::size_t j = 0; j < newIndex; ++j)
-    {
-      if (newShapes[j] == shapes_[i])
-      {
+    for (std::size_t j = 0; j < new_index; ++j) {
+      if (new_shapes[j] == shapes_[i]) {
         found = true;
         break;
       }
     }
 
-    if (!found)
-    {
-      newShapes[newIndex++] = shapes_[i];
+    if (!found) {
+      new_shapes[new_index++] = shapes_[i];
     }
   }
 
   delete[] shapes_;
-  shapes_ = newShapes;
-  size_ = newIndex;
+  shapes_ = new_shapes;
+  size_ = new_index;
 
   return duplicates;
 }
 
-std::size_t zakhvaev::CompositeShape::mergeCopies(
-    const CompositeShape& other, std::size_t index)
+std::size_t zakhvaev::CompositeShape::mergeCopies(const CompositeShape& other, std::size_t index)
 {
-  if (index > size_)
-  {
+  if (index > size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
-  if (other.size_ > std::numeric_limits<std::size_t>::max() - size_)
-  {
+  if (other.size_ > std::numeric_limits< std::size_t >::max() - size_) {
     throw std::length_error("CompositeShape is too large");
   }
 
-  const std::size_t maxSize = size_ + other.size_;
-  Shape** newShapes = maxSize == 0 ? nullptr : new Shape*[maxSize];
+  const std::size_t max_size = size_ + other.size_;
+  Shape** new_shapes = max_size == 0 ? nullptr : new Shape*[max_size];
 
-  std::size_t newIndex = 0;
+  std::size_t new_index = 0;
   std::size_t duplicates = 0;
 
-  for (std::size_t i = 0; i < index; ++i)
-  {
+  for (std::size_t i = 0; i < index; ++i) {
     bool found = false;
 
-    for (std::size_t j = 0; j < i; ++j)
-    {
-      if (shapes_[i] == shapes_[j])
-      {
+    for (std::size_t j = 0; j < i; ++j) {
+      if (shapes_[i] == shapes_[j]) {
         found = true;
         break;
       }
     }
 
-    if (found)
-    {
+    if (found) {
       ++duplicates;
-    }
-    else
-    {
-      newShapes[newIndex++] = shapes_[i];
+    } else {
+      new_shapes[new_index++] = shapes_[i];
     }
   }
 
-  const std::size_t clonedStart = newIndex;
+  const std::size_t cloned_start = new_index;
 
-  try
-  {
-    for (std::size_t i = 0; i < other.size_; ++i)
-    {
+  try {
+    for (std::size_t i = 0; i < other.size_; ++i) {
       bool found = false;
 
-      for (std::size_t j = 0; j < size_; ++j)
-      {
-        if (other.shapes_[i] == shapes_[j])
-        {
+      for (std::size_t j = 0; j < size_; ++j) {
+        if (other.shapes_[i] == shapes_[j]) {
           found = true;
           break;
         }
       }
 
-      for (std::size_t j = 0; j < i && !found; ++j)
-      {
-        if (other.shapes_[i] == other.shapes_[j])
-        {
+      for (std::size_t j = 0; j < i && !found; ++j) {
+        if (other.shapes_[i] == other.shapes_[j]) {
           found = true;
         }
       }
 
-      if (found)
-      {
+      if (found) {
         ++duplicates;
-      }
-      else
-      {
-        newShapes[newIndex++] = other.shapes_[i]->clone();
+      } else {
+        new_shapes[new_index++] = other.shapes_[i]->clone();
       }
     }
-  }
-  catch (...)
-  {
-    for (std::size_t i = clonedStart; i < newIndex; ++i)
-    {
-      delete newShapes[i];
+  } catch (...) {
+    for (std::size_t i = cloned_start; i < new_index; ++i) {
+      delete new_shapes[i];
     }
 
-    delete[] newShapes;
+    delete[] new_shapes;
     throw;
   }
 
-  for (std::size_t i = index; i < size_; ++i)
-  {
+  for (std::size_t i = index; i < size_; ++i) {
     bool found = false;
 
-    for (std::size_t j = 0; j < i; ++j)
-    {
-      if (shapes_[i] == shapes_[j])
-      {
+    for (std::size_t j = 0; j < i; ++j) {
+      if (shapes_[i] == shapes_[j]) {
         found = true;
         break;
       }
     }
 
-    if (found)
-    {
+    if (found) {
       ++duplicates;
-    }
-    else
-    {
-      newShapes[newIndex++] = shapes_[i];
+    } else {
+      new_shapes[new_index++] = shapes_[i];
     }
   }
 
   delete[] shapes_;
-  shapes_ = newShapes;
-  size_ = newIndex;
+  shapes_ = new_shapes;
+  size_ = new_index;
 
   return duplicates;
 }
 
-std::size_t zakhvaev::CompositeShape::mergeMoves(
-    CompositeShape&& other, std::size_t index)
+std::size_t zakhvaev::CompositeShape::mergeMoves(CompositeShape&& other, std::size_t index)
 {
-  if (index > size_)
-  {
+  if (index > size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
-  if (this == &other)
-  {
-    return mergeCopies(static_cast<const CompositeShape&>(other), index);
+  if (this == &other) {
+    return mergeCopies(static_cast< const CompositeShape& >(other), index);
   }
 
-  if (other.size_ > std::numeric_limits<std::size_t>::max() - size_)
-  {
+  if (other.size_ > std::numeric_limits< std::size_t >::max() - size_) {
     throw std::length_error("CompositeShape is too large");
   }
 
-  const std::size_t maxSize = size_ + other.size_;
-  Shape** newShapes = maxSize == 0 ? nullptr : new Shape*[maxSize];
+  const std::size_t max_size = size_ + other.size_;
+  Shape** new_shapes = max_size == 0 ? nullptr : new Shape*[max_size];
 
-  std::size_t newIndex = 0;
+  std::size_t new_index = 0;
   std::size_t duplicates = 0;
 
-  for (std::size_t i = 0; i < index; ++i)
-  {
+  for (std::size_t i = 0; i < index; ++i) {
     bool found = false;
 
-    for (std::size_t j = 0; j < i; ++j)
-    {
-      if (shapes_[i] == shapes_[j])
-      {
+    for (std::size_t j = 0; j < i; ++j) {
+      if (shapes_[i] == shapes_[j]) {
         found = true;
         break;
       }
     }
 
-    if (found)
-    {
+    if (found) {
       ++duplicates;
-    }
-    else
-    {
-      newShapes[newIndex++] = shapes_[i];
+    } else {
+      new_shapes[new_index++] = shapes_[i];
     }
   }
 
-  for (std::size_t i = 0; i < other.size_; ++i)
-  {
+  for (std::size_t i = 0; i < other.size_; ++i) {
     bool found = false;
 
-    for (std::size_t j = 0; j < size_; ++j)
-    {
-      if (other.shapes_[i] == shapes_[j])
-      {
+    for (std::size_t j = 0; j < size_; ++j) {
+      if (other.shapes_[i] == shapes_[j]) {
         found = true;
         break;
       }
     }
 
-    for (std::size_t j = 0; j < i && !found; ++j)
-    {
-      if (other.shapes_[i] == other.shapes_[j])
-      {
+    for (std::size_t j = 0; j < i && !found; ++j) {
+      if (other.shapes_[i] == other.shapes_[j]) {
         found = true;
       }
     }
 
-    if (found)
-    {
+    if (found) {
       ++duplicates;
-    }
-    else
-    {
-      newShapes[newIndex++] = other.shapes_[i];
+    } else {
+      new_shapes[new_index++] = other.shapes_[i];
     }
   }
 
-  for (std::size_t i = index; i < size_; ++i)
-  {
+  for (std::size_t i = index; i < size_; ++i) {
     bool found = false;
 
-    for (std::size_t j = 0; j < i; ++j)
-    {
-      if (shapes_[i] == shapes_[j])
-      {
+    for (std::size_t j = 0; j < i; ++j) {
+      if (shapes_[i] == shapes_[j]) {
         found = true;
         break;
       }
     }
 
-    if (found)
-    {
+    if (found) {
       ++duplicates;
-    }
-    else
-    {
-      newShapes[newIndex++] = shapes_[i];
+    } else {
+      new_shapes[new_index++] = shapes_[i];
     }
   }
 
   delete[] shapes_;
   delete[] other.shapes_;
 
-  shapes_ = newShapes;
-  size_ = newIndex;
+  shapes_ = new_shapes;
+  size_ = new_index;
 
   other.shapes_ = nullptr;
   other.size_ = 0;
@@ -781,42 +656,36 @@ std::size_t zakhvaev::CompositeShape::premerge(CompositeShape&& other)
   return mergeMoves(std::move(other), 0);
 }
 
-std::size_t zakhvaev::CompositeShape::mergeAt(
-    CompositeShape& other, std::size_t index)
+std::size_t zakhvaev::CompositeShape::mergeAt(CompositeShape& other, std::size_t index)
 {
   return mergeCopies(other, index);
 }
 
-std::size_t zakhvaev::CompositeShape::mergeAt(
-    const CompositeShape& other, std::size_t index)
+std::size_t zakhvaev::CompositeShape::mergeAt(const CompositeShape& other, std::size_t index)
 {
   return mergeCopies(other, index);
 }
 
-std::size_t zakhvaev::CompositeShape::mergeAt(
-    CompositeShape&& other, std::size_t index)
+std::size_t zakhvaev::CompositeShape::mergeAt(CompositeShape&& other, std::size_t index)
 {
   return mergeMoves(std::move(other), index);
 }
 
 void zakhvaev::CompositeShape::remove(std::size_t index)
 {
-  if (index >= size_)
-  {
+  if (index >= size_) {
     throw std::out_of_range("CompositeShape index is out of range");
   }
 
   delete shapes_[index];
 
-  for (std::size_t i = index; i + 1 < size_; ++i)
-  {
+  for (std::size_t i = index; i + 1 < size_; ++i) {
     shapes_[i] = shapes_[i + 1];
   }
 
   --size_;
 
-  if (size_ == 0)
-  {
+  if (size_ == 0) {
     delete[] shapes_;
     shapes_ = nullptr;
   }
@@ -824,8 +693,7 @@ void zakhvaev::CompositeShape::remove(std::size_t index)
 
 void zakhvaev::CompositeShape::dropFirst()
 {
-  if (empty())
-  {
+  if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
   remove(0);
@@ -833,8 +701,7 @@ void zakhvaev::CompositeShape::dropFirst()
 
 void zakhvaev::CompositeShape::dropLast()
 {
-  if (empty())
-  {
+  if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
   remove(size_ - 1);
@@ -842,8 +709,7 @@ void zakhvaev::CompositeShape::dropLast()
 
 void zakhvaev::CompositeShape::clear() noexcept
 {
-  for (std::size_t i = 0; i < size_; ++i)
-  {
+  for (std::size_t i = 0; i < size_; ++i) {
     delete shapes_[i];
   }
 
@@ -858,8 +724,7 @@ void zakhvaev::CompositeShape::swap(CompositeShape& other) noexcept
   std::swap(size_, other.size_);
 }
 
-zakhvaev::PolymorphicCompositeShape*
-zakhvaev::PolymorphicCompositeShape::clone() const
+zakhvaev::PolymorphicCompositeShape* zakhvaev::PolymorphicCompositeShape::clone() const
 {
   return new PolymorphicCompositeShape(*this);
 }
@@ -868,37 +733,31 @@ double zakhvaev::PolymorphicCompositeShape::getArea() const
 {
   double area = 0.0;
 
-  for (std::size_t i = 0; i < size(); ++i)
-  {
+  for (std::size_t i = 0; i < size(); ++i) {
     area += at(i).getArea();
   }
 
   return area;
 }
 
-zakhvaev::rectangle_t
-zakhvaev::PolymorphicCompositeShape::getFrameRect() const
+zakhvaev::rectangle_t zakhvaev::PolymorphicCompositeShape::getFrameRect() const
 {
-  if (empty())
-  {
+  if (empty()) {
     throw std::logic_error("An empty composite shape has no frame rectangle");
   }
 
-  const rectangle_t firstFrame = at(0).getFrameRect();
+  const rectangle_t first_frame = at(0).getFrameRect();
 
-  double minX = firstFrame.pos.x - firstFrame.width / 2.0;
-  double maxX = firstFrame.pos.x + firstFrame.width / 2.0;
-  double minY = firstFrame.pos.y - firstFrame.height / 2.0;
-  double maxY = firstFrame.pos.y + firstFrame.height / 2.0;
+  double min_x = first_frame.pos.x - first_frame.width / 2.0;
+  double max_x = first_frame.pos.x + first_frame.width / 2.0;
+  double min_y = first_frame.pos.y - first_frame.height / 2.0;
+  double max_y = first_frame.pos.y + first_frame.height / 2.0;
 
-  if (!std::isfinite(minX) || !std::isfinite(maxX) ||
-      !std::isfinite(minY) || !std::isfinite(maxY))
-  {
+  if (!std::isfinite(min_x) || !std::isfinite(max_x) || !std::isfinite(min_y) || !std::isfinite(max_y)) {
     throw std::overflow_error("CompositeShape frame rectangle is out of range");
   }
 
-  for (std::size_t i = 1; i < size(); ++i)
-  {
+  for (std::size_t i = 1; i < size(); ++i) {
     const rectangle_t frame = at(i).getFrameRect();
 
     const double left = frame.pos.x - frame.width / 2.0;
@@ -906,25 +765,21 @@ zakhvaev::PolymorphicCompositeShape::getFrameRect() const
     const double bottom = frame.pos.y - frame.height / 2.0;
     const double top = frame.pos.y + frame.height / 2.0;
 
-    if (!std::isfinite(left) || !std::isfinite(right) ||
-        !std::isfinite(bottom) || !std::isfinite(top))
-    {
+    if (!std::isfinite(left) || !std::isfinite(right) || !std::isfinite(bottom) || !std::isfinite(top)) {
       throw std::overflow_error("CompositeShape frame rectangle is out of range");
     }
 
-    minX = std::min(minX, left);
-    maxX = std::max(maxX, right);
-    minY = std::min(minY, bottom);
-    maxY = std::max(maxY, top);
+    min_x = std::min(min_x, left);
+    max_x = std::max(max_x, right);
+    min_y = std::min(min_y, bottom);
+    max_y = std::max(max_y, top);
   }
 
-  const double width = maxX - minX;
-  const double height = maxY - minY;
-  const point_t center{minX + width / 2.0, minY + height / 2.0};
+  const double width = max_x - min_x;
+  const double height = max_y - min_y;
+  const point_t center{min_x + width / 2.0, min_y + height / 2.0};
 
-  if (!std::isfinite(width) || !std::isfinite(height) ||
-      !std::isfinite(center.x) || !std::isfinite(center.y))
-  {
+  if (!std::isfinite(width) || !std::isfinite(height) || !std::isfinite(center.x) || !std::isfinite(center.y)) {
     throw std::overflow_error("CompositeShape frame rectangle is out of range");
   }
 
@@ -933,13 +788,11 @@ zakhvaev::PolymorphicCompositeShape::getFrameRect() const
 
 void zakhvaev::PolymorphicCompositeShape::move(const point_t& point)
 {
-  if (!std::isfinite(point.x) || !std::isfinite(point.y))
-  {
+  if (!std::isfinite(point.x) || !std::isfinite(point.y)) {
     throw std::invalid_argument("Target point must be finite");
   }
 
-  if (empty())
-  {
+  if (empty()) {
     return;
   }
 
@@ -949,66 +802,57 @@ void zakhvaev::PolymorphicCompositeShape::move(const point_t& point)
 
 void zakhvaev::PolymorphicCompositeShape::move(double dx, double dy)
 {
-  if (!std::isfinite(dx) || !std::isfinite(dy))
-  {
+  if (!std::isfinite(dx) || !std::isfinite(dy)) {
     throw std::invalid_argument("Movement values must be finite");
   }
 
-  if (empty())
-  {
+  if (empty()) {
     return;
   }
 
-  CompositeShape updated(static_cast<const CompositeShape&>(*this));
+  CompositeShape updated(static_cast< const CompositeShape& >(*this));
 
-  for (std::size_t i = 0; i < updated.size(); ++i)
-  {
+  for (std::size_t i = 0; i < updated.size(); ++i) {
     updated.at(i).move(dx, dy);
   }
 
-  static_cast<CompositeShape&>(*this) = std::move(updated);
+  static_cast< CompositeShape& >(*this) = std::move(updated);
 }
 
 void zakhvaev::PolymorphicCompositeShape::scale(double factor)
 {
-  if (!std::isfinite(factor) || !(factor > 0.0))
-  {
+  if (!std::isfinite(factor) || !(factor > 0.0)) {
     throw std::invalid_argument("Scale factor must be positive and finite");
   }
 
-  if (empty())
-  {
+  if (empty()) {
     return;
   }
 
   const point_t center = getFrameRect().pos;
-  CompositeShape updated(static_cast<const CompositeShape&>(*this));
+  CompositeShape updated(static_cast< const CompositeShape& >(*this));
 
-  for (std::size_t i = 0; i < updated.size(); ++i)
-  {
+  for (std::size_t i = 0; i < updated.size(); ++i) {
     Shape& shape = updated.at(i);
-    const rectangle_t oldFrame = shape.getFrameRect();
+    const rectangle_t old_frame = shape.getFrameRect();
 
     shape.scale(factor);
 
-    const rectangle_t scaledFrame = shape.getFrameRect();
+    const rectangle_t scaled_frame = shape.getFrameRect();
 
-    const double targetX =
-        center.x + (oldFrame.pos.x - center.x) * factor;
+    const double target_x = center.x + (old_frame.pos.x - center.x) * factor;
 
-    const double targetY =
-        center.y + (oldFrame.pos.y - center.y) * factor;
+    const double target_y = center.y + (old_frame.pos.y - center.y) * factor;
 
-    const double dx = targetX - scaledFrame.pos.x;
-    const double dy = targetY - scaledFrame.pos.y;
+    const double dx = target_x - scaled_frame.pos.x;
+    const double dy = target_y - scaled_frame.pos.y;
 
-    if (!std::isfinite(dx) || !std::isfinite(dy))
-    {
+    if (!std::isfinite(dx) || !std::isfinite(dy)) {
       throw std::overflow_error("Scaled composite shape is out of range");
     }
 
     shape.move(dx, dy);
   }
 
-  static_cast<CompositeShape&>(*this) = std::move(updated);
+  static_cast< CompositeShape& >(*this) = std::move(updated);
 }

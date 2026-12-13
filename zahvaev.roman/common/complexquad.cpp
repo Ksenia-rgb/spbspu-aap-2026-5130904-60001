@@ -4,8 +4,7 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace
-{
+namespace {
   constexpr double epsilon = 1e-10;
   constexpr double half = 0.5;
 
@@ -15,8 +14,7 @@ namespace
     const double first = (point1.x - point2.x) * (point3.y - point4.y);
     const double second = (point1.y - point2.y) * (point3.x - point4.x);
     const double denominator = first - second;
-    if (std::abs(denominator) < epsilon)
-    {
+    if (std::abs(denominator) < epsilon) {
       throw std::invalid_argument("Complexquad has no unique intersection");
     }
 
@@ -28,15 +26,14 @@ namespace
     const double intersection_y = numerator_y / denominator;
     const zakhvaev::point_t intersection = {intersection_x, intersection_y};
 
-    if (intersection.x < std::min(point1.x, point2.x) - epsilon
-        || intersection.x > std::max(point1.x, point2.x) + epsilon
-        || intersection.y < std::min(point1.y, point2.y) - epsilon
-        || intersection.y > std::max(point1.y, point2.y) + epsilon
-        || intersection.x < std::min(point3.x, point4.x) - epsilon
-        || intersection.x > std::max(point3.x, point4.x) + epsilon
-        || intersection.y < std::min(point3.y, point4.y) - epsilon
-        || intersection.y > std::max(point3.y, point4.y) + epsilon)
-    {
+    if (intersection.x < std::min(point1.x, point2.x) - epsilon ||
+        intersection.x > std::max(point1.x, point2.x) + epsilon ||
+        intersection.y < std::min(point1.y, point2.y) - epsilon ||
+        intersection.y > std::max(point1.y, point2.y) + epsilon ||
+        intersection.x < std::min(point3.x, point4.x) - epsilon ||
+        intersection.x > std::max(point3.x, point4.x) + epsilon ||
+        intersection.y < std::min(point3.y, point4.y) - epsilon ||
+        intersection.y > std::max(point3.y, point4.y) + epsilon) {
       throw std::invalid_argument("Complexquad sides do not intersect");
     }
 
@@ -62,8 +59,7 @@ namespace
     const double x = center.x + (point.x - center.x) * factor;
     const double y = center.y + (point.y - center.y) * factor;
     const zakhvaev::point_t scaled_point = {x, y};
-    if (!std::isfinite(scaled_point.x) || !std::isfinite(scaled_point.y))
-    {
+    if (!std::isfinite(scaled_point.x) || !std::isfinite(scaled_point.y)) {
       throw std::overflow_error("Scaled Complexquad coordinates are out of range");
     }
     return scaled_point;
@@ -81,8 +77,7 @@ zakhvaev::Complexquad::Complexquad(const zakhvaev::point_t& point1, const zakhva
   const bool second_valid = std::isfinite(point2.x) && std::isfinite(point2.y);
   const bool third_valid = std::isfinite(point3.x) && std::isfinite(point3.y);
   const bool fourth_valid = std::isfinite(point4.x) && std::isfinite(point4.y);
-  if (!first_valid || !second_valid || !third_valid || !fourth_valid)
-  {
+  if (!first_valid || !second_valid || !third_valid || !fourth_valid) {
     throw std::invalid_argument("Complexquad coordinates must be finite");
   }
   getCenter(point1_, point2_, point3_, point4_);
@@ -130,8 +125,7 @@ void zakhvaev::Complexquad::move(double dx, double dy)
 
 void zakhvaev::Complexquad::scale(double factor)
 {
-  if (!std::isfinite(factor) || !(factor > 0.0))
-  {
+  if (!std::isfinite(factor) || !(factor > 0.0)) {
     throw std::invalid_argument("Scale factor must be positive and finite");
   }
 

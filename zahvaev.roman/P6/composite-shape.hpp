@@ -1,13 +1,11 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
 
-#include <shape.hpp>
 #include <cstddef>
+#include <shape.hpp>
 
-namespace zakhvaev
-{
-  class CompositeShape
-  {
+namespace zakhvaev {
+  class CompositeShape {
   public:
     CompositeShape();
     CompositeShape(const CompositeShape& other);
@@ -94,18 +92,15 @@ namespace zakhvaev
     std::size_t mergeMoves(CompositeShape&& other, std::size_t index);
   };
 
-  class PolymorphicCompositeShape: public CompositeShape, public Shape
-  {
+  class PolymorphicCompositeShape : public CompositeShape, public Shape {
   public:
     PolymorphicCompositeShape() = default;
     PolymorphicCompositeShape(const PolymorphicCompositeShape& other) = default;
     PolymorphicCompositeShape(PolymorphicCompositeShape&& other) noexcept = default;
 
-    PolymorphicCompositeShape& operator=(
-        const PolymorphicCompositeShape& other) = default;
+    PolymorphicCompositeShape& operator=(const PolymorphicCompositeShape& other) = default;
 
-    PolymorphicCompositeShape& operator=(
-        PolymorphicCompositeShape&& other) noexcept = default;
+    PolymorphicCompositeShape& operator=(PolymorphicCompositeShape&& other) noexcept = default;
 
     ~PolymorphicCompositeShape() override = default;
 
