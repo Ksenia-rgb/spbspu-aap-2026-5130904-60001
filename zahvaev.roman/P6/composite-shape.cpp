@@ -1,10 +1,13 @@
 #include "composite-shape.hpp"
-
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
 #include <utility>
+
+namespace {
+  constexpr double half = 0.5;
+}
 
 zakhvaev::CompositeShape::CompositeShape():
   shapes_(nullptr),
@@ -22,7 +25,6 @@ zakhvaev::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_ = new Shape* [other.size_]
   {
   };
-
   try {
     for (; size_ < other.size_; ++size_) {
       shapes_[size_] = other.shapes_[size_]->clone();
@@ -145,7 +147,7 @@ void zakhvaev::CompositeShape::insertClone(const Shape& shape, std::size_t index
     throw std::length_error("CompositeShape is too large");
   }
 
-  Shape* new_shape = shape.clone();
+  Shape* const new_shape = shape.clone();
   Shape** new_shapes = nullptr;
 
   try {
@@ -185,7 +187,7 @@ void zakhvaev::CompositeShape::insertCopies(const CompositeShape& other, std::si
   }
 
   const std::size_t new_size = size_ + other.size_;
-  Shape** new_shapes = new Shape* [new_size]
+  Shape** const new_shapes = new Shape* [new_size]
   {
   };
 
@@ -235,7 +237,7 @@ void zakhvaev::CompositeShape::insertMoves(CompositeShape&& other, std::size_t i
 
   const std::size_t moved_size = other.size_;
   const std::size_t new_size = size_ + moved_size;
-  Shape** new_shapes = new Shape*[new_size];
+  Shape** const new_shapes = new Shape*[new_size];
 
   for (std::size_t i = 0; i < index; ++i) {
     new_shapes[i] = shapes_[i];
@@ -251,7 +253,6 @@ void zakhvaev::CompositeShape::insertMoves(CompositeShape&& other, std::size_t i
 
   delete[] shapes_;
   delete[] other.shapes_;
-
   shapes_ = new_shapes;
   size_ = new_size;
 
@@ -424,7 +425,7 @@ std::size_t zakhvaev::CompositeShape::merge()
     return 0;
   }
 
-  Shape** new_shapes = new Shape*[size_ - duplicates];
+  Shape** const new_shapes = new Shape*[size_ - duplicates];
   std::size_t new_index = 0;
 
   for (std::size_t i = 0; i < size_; ++i) {
@@ -460,8 +461,7 @@ std::size_t zakhvaev::CompositeShape::mergeCopies(const CompositeShape& other, s
   }
 
   const std::size_t max_size = size_ + other.size_;
-  Shape** new_shapes = max_size == 0 ? nullptr : new Shape*[max_size];
-
+  Shape** const new_shapes = max_size == 0 ? nullptr : new Shape*[max_size];
   std::size_t new_index = 0;
   std::size_t duplicates = 0;
 
@@ -555,7 +555,7 @@ std::size_t zakhvaev::CompositeShape::mergeMoves(CompositeShape&& other, std::si
   }
 
   const std::size_t max_size = size_ + other.size_;
-  Shape** new_shapes = max_size == 0 ? nullptr : new Shape*[max_size];
+  Shape** const new_shapes = max_size == 0 ? nullptr : new Shape*[max_size];
 
   std::size_t new_index = 0;
   std::size_t duplicates = 0;
@@ -751,10 +751,10 @@ zakhvaev::rectangle_t zakhvaev::PolymorphicCompositeShape::getFrameRect() const
 
   const rectangle_t first_frame = at(0).getFrameRect();
 
-  double min_x = first_frame.pos.x - first_frame.width / 2.0;
-  double max_x = first_frame.pos.x + first_frame.width / 2.0;
-  double min_y = first_frame.pos.y - first_frame.height / 2.0;
-  double max_y = first_frame.pos.y + first_frame.height / 2.0;
+  double min_x = first_frame.pos.x - first_frame.width * half;
+  double max_x = first_frame.pos.x + first_frame.width * half;
+  double min_y = first_frame.pos.y - first_frame.height * half;
+  double max_y = first_frame.pos.y + first_frame.height * half;
 
   if (!std::isfinite(min_x) || !std::isfinite(max_x) || !std::isfinite(min_y) || !std::isfinite(max_y)) {
     throw std::overflow_error("CompositeShape frame rectangle is out of range");
@@ -763,10 +763,10 @@ zakhvaev::rectangle_t zakhvaev::PolymorphicCompositeShape::getFrameRect() const
   for (std::size_t i = 1; i < size(); ++i) {
     const rectangle_t frame = at(i).getFrameRect();
 
-    const double left = frame.pos.x - frame.width / 2.0;
-    const double right = frame.pos.x + frame.width / 2.0;
-    const double bottom = frame.pos.y - frame.height / 2.0;
-    const double top = frame.pos.y + frame.height / 2.0;
+    const double left = frame.pos.x - frame.width * half;
+    const double right = frame.pos.x + frame.width * half;
+    const double bottom = frame.pos.y - frame.height * half;
+    const double top = frame.pos.y + frame.height * half;
 
     if (!std::isfinite(left) || !std::isfinite(right) || !std::isfinite(bottom) || !std::isfinite(top)) {
       throw std::overflow_error("CompositeShape frame rectangle is out of range");
@@ -780,7 +780,7 @@ zakhvaev::rectangle_t zakhvaev::PolymorphicCompositeShape::getFrameRect() const
 
   const double width = max_x - min_x;
   const double height = max_y - min_y;
-  const point_t center{min_x + width / 2.0, min_y + height / 2.0};
+  const point_t center{min_x + width * half, min_y + height * half};
 
   if (!std::isfinite(width) || !std::isfinite(height) || !std::isfinite(center.x) || !std::isfinite(center.y)) {
     throw std::overflow_error("CompositeShape frame rectangle is out of range");
@@ -844,7 +844,6 @@ void zakhvaev::PolymorphicCompositeShape::scale(double factor)
     const rectangle_t scaled_frame = shape.getFrameRect();
 
     const double target_x = center.x + (old_frame.pos.x - center.x) * factor;
-
     const double target_y = center.y + (old_frame.pos.y - center.y) * factor;
 
     const double dx = target_x - scaled_frame.pos.x;
