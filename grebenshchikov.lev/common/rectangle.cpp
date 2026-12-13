@@ -1,6 +1,7 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 grebenshchikov::Rectangle::Rectangle(point_t pos, double width, double height):
   rect_{width, height, pos}
@@ -40,4 +41,9 @@ void grebenshchikov::Rectangle::scale(double factor)
   }
   rect_.height *= factor;
   rect_.width *= factor;
+}
+
+grebenshchikov::Shape* grebenshchikov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }

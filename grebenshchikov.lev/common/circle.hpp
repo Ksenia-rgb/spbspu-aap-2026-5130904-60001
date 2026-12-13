@@ -10,6 +10,7 @@ namespace grebenshchikov
   {
   public:
     Circle(point_t pos, double radius);
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t new_pos) override;

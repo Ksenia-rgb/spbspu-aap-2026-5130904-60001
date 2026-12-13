@@ -1,6 +1,7 @@
 #include "circle.hpp"
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 namespace grebenshchikov
 {
@@ -51,4 +52,9 @@ void grebenshchikov::Circle::scale(double factor)
     throw std::logic_error("Scale factor must be positive\n");
   }
   radius_ *= factor;
+}
+
+grebenshchikov::Shape* grebenshchikov::Circle::clone() const
+{
+  return new Circle(*this);
 }
