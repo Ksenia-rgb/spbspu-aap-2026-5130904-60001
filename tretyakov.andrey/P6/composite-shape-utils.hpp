@@ -1,6 +1,8 @@
 #ifndef COMPOSITE_SHAPE_UTILS_HPP
 #define COMPOSITE_SHAPE_UTILS_HPP
 
+#include "composite-shape.hpp"
+
 namespace tretyakov
 {
   void printComposite(const CompositeShape& shapes);

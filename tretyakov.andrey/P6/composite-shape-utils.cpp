@@ -1,5 +1,4 @@
 #include <iostream>
-#include "composite-shape.hpp"
 #include "composite-shape-utils.hpp"
 #include "../common/shape.hpp"
 
