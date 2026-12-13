@@ -47,4 +47,9 @@ namespace tretyakov
     rectangle_.width *= k;
     rectangle_.height *= k;
   }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }

@@ -1,9 +1,9 @@
 #include <iostream>
 #include <stdexcept>
-#include "shape-utils.hpp"
-#include "rectangle.hpp"
-#include "concave.hpp"
-#include "triangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/concave.hpp"
+#include "../common/triangle.hpp"
 
 int main()
 {
