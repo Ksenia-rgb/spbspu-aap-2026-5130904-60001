@@ -3,7 +3,7 @@
 
 #include <cstddef>
 #include "shape.hpp"
-#include "composite-shape.hpp"
+#include "../P6/composite-shape.hpp"
 
 namespace tretyakov
 {
