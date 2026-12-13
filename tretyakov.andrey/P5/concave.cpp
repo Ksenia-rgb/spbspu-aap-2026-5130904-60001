@@ -57,7 +57,7 @@ namespace tretyakov
     }
     a_.x = c_.x + (a_.x - c_.x) * k;
     a_.y = c_.y + (a_.y - c_.y) * k;
-    b_.x = c.x + (b_.x - c_.x) * k;
+    b_.x = c_.x + (b_.x - c_.x) * k;
     b_.y = c_.y + (b_.y - c_.y) * k;
     c_.x = c_.x + (c_.x - c_.x) * k;
     c_.y = c_.y + (c_.y - c_.y) * k;
