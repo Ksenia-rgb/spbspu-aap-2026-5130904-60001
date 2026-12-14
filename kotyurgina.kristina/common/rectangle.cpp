@@ -1,4 +1,4 @@
-#include <rectangle.hpp>
+#include "rectangle.hpp"
 #include <stdexcept>
 
 kotyurgina::Rectangle::Rectangle(const point_t& pos, double width, double height):

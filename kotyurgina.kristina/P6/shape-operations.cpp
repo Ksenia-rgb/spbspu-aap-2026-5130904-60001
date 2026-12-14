@@ -4,7 +4,7 @@
 #include <limits>
 #include <ostream>
 #include <stdexcept>
-#include <shape.hpp>
+#include "shape.hpp"
 #include "composite-shape.hpp"
 
 double kotyurgina::getTotalArea(const CompositeShape& shapes)
