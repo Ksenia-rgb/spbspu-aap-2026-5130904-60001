@@ -32,7 +32,7 @@ namespace voronova {
     return new_src;
   }
 
-  char *readString(size_t &size) 
+  char *readString(size_t &size)
   {
     size_t capacity = 10;
     char *str = static_cast< char * >(std::malloc(capacity));
