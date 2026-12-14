@@ -83,7 +83,7 @@ int main()
   }
 
   std::cout << voronova::difLat(str) << "\n";
-  std:::cout << voronova::uppLow(str, res) << "\n";
+  std::cout << voronova::uppLow(str, res) << "\n";
 
   std::free(res);
   std::free(str);
