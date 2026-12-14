@@ -1,4 +1,6 @@
 #include "regular.hpp"
+#include <cmath>
+constexpr double pi = 3.14159265358979323846;
 
 Regular::Regular(size_t cnt_angles, double area, point_t center, double phi):
   center_(center),
@@ -9,14 +11,45 @@ Regular::Regular(size_t cnt_angles, double area, point_t center, double phi):
   y_min_(0),
   area_(area)
 {
-  double norm_phi = phi % (2*pi/cnt_angles);
-  
+  double norm_phi = std::fmod(phi, 2 * pi / cnt_angles);
+  if (norm_phi < 0)
+  {
+    norm_phi += 2 * pi / cnt_angles;
+  }
+  const double step = 2 * pi / cnt_angles;
+  const double R = std::sqrt(2 * area / cnt_angles / std::sin(step));
+  const double firstVertexAngle = pi / 2 - norm_phi + pi / cnt_angles;
+
+  const double kTop = std::lround((pi / 2 - firstVertexAngle) / step);
+  const double kBottom = std::lround((3 * pi / 2 - firstVertexAngle) / step);
+  const double kRight = std::lround((0.0 - firstVertexAngle) / step);
+  const double kLeft = std::lround((pi - firstVertexAngle) / step);
+
+  const double rightAngle = firstVertexAngle + kRight * step;
+  const double leftAngle = firstVertexAngle + kLeft * step;
+  double topAngle = firstVertexAngle + kTop * step;
+  double bottomAngle = firstVertexAngle + kBottom * step;
+  x_max_ = center.x + R * std::cos(rightAngle);
+  y_max_ = center.y + R * std::sin(topAngle);
+  x_min_ = center.x + R * std::cos(leftAngle);
+  y_min_ = center.y + R * std::sin(bottomAngle);
 }
 
-Regular Regular::fabRegRadius(size_t cnt_angles, double radius, point_t center, double phi)D
+Regular::Regular(Regular&& rhs)
+{
+  std::swap(center_, rhs.center_);
+  std::swap(cnt_angles_, rhs.cnt_angles_);
+  std::swap(x_max_, rhs.x_max_);
+  std::swap(y_max_, rhs.y_max_);
+  std::swap(x_min_, rhs.x_min_);
+  std::swap(y_min_, rhs.y_min_);
+  std::swap(area_, rhs.area_);
+}
+
+Regular Regular::fabRegRadius(size_t cnt_angles, double radius, point_t center, double phi)
 {
   double area = 0;
-  double apophema = radius*cos(pi/cnt_angles);
+  double apophema = radius * std::cos(pi / cnt_angles);
   area = regularArea(cnt_angles, apophema);
   return Regular(cnt_angles, area, center, phi);
 }
@@ -30,28 +63,32 @@ Regular Regular::fabRegApophema(size_t cnt_angles, double apophema, point_t cent
 Regular Regular::fabRegLen(size_t cnt_angles, double len, point_t center, double phi)
 {
   double area = 0;
-  double apophema = a * ctg(pi/cnt_angles) / 2;
+  double apophema = len / std::tan(pi / cnt_angles) / 2;
   area = regularArea(cnt_angles, apophema);
   return Regular(cnt_angles, area, center, phi);
 }
 
+double Regular::regularArea(size_t cnt_angles, double apophema)
+{
+  return cnt_angles * apophema * pi / 2;
+}
 
-double getArea() const
+double Regular::getArea() const
 {
   return area_;
 }
-rectangle_t getFrameRect() const
+
+rectangle_t Regular::getFrameRect() const
 {
-  return {{x_min_, y_min_},{x_max_, y_max_}};
+  return {{(x_max_ + x_min_) /2,( y_max_ + y_min_) /2}, x_max_ - x_min_, (y_max_ - y_min_)};
 }
 
-void move(point_t new_center)
+void Regular::move(point_t new_center)
 {
-  this->moveFor({new_center.x - center_.x, new_center.y - center_.y});
+  this->moveFor(new_center.x - center_.x, new_center.y - center_.y);
 }
-void moveFor(double x, double y)
+void Regular::moveFor(double x, double y)
 {
-  //Proverka
   center_.x += x;
   center_.y += y;
   x_max_ += x;
@@ -59,8 +96,16 @@ void moveFor(double x, double y)
   y_max_ += y;
   y_min_ += y;
 }
-void scale(double k)
+void Regular::scale(double k)
 {
-  //proverka!!
-  area_ *= k*k;
+  x_max_ = center_.x + (x_max_ - center_.x) * k;
+  x_min_ = center_.x + (x_min_ - center_.x) * k;
+  y_max_ = center_.y + (y_max_ - center_.y) * k;
+  y_min_ = center_.y + (y_min_ - center_.y) * k;
+  area_ *= k * k;
+}
+
+point_t Regular::getCenter() const
+{
+  return center_;
 }

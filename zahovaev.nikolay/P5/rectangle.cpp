@@ -2,19 +2,13 @@
 #include <stdexcept>
 
 Rectangle::Rectangle(point_t center, double width, double height):
-  rectangle_({0,0})
+  rectangle_({0, 0})
 {
-  //if (height == 0 || width == 0) {
-  //  throw std::logic_error("Rectangle::Rectangle(point_t, double, double): Area cant be zero");
-  //}
   rectangle_ = {center, width, height};
 }
 
 double Rectangle::getArea() const
 {
-  //if (rectangle_.width > DOUBLEMAX / rectangle_.height) {
-  //  throw std::logic_error("Rectangle::getArea(): Overflow");
-  //}
   return rectangle_.width * rectangle_.height;
 }
 
@@ -30,16 +24,16 @@ void Rectangle::move(point_t new_center)
 
 void Rectangle::moveFor(double x, double y)
 {
-  //if (rectangle_.pos.x > DOUBLEMAX - x || rectangle_.pos.y > DOUBLEMAX - y) {
-  //  throw std::logic_error("Rectangle::move(double, double): Overflow");
-  //}
   rectangle_.pos = {rectangle_.pos.x + x, rectangle_.pos.y + y};
 }
 
 void Rectangle::scale(double k)
 {
-  //if (rectangle_.pos.x > DOUBLEMAX / k || rectangle_.pos.y > DOUBLEMAX / k) {
-  //  throw std::logic_error("Rectangle::scale(double): Overflow");
-  //}
-  rectangle_.pos = {rectangle_.pos.x*k, rectangle_.pos.y*k};
+  rectangle_.width *=k;
+  rectangle_.height *=k;
+}
+
+point_t Rectangle::getCenter() const
+{
+  return rectangle_.pos;
 }

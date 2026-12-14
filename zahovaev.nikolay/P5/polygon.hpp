@@ -3,7 +3,7 @@
 #include "shape.hpp"
 #include <cstddef>
 
-class Polygon : public Shape
+class Polygon: public Shape
 {
 public:
   Polygon(point_t p1, point_t p2, point_t p3);
@@ -15,6 +15,7 @@ public:
   void move(point_t new_center) override;
   void moveFor(double x, double y) override;
   void scale(double k) override;
+  point_t getCenter() const override;
 private:
   double polygonArea() const;
   point_t polygonCenter() const;
@@ -24,6 +25,5 @@ private:
   double x_max_, y_max_, x_min_, y_min_;
   double area_;
 };
-
 
 #endif
