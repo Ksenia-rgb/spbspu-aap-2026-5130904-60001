@@ -188,3 +188,28 @@ const kotyurgina::Shape& kotyurgina::CompositeShape::get(size_t index) const
 {
   return *shapes_[index];
 }
+
+void kotyurgina::CompositeShape::remove(size_t index)
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("Invalid removal index");
+  }
+  delete shapes_[index];
+  for (size_t i = index; i < size_ - 1; ++i)
+  {
+    shapes_[i] = shapes_[i + 1];
+  }
+  --size_;
+  shapes_[size_] = nullptr;
+}
+
+void kotyurgina::CompositeShape::dropFirst()
+{
+  remove(0);
+}
+
+void kotyurgina::CompositeShape::dropLast()
+{
+  remove(size_ - 1);
+}

@@ -35,6 +35,9 @@ namespace kotyurgina
     const Shape& at(size_t index) const;
     Shape& get(size_t index);
     const Shape& get(size_t index) const;
+    void remove(size_t index);
+    void dropFirst();
+    void dropLast();
 
   private:
     Shape** shapes_;
