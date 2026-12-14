@@ -1,0 +1,113 @@
+#include "composite-shape.hpp"
+#include <shape.hpp>
+
+kotyurgina::CompositeShape::CompositeShape():
+  shapes_(nullptr),
+  size_(0)
+{}
+
+kotyurgina::CompositeShape::CompositeShape(const CompositeShape& other):
+  shapes_(other.empty() ? nullptr : new Shape*[other.size_]{}),
+  size_(other.size_)
+{
+  try
+  {
+    for (size_t i = 0; i < size_; ++i)
+    {
+      shapes_[i] = other.shapes_[i]->clone();
+    }
+  }
+  catch (...)
+  {
+    clear();
+    throw;
+  }
+}
+
+kotyurgina::CompositeShape::CompositeShape(CompositeShape&& other):
+  shapes_(other.shapes_),
+  size_(other.size_)
+{
+  other.shapes_ = nullptr;
+  other.size_ = 0;
+}
+
+kotyurgina::CompositeShape::~CompositeShape()
+{
+  clear();
+}
+
+kotyurgina::CompositeShape& kotyurgina::CompositeShape::operator=(const CompositeShape& other)
+{
+  if (this != &other)
+  {
+    CompositeShape copy(other);
+    swap(copy);
+  }
+  return *this;
+}
+
+kotyurgina::CompositeShape& kotyurgina::CompositeShape::operator=(CompositeShape&& other)
+{
+  if (this != &other)
+  {
+    clear();
+    shapes_ = other.shapes_;
+    size_ = other.size_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+  }
+  return *this;
+}
+
+void kotyurgina::CompositeShape::clear()
+{
+  for (size_t i = 0; i < size_; ++i)
+  {
+    delete shapes_[i];
+  }
+  delete[] shapes_;
+  shapes_ = nullptr;
+  size_ = 0;
+}
+
+size_t kotyurgina::CompositeShape::size() const
+{
+  return size_;
+}
+
+bool kotyurgina::CompositeShape::empty() const
+{
+  return size_ == 0;
+}
+
+void kotyurgina::CompositeShape::swap(CompositeShape& other)
+{
+  Shape** const old_shapes = shapes_;
+  shapes_ = other.shapes_;
+  other.shapes_ = old_shapes;
+  const size_t old_size = size_;
+  size_ = other.size_;
+  other.size_ = old_size;
+}
+
+void kotyurgina::CompositeShape::append(const Shape& shape)
+{
+  Shape** const extended = new Shape*[size_ + 1];
+  try
+  {
+    extended[size_] = shape.clone();
+  }
+  catch (...)
+  {
+    delete[] extended;
+    throw;
+  }
+  for (size_t i = 0; i < size_; ++i)
+  {
+    extended[i] = shapes_[i];
+  }
+  delete[] shapes_;
+  shapes_ = extended;
+  ++size_;
+}
