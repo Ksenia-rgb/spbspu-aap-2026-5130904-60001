@@ -1,4 +1,5 @@
 #include "composite-shape.hpp"
+#include <stdexcept>
 
 parshina::CompositeShape::CompositeShape():
   shapes_(nullptr),
@@ -87,4 +88,144 @@ size_t parshina::CompositeShape::size() const
 bool parshina::CompositeShape::empty() const
 {
   return size_ == 0;
+}
+
+void parshina::CompositeShape::add(size_t index, const Shape & shape)
+{
+  if (index > size_)
+  {
+    throw std::out_of_range("Invalid index");
+  }
+
+  Shape ** new_shapes = new Shape *[size_ + 1];
+  try
+  {
+    new_shapes[index] = shape.clone();
+  }
+  catch (...)
+  {
+    delete [] new_shapes;
+    throw;
+  }
+
+  for (size_t i = 0; i < index; ++i)
+  {
+    new_shapes[i] = shapes_[i];
+  }
+  for (size_t i = index; i < size_; ++i)
+  {
+    new_shapes[i + 1] = shapes_[i];
+  }
+
+  delete [] shapes_;
+  shapes_ = new_shapes;
+  ++size_;
+}
+
+void parshina::CompositeShape::append(const Shape & shape)
+{
+  add(size_, shape);
+}
+
+void parshina::CompositeShape::preappend(const Shape & shape)
+{
+  add(0, shape);
+}
+
+parshina::Shape & parshina::CompositeShape::get(size_t index)
+{
+  return *shapes_[index];
+}
+
+const parshina::Shape & parshina::CompositeShape::get(size_t index) const
+{
+  return *shapes_[index];
+}
+
+parshina::Shape & parshina::CompositeShape::at(size_t index)
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("Invalid index");
+  }
+  return get(index);
+}
+
+const parshina::Shape & parshina::CompositeShape::at(size_t index) const
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("Invalid index");
+  }
+  return get(index);
+}
+
+parshina::Shape & parshina::CompositeShape::first()
+{
+  return at(0);
+}
+
+const parshina::Shape & parshina::CompositeShape::first() const
+{
+  return at(0);
+}
+
+parshina::Shape & parshina::CompositeShape::last()
+{
+  if (empty())
+  {
+    throw std::out_of_range("Empty composite shape");
+  }
+  return at(size_ - 1);
+}
+
+const parshina::Shape & parshina::CompositeShape::last() const
+{
+  if (empty())
+  {
+    throw std::out_of_range("Empty composite shape");
+  }
+  return at(size_ - 1);
+}
+
+void parshina::CompositeShape::remove(size_t index)
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("Invalid index");
+  }
+
+  Shape ** new_shapes = nullptr;
+  if (size_ > 1)
+  {
+    new_shapes = new Shape *[size_ - 1];
+  }
+
+  for (size_t i = 0; i < index; ++i)
+  {
+    new_shapes[i] = shapes_[i];
+  }
+  for (size_t i = index + 1; i < size_; ++i)
+  {
+    new_shapes[i - 1] = shapes_[i];
+  }
+
+  delete shapes_[index];
+  delete [] shapes_;
+  shapes_ = new_shapes;
+  --size_;
+}
+
+void parshina::CompositeShape::dropFirst()
+{
+  remove(0);
+}
+
+void parshina::CompositeShape::dropLast()
+{
+  if (empty())
+  {
+    throw std::out_of_range("Empty composite shape");
+  }
+  remove(size_ - 1);
 }
