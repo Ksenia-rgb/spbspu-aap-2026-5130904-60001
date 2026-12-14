@@ -1,4 +1,6 @@
-#include "triangle.hpp"
+#include <triangle.hpp>
+
+#include <base-types.hpp>
 
 #include <stdexcept>
 
@@ -87,4 +89,9 @@ void sumtsov::Triangle::scale(double factor)
 sumtsov::point_t sumtsov::Triangle::getCenter() const
 {
   return {(a_.x + b_.x + c_.x) / three, (a_.y + b_.y + c_.y) / three};
+}
+
+sumtsov::Triangle *sumtsov::Triangle::clone() const
+{
+  return new Triangle(*this);
 }

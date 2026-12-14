@@ -1,4 +1,6 @@
-#include "rectangle.hpp"
+#include <rectangle.hpp>
+
+#include <base-types.hpp>
 
 #include <stdexcept>
 
@@ -42,4 +44,9 @@ void sumtsov::Rectangle::scale(double factor)
   }
   width_ *= factor;
   height_ *= factor;
+}
+
+sumtsov::Rectangle *sumtsov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }

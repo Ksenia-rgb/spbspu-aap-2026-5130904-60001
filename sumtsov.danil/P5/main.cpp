@@ -2,10 +2,12 @@
 #include <exception>
 #include <iostream>
 
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "triangle.hpp"
+#include <base-types.hpp>
+#include <ellipse.hpp>
+#include <rectangle.hpp>
+#include <shape.hpp>
+#include <shape-utils.hpp>
+#include <triangle.hpp>
 
 namespace
 {
@@ -13,65 +15,17 @@ namespace
   constexpr double three = 3.0;
   constexpr double four = 4.0;
 
-  void scaleAbout(sumtsov::Shape *shape, const sumtsov::point_t &target, double factor)
+  void scaleAll(sumtsov::Shape *const *const shapes, std::size_t count, const sumtsov::point_t &target, double factor)
   {
-    const sumtsov::point_t before = shape->getFrameRect().pos;
-    shape->move(target);
-    const sumtsov::point_t moved = shape->getFrameRect().pos;
-    shape->scale(factor);
-    shape->move(factor * (before.x - moved.x), factor * (before.y - moved.y));
-  }
-
-  void scaleAll(sumtsov::Shape **shapes, size_t count, const sumtsov::point_t &target, double factor)
-  {
-    for (size_t i = 0; i < count; ++i)
+    for (std::size_t i = 0; i < count; ++i)
     {
-      scaleAbout(shapes[i], target, factor);
+      sumtsov::scaleAbout(*shapes[i], target, factor);
     }
   }
 
-  void printFrame(std::ostream &out, const sumtsov::rectangle_t &frame)
+  void destroyAll(sumtsov::Shape *const *const shapes, std::size_t count)
   {
-    out << "center (" << frame.pos.x << ", " << frame.pos.y << ") ";
-    out << "width " << frame.width << " height " << frame.height << '\n';
-  }
-
-  void printInfo(std::ostream &out, sumtsov::Shape *const *shapes, size_t count)
-  {
-    double total = 0.0;
-    const sumtsov::rectangle_t first = shapes[0]->getFrameRect();
-    double left = first.pos.x - first.width / two;
-    double right = first.pos.x + first.width / two;
-    double bottom = first.pos.y - first.height / two;
-    double top = first.pos.y + first.height / two;
-
-    for (size_t i = 0; i < count; ++i)
-    {
-      const double area = shapes[i]->getArea();
-      const sumtsov::rectangle_t frame = shapes[i]->getFrameRect();
-      out << "shape " << i << " area " << area << '\n';
-      out << "shape " << i << " frame ";
-      printFrame(out, frame);
-      total += area;
-
-      const double f_left = frame.pos.x - frame.width / two;
-      const double f_right = frame.pos.x + frame.width / two;
-      const double f_bottom = frame.pos.y - frame.height / two;
-      const double f_top = frame.pos.y + frame.height / two;
-      left = (f_left < left) ? f_left : left;
-      right = (f_right > right) ? f_right : right;
-      bottom = (f_bottom < bottom) ? f_bottom : bottom;
-      top = (f_top > top) ? f_top : top;
-    }
-
-    out << "total area " << total << '\n';
-    out << "total frame ";
-    printFrame(out, {right - left, top - bottom, {(left + right) / two, (bottom + top) / two}});
-  }
-
-  void destroyAll(sumtsov::Shape **shapes, size_t count)
-  {
-    for (size_t i = 0; i < count; ++i)
+    for (std::size_t i = 0; i < count; ++i)
     {
       delete shapes[i];
     }
@@ -80,7 +34,7 @@ namespace
 
 int main()
 {
-  constexpr size_t count = 3;
+  constexpr std::size_t count = 3;
   sumtsov::Shape *shapes[count] = {nullptr, nullptr, nullptr};
 
   try
@@ -96,8 +50,13 @@ int main()
     return 2;
   }
 
+  const auto get_shape = [&shapes](std::size_t index) -> const sumtsov::Shape &
+  {
+    return *shapes[index];
+  };
+
   std::cout << "before scaling:\n";
-  printInfo(std::cout, shapes, count);
+  sumtsov::printInfo(std::cout, count, get_shape);
 
   sumtsov::point_t target = {0.0, 0.0};
   double factor = 0.0;
@@ -120,7 +79,7 @@ int main()
   }
 
   std::cout << "after scaling:\n";
-  printInfo(std::cout, shapes, count);
+  sumtsov::printInfo(std::cout, count, get_shape);
 
   destroyAll(shapes, count);
   return 0;

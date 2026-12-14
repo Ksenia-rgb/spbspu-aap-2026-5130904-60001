@@ -1,14 +1,15 @@
-#ifndef TRIANGLE_HPP
-#define TRIANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace sumtsov
 {
-  class Triangle: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Triangle(const point_t &a, const point_t &b, const point_t &c);
+    Rectangle(const point_t &pos, double width, double height);
+    Rectangle *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &target) override;
@@ -16,10 +17,9 @@ namespace sumtsov
     void scale(double factor) override;
 
   private:
-    point_t a_;
-    point_t b_;
-    point_t c_;
-    point_t getCenter() const;
+    point_t pos_;
+    double width_;
+    double height_;
   };
 }
 

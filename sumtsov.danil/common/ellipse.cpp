@@ -1,4 +1,6 @@
-#include "ellipse.hpp"
+#include <ellipse.hpp>
+
+#include <base-types.hpp>
 
 #include <stdexcept>
 
@@ -48,4 +50,9 @@ void sumtsov::Ellipse::scale(double factor)
   }
   radius_x_ *= factor;
   radius_y_ *= factor;
+}
+
+sumtsov::Ellipse *sumtsov::Ellipse::clone() const
+{
+  return new Ellipse(*this);
 }

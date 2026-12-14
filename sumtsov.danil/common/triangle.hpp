@@ -1,14 +1,15 @@
-#ifndef ELLIPSE_HPP
-#define ELLIPSE_HPP
+#ifndef TRIANGLE_HPP
+#define TRIANGLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace sumtsov
 {
-  class Ellipse: public Shape
+  class Triangle: public Shape
   {
   public:
-    Ellipse(const point_t &pos, double radius_x, double radius_y);
+    Triangle(const point_t &a, const point_t &b, const point_t &c);
+    Triangle *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &target) override;
@@ -16,9 +17,10 @@ namespace sumtsov
     void scale(double factor) override;
 
   private:
-    point_t pos_;
-    double radius_x_;
-    double radius_y_;
+    point_t a_;
+    point_t b_;
+    point_t c_;
+    point_t getCenter() const;
   };
 }
 

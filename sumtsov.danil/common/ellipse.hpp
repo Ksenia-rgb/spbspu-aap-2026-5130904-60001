@@ -1,14 +1,15 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef ELLIPSE_HPP
+#define ELLIPSE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace sumtsov
 {
-  class Rectangle: public Shape
+  class Ellipse: public Shape
   {
   public:
-    Rectangle(const point_t &pos, double width, double height);
+    Ellipse(const point_t &pos, double radius_x, double radius_y);
+    Ellipse *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &target) override;
@@ -17,8 +18,8 @@ namespace sumtsov
 
   private:
     point_t pos_;
-    double width_;
-    double height_;
+    double radius_x_;
+    double radius_y_;
   };
 }
 
