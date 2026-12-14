@@ -1,10 +1,17 @@
 #include "composite-shape.hpp"
+#include <utility>
 
 int main()
 {
-  parshina::CompositeShape composite;
+  parshina::CompositeShape first;
+  parshina::CompositeShape copied(first);
+  parshina::CompositeShape moved(std::move(copied));
 
-  if (!composite.empty() || composite.size() != 0)
+  parshina::CompositeShape assigned;
+  assigned = first;
+  assigned = std::move(moved);
+
+  if (!first.empty() || !assigned.empty())
   {
     return 1;
   }
