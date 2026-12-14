@@ -30,3 +30,7 @@ void voronova::Rectangle::scale(double k)
   rect_.width *= k;
   rect_.height *= k;
 }
+voronova::Shape* voronova::Rectangle::clone() const
+{
+  return new voronova::Rectangle(*this);
+}

@@ -33,3 +33,8 @@ void voronova::Diamond::scale(double k)
   horizontal_ *= k;
   vertical_ *= k;
 };
+
+voronova::Shape* voronova::Diamond::clone() const
+{
+  return new voronova::Diamond(*this);
+}

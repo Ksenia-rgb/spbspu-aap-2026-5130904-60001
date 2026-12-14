@@ -60,4 +60,7 @@ void voronova::Triangle::scale(double k)
   b_.y = centerY + (b_.y - centerY) * k;
   c_.y = centerY + (c_.y - centerY) * k;
 }
-
+voronova::Shape* voronova::Triangle::clone() const
+{
+  return new voronova::Triangle(*this);
+}
