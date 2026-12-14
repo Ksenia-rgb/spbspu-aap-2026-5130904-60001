@@ -10,6 +10,11 @@ parshina::Rectangle::Rectangle(const rectangle_t & rect):
   }
 }
 
+parshina::Shape * parshina::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double parshina::Rectangle::getArea() const
 {
   return rect_.width * rect_.height;

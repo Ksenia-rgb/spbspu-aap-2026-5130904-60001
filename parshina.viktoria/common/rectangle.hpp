@@ -9,6 +9,7 @@ namespace parshina
   {
   public:
     explicit Rectangle(const rectangle_t & rect);
+    Shape * clone() const override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;

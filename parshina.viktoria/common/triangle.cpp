@@ -15,6 +15,11 @@ parshina::Triangle::Triangle(const point_t & a, const point_t & b, const point_t
   }
 }
 
+parshina::Shape * parshina::Triangle::clone() const
+{
+  return new Triangle(*this);
+}
+
 double parshina::Triangle::getArea() const
 {
   const double area = (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);

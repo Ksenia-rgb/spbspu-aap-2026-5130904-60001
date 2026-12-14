@@ -9,6 +9,7 @@ namespace parshina
   {
   public:
     Triangle(const point_t & a, const point_t & b, const point_t & c);
+    Shape * clone() const override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;

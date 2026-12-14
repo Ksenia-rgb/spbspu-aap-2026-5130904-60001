@@ -9,6 +9,7 @@ namespace parshina
   {
   public:
     Xquare(const point_t & pos, double diagonal);
+    Shape * clone() const override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;

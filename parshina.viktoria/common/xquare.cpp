@@ -11,6 +11,11 @@ parshina::Xquare::Xquare(const point_t & pos, double diagonal):
   }
 }
 
+parshina::Shape * parshina::Xquare::clone() const
+{
+  return new Xquare(*this);
+}
+
 double parshina::Xquare::getArea() const
 {
   const double area_divisior = 2.0;
