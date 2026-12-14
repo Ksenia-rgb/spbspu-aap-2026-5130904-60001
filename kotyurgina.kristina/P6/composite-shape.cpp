@@ -1,6 +1,6 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 kotyurgina::CompositeShape::CompositeShape():
   shapes_(nullptr),

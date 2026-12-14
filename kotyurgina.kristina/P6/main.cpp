@@ -1,8 +1,8 @@
 #include <iostream>
 #include <stdexcept>
-#include "bubble.hpp"
-#include "rectangle.hpp"
-#include "ring.hpp"
+#include "../common/bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
 #include "composite-shape.hpp"
 #include "shape-operations.hpp"
 

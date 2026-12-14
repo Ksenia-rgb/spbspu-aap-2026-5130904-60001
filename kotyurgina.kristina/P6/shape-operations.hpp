@@ -2,7 +2,7 @@
 #define SHAPE_OPERATIONS_HPP
 
 #include <iostream>
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
 
 namespace kotyurgina
 {
