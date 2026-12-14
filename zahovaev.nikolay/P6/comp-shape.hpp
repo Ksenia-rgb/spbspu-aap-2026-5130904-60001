@@ -11,23 +11,22 @@ public:
   CompShape& operator=(CompShape&& rhs) noexcept;
   ~CompShape() noexcept;
   
-  void append(Shape* fig);
-  void preappend(Shape* fig);
+  void append(const Shape* fig);
+  void preappend(const Shape* fig);
 
-  void add(Shape* fig size_t id);
+  void add(const Shape* fig size_t id);
 
-  Shape& first();
-  const Shape& first() const;
+  const Shape*& first();
+  const Shape* const& first() const;
 
-  Shape& last();
-  const Shape& last() const;
-
+  const Shape*& last();
+  const Shape* const& last() const;
   
-  Shape& at(size_t id);
-  const Shape& at(size_t id) const;
+  const Shape*& at(size_t id);
+  const Shape* const& at(size_t id) const;
 
-  Shape& get(size_t id) noexcept;
-  const Shape& get(size_t id) const noexcept;
+  const Shape*& get(size_t id) noexcept;
+  const Shape*const& get(size_t id) const noexcept;
 
   void remove(size_t id) noexcept;
   void removeSafety(size_t id);
@@ -44,10 +43,10 @@ public:
   size_t capacity() const noexcept;
   bool empty() const noexcept;
   
-  CompShape reserve(size_t new_cap) const;
-  CompShape shrink();
+  void reserve(size_t new_cap);
+  void shrink();
 private:
-  Shape** figurs_;
+  const Shape** figurs_;
   size_t size_;
   size_t capacity_;
 }
