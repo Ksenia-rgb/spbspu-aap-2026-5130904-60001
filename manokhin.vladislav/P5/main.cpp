@@ -1,8 +1,8 @@
 #include <iostream>
 
-#include "../P5-P6/geo_figures.hpp"
-#include "../P5-P6/shape_func.hpp"
-#include "../P5-P6/shape.hpp"
+#include "../common/geo_figures.hpp"
+#include "../common/shape_func.hpp"
+#include "../common/shape.hpp"
 
 namespace manokhin
 {
