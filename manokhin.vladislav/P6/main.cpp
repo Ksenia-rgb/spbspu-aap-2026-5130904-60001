@@ -1,7 +1,7 @@
 #include <iostream>
 
-#include "../P5-P6/composite-figure.hpp"
-#include "../P5-P6/shape_func.hpp"
+#include "../common/composite-figure.hpp"
+#include "../common/shape_func.hpp"
 
 namespace manokhin {
   constexpr size_t COMPOSITE_FIGURE_SIZE = 3;
