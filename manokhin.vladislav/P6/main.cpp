@@ -16,7 +16,7 @@ namespace manokhin {
 int main()
 {
   manokhin::CompositeFigure figure;
-  manokhin::point_t const points[manokhin::POINTS_SIZE] = {{1, 1}, {2, 2}, {3, manokhin::FIVE}, {manokhin::SIX, manokhin::SEVEN}, {0, -1}};
+  manokhin::point_t points[manokhin::POINTS_SIZE] = {{1, 1}, {2, 2}, {3, manokhin::FIVE}, {manokhin::SIX, manokhin::SEVEN}, {0, -1}};
   manokhin::Shape *rect = nullptr;
   manokhin::Shape *polygon = nullptr;
   manokhin::Shape *regular = nullptr;
