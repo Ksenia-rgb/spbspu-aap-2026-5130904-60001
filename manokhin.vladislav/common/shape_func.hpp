@@ -1,7 +1,7 @@
-#include "shape.hpp"
-#include "composite-figure.hpp"
 #ifndef SHAPE_FUNC_HPP
 #define SHAPE_FUNC_HPP
+#include "shape.hpp"
+#include "composite-figure.hpp"
 
 namespace manokhin
 {
