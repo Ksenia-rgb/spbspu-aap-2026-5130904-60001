@@ -62,7 +62,7 @@ namespace borisov
   }
 }
 
-int main(int argc, char * argv[])
+int main(int argc, char ** argv)
 {
   if (argc != borisov::arg_cpunt)
   {
