@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <iostream>
 
-std::istream& readMatrix(std::istream& in, int* m, size_t r, size_t c)
+std::istream& peshkov::readMatrix(std::istream& in, int* m, size_t r, size_t c)
 {
   for (size_t i = 0; i < r * c; ++i)
   {
@@ -11,7 +11,7 @@ std::istream& readMatrix(std::istream& in, int* m, size_t r, size_t c)
   return in;
 }
 
-std::ostream& printMatrix(std::ostream& out, const int* m, size_t r, size_t c)
+std::ostream& peshkov::printMatrix(std::ostream& out, const int* m, size_t r, size_t c)
 {
   out << r << " " << c;
   for (size_t i = 0; i < r * c; ++i)
@@ -21,7 +21,7 @@ std::ostream& printMatrix(std::ostream& out, const int* m, size_t r, size_t c)
   return out;
 }
 
-size_t countNzrDig(const int* m, size_t r, size_t c)
+size_t peshkov::countNzrDig(const int* m, size_t r, size_t c)
 {
   const size_t n = std::min(r, c);
   if (n <= 1)
@@ -56,7 +56,7 @@ size_t countNzrDig(const int* m, size_t r, size_t c)
   return count;
 }
 
-void lftBotCnt(int* m, size_t r, size_t c)
+void peshkov::lftBotCnt(int* m, size_t r, size_t c)
 {
   if (r == 0 || c == 0)
   {

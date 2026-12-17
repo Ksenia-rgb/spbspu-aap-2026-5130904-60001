@@ -65,7 +65,7 @@ int main(int argc, char** argv)
     }
   }
 
-  if (!readMatrix(input, matrix, rows, cols))
+  if (!peshkov::readMatrix(input, matrix, rows, cols))
   {
     delete[] dyn_buf;
     std::cerr << "Invalid matrix elements\n";
@@ -80,9 +80,9 @@ int main(int argc, char** argv)
     return 2;
   }
 
-  output << countNzrDig(matrix, rows, cols) << "\n";
-  lftBotCnt(matrix, rows, cols);
-  printMatrix(output, matrix, rows, cols) << "\n";
+  output << peshkov::countNzrDig(matrix, rows, cols) << "\n";
+  peshkov::lftBotCnt(matrix, rows, cols);
+  peshkov::printMatrix(output, matrix, rows, cols) << "\n";
 
   delete[] dyn_buf;
   return 0;
