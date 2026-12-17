@@ -7,5 +7,4 @@ namespace manokhin {
   std::ofstream &outputMatrix(std::ofstream &output, const int *arr, const size_t n, const size_t m);
 }
 
-
 #endif
