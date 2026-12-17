@@ -3,7 +3,8 @@
 #include "../common/composite-figure.hpp"
 #include "../common/shape_func.hpp"
 
-namespace manokhin {
+namespace manokhin
+{
   constexpr size_t COMPOSITE_FIGURE_SIZE = 3;
   constexpr size_t POINTS_SIZE = 5;
   constexpr size_t WIDTH = 5;
@@ -22,7 +23,8 @@ int main()
   manokhin::Shape *polygon = nullptr;
   manokhin::Shape *regular = nullptr;
 
-  try {
+  try
+  {
     rect = new manokhin::Rectangle(manokhin::WIDTH, manokhin::HEIGHT, {1, 1});
     figure.append(rect);
     rect = nullptr;
@@ -34,7 +36,9 @@ int main()
     regular = new manokhin::Regular({-1, -2}, manokhin::SIX, 2);
     figure.add(regular, 1);
     regular = nullptr;
-  } catch (const std::bad_alloc &) {
+  }
+  catch (const std::bad_alloc &)
+  {
     std::cerr << "Bad alloc";
     delete rect;
     delete polygon;
@@ -56,9 +60,12 @@ int main()
 
   const manokhin::point_t p = {x, y};
 
-  try {
+  try
+  {
     manokhin::isotropScale(figure, p, k);
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception &e)
+  {
     std::cerr << e.what();
     delete rect;
     delete polygon;
