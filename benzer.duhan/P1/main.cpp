@@ -2,45 +2,35 @@
 
 namespace benzer {
 
-  void updateEqualRun(
-      int value,
-      int& previous,
-      int& currentRun,
-      int& maxRun,
-      bool& hasPrevious)
+  void updateEqualRun(int value, int& previous, int& current_run, int& max_run, bool& has_previous)
   {
-    if (!hasPrevious || value != previous) {
-      currentRun = 1;
+    if (!has_previous || value != previous) {
+      current_run = 1;
     } else {
-      ++currentRun;
+      ++current_run;
     }
 
-    if (currentRun > maxRun) {
-      maxRun = currentRun;
+    if (current_run > max_run) {
+      max_run = current_run;
     }
 
     previous = value;
-    hasPrevious = true;
+    has_previous = true;
   }
 
-  void updateMonInc(
-      int value,
-      int previous,
-      int& currentRun,
-      int& maxRun,
-      bool& hasPrevious)
+  void updateMonInc(int value, int previous, int& current_run, int& max_run, bool& has_previous)
   {
-    if (!hasPrevious || value >= previous) {
-      ++currentRun;
+    if (!has_previous || value >= previous) {
+      ++current_run;
     } else {
-      currentRun = 1;
+      current_run = 1;
     }
 
-    if (currentRun > maxRun) {
-      maxRun = currentRun;
+    if (current_run > max_run) {
+      max_run = current_run;
     }
 
-    hasPrevious = true;
+    has_previous = true;
   }
 
 }
@@ -48,49 +38,39 @@ namespace benzer {
 int main()
 {
   int value = 0;
-  int previousEqual = 0;
-  int previousMon = 0;
+  int previous_equal = 0;
+  int previous_mon = 0;
 
-  int currentEqual = 0;
-  int maxEqual = 0;
+  int current_equal = 0;
+  int max_equal = 0;
 
-  int currentMon = 0;
-  int maxMon = 0;
+  int current_mon = 0;
+  int max_mon = 0;
 
-  bool hasPreviousEqual = false;
-  bool hasPreviousMon = false;
-  bool hasTerminator = false;
+  bool has_previous_equal = false;
+  bool has_previous_mon = false;
+  bool has_terminator = false;
 
   while (std::cin >> value) {
     if (value == 0) {
-      hasTerminator = true;
+      has_terminator = true;
       break;
     }
 
-    benzer::updateEqualRun(
-        value,
-        previousEqual,
-        currentEqual,
-        maxEqual,
-        hasPreviousEqual);
+    benzer::updateEqualRun(value, previous_equal, current_equal, max_equal, has_previous_equal);
 
-    benzer::updateMonInc(
-        value,
-        previousMon,
-        currentMon,
-        maxMon,
-        hasPreviousMon);
+    benzer::updateMonInc(value, previous_mon, current_mon, max_mon, has_previous_mon);
 
-    previousMon = value;
+    previous_mon = value;
   }
 
-  if (!hasTerminator) {
+  if (!has_terminator) {
     std::cerr << "Input error\n";
     return 1;
   }
 
-  std::cout << maxEqual << '\n';
-  std::cout << maxMon << '\n';
+  std::cout << max_equal << '\n';
+  std::cout << max_mon << '\n';
 
   return 0;
 }
