@@ -1,5 +1,5 @@
-#ifndef COMPOSITE_FIGURE
-#define COMPOSITE_FIGURE
+#ifndef COMPOSITE_FIGURE_HPP
+#define COMPOSITE_FIGURE_HPP
 #include "base-types.hpp"
 #include "geo_figures.hpp"
 
@@ -9,7 +9,7 @@ namespace manokhin
   {
   public:
     CompositeFigure();
-    CompositeFigure(const size_t, Shape **);
+    CompositeFigure(size_t, Shape **);
 
     ~CompositeFigure();
 
@@ -21,21 +21,21 @@ namespace manokhin
     CompositeFigure(CompositeFigure &&) noexcept;
     CompositeFigure &operator=(CompositeFigure &&) noexcept;
 
-    void add(Shape *, const size_t);
+    void add(Shape *, size_t);
     void preappend(Shape *);
     void append(Shape *);
 
-    Shape &at(const size_t);
-    Shape const &at(const size_t) const;
-    Shape &get(const size_t) noexcept;
-    Shape const &get(const size_t) const noexcept;
+    Shape &at(size_t);
+    Shape const &at(size_t) const;
+    Shape &get(size_t) noexcept;
+    Shape const &get(size_t) const noexcept;
 
     Shape &last();
     Shape const &last() const;
     Shape &first();
     Shape const &first() const;
 
-    void remove(const size_t) noexcept;
+    void remove(size_t) noexcept;
 
     void dropFirst() noexcept;
     void dropLast() noexcept;

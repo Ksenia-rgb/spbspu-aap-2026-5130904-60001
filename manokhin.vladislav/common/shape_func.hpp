@@ -5,9 +5,9 @@
 
 namespace manokhin
 {
-  void deleteShapes(Shape *arr[], size_t const size);
-  void isotropScale(Shape *arr[], size_t const size, point_t const p, double const k);
-  void isotropScale(CompositeFigure &figure, point_t const p, const double k);
+  void deleteShapes(Shape *arr[], size_t size);
+  void isotropScale(Shape *arr[], size_t size, point_t p, double k);
+  void isotropScale(CompositeFigure &figure, point_t p, double k);
   std::ostream &print(std::ostream &out, Shape *arr[], std::size_t size);
   std::ostream &print(std::ostream &out, const CompositeFigure &figure);
 }
