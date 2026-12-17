@@ -1,0 +1,14 @@
+#ifndef SHAPE_FUNC_HPP
+#define SHAPE_FUNC_HPP
+#include "shape.hpp"
+#include "composite-figure.hpp"
+
+namespace manokhin
+{
+  void deleteShapes(Shape *arr[], size_t size);
+  void isotropScale(Shape *arr[], size_t size, point_t p, double k);
+  void isotropScale(CompositeFigure &figure, point_t p, double k);
+  std::ostream &print(std::ostream &out, Shape *arr[], std::size_t size);
+  std::ostream &print(std::ostream &out, const CompositeFigure &figure);
+}
+#endif
