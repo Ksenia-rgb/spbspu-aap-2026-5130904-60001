@@ -50,7 +50,8 @@ int main()
   std::cout << '\n';
 
   double x = 0.0, y = 0.0, k = 0.0;
-  if (!(std::cin >> x >> y >> k)) {
+  if (!(std::cin >> x >> y >> k))
+  {
     std::cerr << "Bad input";
     delete rect;
     delete polygon;
