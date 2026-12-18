@@ -95,8 +95,8 @@ namespace zahvaev
     }
     return max_sum;
   }
-  std::ostream & writeMatrix(std::ostream & out, const int * matrix,
-    size_t rows, size_t cols)
+
+  std::ostream & writeMatrix(std::ostream & out, const int * matrix, size_t rows, size_t cols)
   {
     const size_t count = rows * cols;
     out << rows << ' ' << cols;
@@ -116,7 +116,6 @@ int main(int argc, char * argv[])
     std::cerr << "Error: wrong number of arguments\n";
     return zahvaev::paramsError;
   }
-
   const bool isFixed = (std::strcmp(argv[zahvaev::modeArg], "1") == 0);
   const bool isDynamic = (std::strcmp(argv[zahvaev::modeArg], "2") == 0);
   if (!isFixed && !isDynamic)
@@ -132,7 +131,6 @@ int main(int argc, char * argv[])
     std::cerr << "Error: cannot open file\n";
     return zahvaev::internalError;
   }
-
   long long raw_rows = 0;
   long long raw_cols = 0;
   if (!(in >> raw_rows >> raw_cols) || raw_rows < 0 || raw_cols < 0)
@@ -149,7 +147,6 @@ int main(int argc, char * argv[])
     std::cerr << "Error: matrix is too large\n";
     return zahvaev::internalError;
   }
-
   const size_t count = rows * cols;
 
   if (isFixed && count > zahvaev::maxFixedSize)
@@ -161,7 +158,6 @@ int main(int argc, char * argv[])
   int fixed_data[zahvaev::maxFixedSize] = {};
   int * dynamic_data = nullptr;
   int * data = fixed_data;
-
   if (isDynamic)
   {
     if (count > 0)
@@ -182,7 +178,6 @@ int main(int argc, char * argv[])
     std::cerr << "Error: invalid matrix content\n";
     return zahvaev::internalError;
   }
-
   const long long max_sum = zahvaev::calcMaxDiagonalSum(data, rows, cols);
 
   if (!zahvaev::addLayerToMatrix(data, rows, cols))
@@ -191,7 +186,6 @@ int main(int argc, char * argv[])
     std::cerr << "Error: integer overflow\n";
     return zahvaev::internalError;
   }
-
   if (!zahvaev::writeMatrix(out, data, rows, cols))
   {
     std::free(dynamic_data);
