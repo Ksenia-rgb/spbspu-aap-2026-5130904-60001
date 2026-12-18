@@ -3,10 +3,8 @@
 #include <cstddef>
 #include <stdexcept>
 
-namespace kotyurgina
-{
-  struct Maximum
-  {
+namespace kotyurgina {
+  struct Maximum {
     Maximum();
     void operator()(int next);
     int operator()() const;
@@ -15,8 +13,7 @@ namespace kotyurgina
     bool has_value_;
   };
 
-  struct SecondMaximum
-  {
+  struct SecondMaximum {
     SecondMaximum();
     void operator()(int next);
     int operator()() const;
@@ -26,8 +23,7 @@ namespace kotyurgina
     bool has_first_;
   };
 
-  struct DivisibleCount
-  {
+  struct DivisibleCount {
     DivisibleCount();
     void operator()(int next);
     size_t operator()() const;
@@ -140,7 +136,7 @@ int main()
 
   try {
     std::cout << second_max() << "\n";
-  } catch (const std::logic_error & e) {
+  } catch (const std::logic_error &e) {
     std::cerr << e.what() << "\n";
     code = 2;
   }
@@ -152,7 +148,7 @@ int main()
 
   try {
     std::cout << div_count() << "\n";
-  } catch (const std::logic_error & e) {
+  } catch (const std::logic_error &e) {
     std::cerr << e.what() << "\n";
     code = 2;
   }
