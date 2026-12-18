@@ -4,11 +4,12 @@
 #include <limits>
 #include <stdexcept>
 
-namespace kotyurgina
-{
-  char* readLine();
-  int hasSame(const char* str1, const char* str2);
-  size_t countUniqueLatin(const char* str);
+namespace kotyurgina {
+  const size_t initialCapacity = 16;
+
+  char *readLine();
+  int hasSame(const char *str1, const char *str2);
+  size_t countUniqueLatin(const char *str);
 
   struct AsciiString {
     AsciiString();
@@ -21,7 +22,7 @@ namespace kotyurgina
     void erase(size_t pos);
     char &operator[](size_t pos);
     const char &operator[](size_t pos) const;
-    const char *c_str() const;
+    const char *cStr() const;
     char *data();
     const char *data() const;
     size_t size() const;
@@ -36,42 +37,35 @@ namespace kotyurgina
   std::istream &readLine(std::istream &in, AsciiString &str);
 }
 
-char* kotyurgina::readLine()
+char *kotyurgina::readLine()
 {
-  const size_t initialCapacity = 16;
   const size_t maxCapacity = std::numeric_limits< size_t >::max();
   size_t capacity = initialCapacity;
 
-  char* str = static_cast< char* >(std::malloc(capacity));
-  if (str == nullptr)
-  {
+  char *str = static_cast< char * >(std::malloc(capacity));
+  if (str == nullptr) {
     return nullptr;
   }
 
   size_t size = 0;
   char ch = '\0';
 
-  while (std::cin.get(ch) && ch != '\n')
-  {
-    if (size + 1 >= capacity)
-    {
-      if (capacity > maxCapacity / 2)
-      {
+  while (std::cin.get(ch) && ch != '\n') {
+    if (size + 1 >= capacity) {
+      if (capacity > maxCapacity / 2) {
         std::free(str);
         return nullptr;
       }
 
       const size_t new_capacity = capacity * 2;
-      char* const new_str = static_cast< char* >(std::malloc(new_capacity));
+      char *const new_str = static_cast< char * >(std::malloc(new_capacity));
 
-      if (new_str == nullptr)
-      {
+      if (new_str == nullptr) {
         std::free(str);
         return nullptr;
       }
 
-      for (size_t i = 0; i < size; ++i)
-      {
+      for (size_t i = 0; i < size; ++i) {
         new_str[i] = str[i];
       }
 
@@ -83,8 +77,7 @@ char* kotyurgina::readLine()
     str[size] = ch;
     ++size;
   }
-  if (!std::cin)
-  {
+  if (!std::cin) {
     std::free(str);
     return nullptr;
   }
@@ -93,14 +86,11 @@ char* kotyurgina::readLine()
   return str;
 }
 
-int kotyurgina::hasSame(const char* str1, const char* str2)
+int kotyurgina::hasSame(const char *str1, const char *str2)
 {
-  for (size_t i = 0; str1[i] != '\0'; ++i)
-  {
-    for (size_t j = 0; str2[j] != '\0'; ++j)
-    {
-      if (str1[i] == str2[j])
-      {
+  for (size_t i = 0; str1[i] != '\0'; ++i) {
+    for (size_t j = 0; str2[j] != '\0'; ++j) {
+      if (str1[i] == str2[j]) {
         return 1;
       }
     }
@@ -108,33 +98,28 @@ int kotyurgina::hasSame(const char* str1, const char* str2)
   return 0;
 }
 
-size_t kotyurgina::countUniqueLatin(const char* str)
+size_t kotyurgina::countUniqueLatin(const char *str)
 {
   const size_t latin_count = 52;
   char res[latin_count]{};
   size_t count = 0;
 
-  for (size_t i = 0; str[i] != '\0'; ++i)
-  {
+  for (size_t i = 0; str[i] != '\0'; ++i) {
     const unsigned char ch = static_cast< unsigned char >(str[i]);
 
-    if (std::isalpha(ch) == 0)
-    {
+    if (std::isalpha(ch) == 0) {
       continue;
     }
 
     bool found = false;
-    for (size_t j = 0; j < count; ++j)
-    {
-      if (res[j] == str[i])
-      {
+    for (size_t j = 0; j < count; ++j) {
+      if (res[j] == str[i]) {
         found = true;
         break;
       }
     }
 
-    if (!found)
-    {
+    if (!found) {
       res[count] = str[i];
       ++count;
     }
@@ -145,7 +130,7 @@ size_t kotyurgina::countUniqueLatin(const char* str)
 
 kotyurgina::AsciiString::AsciiString():
   size_(0),
-  capacity_(16),
+  capacity_(initialCapacity),
   data_(new char[capacity_])
 {
   data_[0] = '\0';
@@ -158,7 +143,7 @@ kotyurgina::AsciiString::~AsciiString()
 
 kotyurgina::AsciiString::AsciiString(const AsciiString &other):
   size_(other.size_),
-  capacity_(other.capacity_ == 0 ? 16 : other.capacity_),
+  capacity_(other.capacity_ == 0 ? initialCapacity : other.capacity_),
   data_(new char[capacity_])
 {
   for (size_t i = 0; i < size_; ++i) {
@@ -170,7 +155,7 @@ kotyurgina::AsciiString::AsciiString(const AsciiString &other):
 kotyurgina::AsciiString &kotyurgina::AsciiString::operator=(const AsciiString &other)
 {
   if (this != &other) {
-    const size_t new_capacity = other.capacity_ == 0 ? 16 : other.capacity_;
+    const size_t new_capacity = other.capacity_ == 0 ? initialCapacity : other.capacity_;
     char *const new_data = new char[new_capacity];
 
     for (size_t i = 0; i < other.size_; ++i) {
@@ -219,7 +204,7 @@ void kotyurgina::AsciiString::grow()
     throw std::length_error("String is too long");
   }
 
-  const size_t new_capacity = capacity_ == 0 ? 16 : capacity_ * 2;
+  const size_t new_capacity = capacity_ == 0 ? initialCapacity : capacity_ * 2;
   char *const new_data = new char[new_capacity];
 
   for (size_t i = 0; i < size_; ++i) {
@@ -282,7 +267,7 @@ const char &kotyurgina::AsciiString::operator[](size_t pos) const
   return data_[pos];
 }
 
-const char *kotyurgina::AsciiString::c_str() const
+const char *kotyurgina::AsciiString::cStr() const
 {
   return data_ == nullptr ? "" : data_;
 }
@@ -297,7 +282,7 @@ char *kotyurgina::AsciiString::data()
 
 const char *kotyurgina::AsciiString::data() const
 {
-  return c_str();
+  return cStr();
 }
 
 size_t kotyurgina::AsciiString::size() const
@@ -330,8 +315,8 @@ int main()
       return 1;
     }
 
-    std::cout << kotyurgina::hasSame(str.c_str(), "abs") << '\n';
-    std::cout << kotyurgina::countUniqueLatin(str.c_str()) << '\n';
+    std::cout << kotyurgina::hasSame(str.cStr(), "abs") << '\n';
+    std::cout << kotyurgina::countUniqueLatin(str.cStr()) << '\n';
   } catch (const std::exception &) {
     std::cerr << "Input or memory allocation error\n";
     return 1;
