@@ -1,0 +1,13 @@
+#ifndef SHAPE_UTILS_HPP
+#define SHAPE_UTILS_HPP
+
+#include <cstddef>
+#include "shape.hpp"
+
+namespace nosov
+{
+  void scaleShapes(Shape* const* shapes, std::size_t count, const point_t& pos, double k);
+  rectangle_t getFrameRect(const Shape* const* shapes, std::size_t count);
+}
+
+#endif
