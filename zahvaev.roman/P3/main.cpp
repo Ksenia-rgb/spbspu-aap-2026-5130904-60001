@@ -6,10 +6,12 @@
 #include <iostream>
 #include <limits>
 
+using std::size_t;
+
 namespace zahvaev
 {
-  const std::size_t maxFixedSize = 10000;
-  const std::size_t maxSize = std::numeric_limits< std::size_t >::max();
+  const size_t maxFixedSize = 10000;
+  const size_t maxSize = std::numeric_limits< size_t >::max();
   const int argsCount = 4;
   const int modeArg = 1;
   const int inputArg = 2;
@@ -17,34 +19,34 @@ namespace zahvaev
   const int paramsError = 1;
   const int internalError = 2;
 
-  struct MatrixView
+  std::istream & readMatrix(std::istream & in, int * matrix, size_t count)
   {
-    const int * data;
-    std::size_t rows;
-    std::size_t cols;
-  };
-
-  std::istream & readMatrix(std::istream & in, int * matrix, std::size_t count)
-  {
-    for (std::size_t i = 0; i < count; ++i)
+    for (size_t i = 0; i < count; ++i)
     {
       if (!(in >> matrix[i]))
       {
         return in;
       }
     }
-    in >> std::ws;
+    if (!in.eof())
+    {
+      in >> std::ws;
+    }
     return in;
   }
 
-  bool addLayerToMatrix(int * matrix, std::size_t rows, std::size_t cols)
+  bool addLayerToMatrix(int * matrix, size_t rows, size_t cols)
   {
-    for (std::size_t i = 0; i < rows; ++i)
+    if (rows == 0 || cols == 0)
     {
-      for (std::size_t j = 0; j < cols; ++j)
+      return true;
+    }
+    for (size_t i = 0; i < rows; ++i)
+    {
+      for (size_t j = 0; j < cols; ++j)
       {
-        const std::size_t layer = std::min({i, j, rows - 1 - i, cols - 1 - j});
-        if (layer >= static_cast< std::size_t >(std::numeric_limits< int >::max()))
+        const size_t layer = std::min({i, j, rows - 1 - i, cols - 1 - j});
+        if (layer >= static_cast< size_t >(std::numeric_limits< int >::max()))
         {
           return false;
         }
@@ -59,25 +61,25 @@ namespace zahvaev
     return true;
   }
 
-  long long calcMaxDiagonalSum(const int * matrix, std::size_t rows, std::size_t cols)
+  long long calcMaxDiagonalSum(const int * matrix, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0)
     {
       return 0;
     }
-    const std::size_t secondary = cols - 1;
+    const size_t secondary = cols - 1;
     long long max_sum = 0;
     bool is_found = false;
-    for (std::size_t diagonal = 0; diagonal < rows + cols - 1; ++diagonal)
+    for (size_t diagonal = 0; diagonal < rows + cols - 1; ++diagonal)
     {
       if (diagonal == secondary)
       {
         continue;
       }
       long long sum = 0;
-      for (std::size_t i = 0; i < rows; ++i)
+      for (size_t i = 0; i < rows; ++i)
       {
-        for (std::size_t j = 0; j < cols; ++j)
+        for (size_t j = 0; j < cols; ++j)
         {
           if (i + j == diagonal)
           {
@@ -94,16 +96,17 @@ namespace zahvaev
     return max_sum;
   }
 
-  std::ostream & writeResult(std::ostream & o, const MatrixView & m, long long s)
+  std::ostream & writeMatrix(std::ostream & out, const int * matrix,
+    size_t rows, size_t cols)
   {
-    const std::size_t count = m.rows * m.cols;
-    o << m.rows << ' ' << m.cols;
-    for (std::size_t i = 0; i < count; ++i)
+    const size_t count = rows * cols;
+    out << rows << ' ' << cols;
+    for (size_t i = 0; i < count; ++i)
     {
-      o << ' ' << m.data[i];
+      out << ' ' << matrix[i];
     }
-    o << '\n' << s << '\n';
-    return o;
+    out << '\n';
+    return out;
   }
 }
 
@@ -139,8 +142,8 @@ int main(int argc, char * argv[])
     return zahvaev::internalError;
   }
 
-  const std::size_t rows = static_cast< std::size_t >(raw_rows);
-  const std::size_t cols = static_cast< std::size_t >(raw_cols);
+  const size_t rows = static_cast< size_t >(raw_rows);
+  const size_t cols = static_cast< size_t >(raw_cols);
 
   if (cols != 0 && rows > zahvaev::maxSize / sizeof(int) / cols)
   {
@@ -148,7 +151,7 @@ int main(int argc, char * argv[])
     return zahvaev::internalError;
   }
 
-  const std::size_t count = rows * cols;
+  const size_t count = rows * cols;
 
   if (isFixed && count > zahvaev::maxFixedSize)
   {
@@ -162,11 +165,14 @@ int main(int argc, char * argv[])
 
   if (isDynamic)
   {
-    dynamic_data = reinterpret_cast< int * >(std::malloc(count * sizeof(int)));
-    if (dynamic_data == nullptr && count > 0)
+    if (count > 0)
     {
-      std::cerr << "Error: not enough memory\n";
-      return zahvaev::internalError;
+      dynamic_data = static_cast< int * >(std::malloc(count * sizeof(int)));
+      if (dynamic_data == nullptr)
+      {
+        std::cerr << "Error: not enough memory\n";
+        return zahvaev::internalError;
+      }
     }
     data = dynamic_data;
   }
@@ -187,8 +193,14 @@ int main(int argc, char * argv[])
     return zahvaev::internalError;
   }
 
-  const zahvaev::MatrixView matrix = {data, rows, cols};
-  if (!zahvaev::writeResult(out, matrix, max_sum))
+  if (!zahvaev::writeMatrix(out, data, rows, cols))
+  {
+    std::free(dynamic_data);
+    std::cerr << "Error: cannot write output file\n";
+    return zahvaev::internalError;
+  }
+  out << max_sum << '\n';
+  if (!out)
   {
     std::free(dynamic_data);
     std::cerr << "Error: cannot write output file\n";
