@@ -138,9 +138,7 @@ int main()
   kotyurgina::DivisibleCount div_count;
 
   const size_t property_count = 2;
-  kotyurgina::ISeqProperty *props[property_count] = {
-    &second_max, &div_count
-  };
+  kotyurgina::ISeqProperty *const props[] = {&second_max, &div_count};
 
   bool overflowed[property_count] = {};
   int number = 0;
