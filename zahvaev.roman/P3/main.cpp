@@ -95,7 +95,6 @@ namespace zahvaev
     }
     return max_sum;
   }
-
   std::ostream & writeMatrix(std::ostream & out, const int * matrix,
     size_t rows, size_t cols)
   {
