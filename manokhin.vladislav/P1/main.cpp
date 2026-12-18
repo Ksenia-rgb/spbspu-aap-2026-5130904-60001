@@ -2,7 +2,7 @@
 
 int main()
 {
-  int prev = 0, a = 0, far = 0;
+  int prev = 0, cur = 0, far = 0;
   int loc_min = 0;
   int grt_lss = 0;
 
@@ -10,20 +10,20 @@ int main()
     if (prev == 0) {
       prev = far;
       continue;
-    } else if (a == 0) {
-      a = far;
+    } if (cur == 0) {
+      cur = far;
       continue;
     }
 
-    if (a < prev && a < far) {
+    if (cur < prev && cur < far) {
       loc_min++;
     }
-    if (a < prev && a > far) {
+    if (cur < prev && cur > far) {
       grt_lss++;
     }
 
-    prev = a;
-    a = far;
+    prev = cur;
+    cur = far;
   }
 
   if (std::cin.fail()) {
