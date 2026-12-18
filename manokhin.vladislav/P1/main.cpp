@@ -10,7 +10,8 @@ int main()
     if (prev == 0) {
       prev = far;
       continue;
-    } if (cur == 0) {
+    }
+    if (cur == 0) {
       cur = far;
       continue;
     }
