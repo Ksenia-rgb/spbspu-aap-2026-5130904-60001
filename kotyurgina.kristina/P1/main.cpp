@@ -4,6 +4,21 @@
 #include <stdexcept>
 
 namespace kotyurgina {
+  struct SeqResult {
+    bool is_count;
+    int max_value;
+    size_t count_value;
+  };
+
+  struct ISeqProperty {
+    SeqResult operator()() const;
+    void operator()(int i);
+    virtual ~ISeqProperty() = default;
+  private:
+    virtual SeqResult result() const = 0;
+    virtual void next(int i) = 0;
+  };
+
   struct Maximum {
     Maximum();
     void operator()(int next);
@@ -13,24 +28,24 @@ namespace kotyurgina {
     bool has_value_;
   };
 
-  struct SecondMaximum {
+  struct SecondMaximum: public ISeqProperty {
     SecondMaximum();
-    void operator()(int next);
-    int operator()() const;
   private:
     Maximum first_;
     Maximum second_;
     bool has_first_;
+    void next(int number) override;
+    SeqResult result() const override;
   };
 
-  struct DivisibleCount {
+  struct DivisibleCount: public ISeqProperty {
     DivisibleCount();
-    void operator()(int next);
-    size_t operator()() const;
   private:
     size_t count_;
     int last_number_;
     bool has_pair_;
+    void next(int number) override;
+    SeqResult result() const override;
   };
 }
 
@@ -61,22 +76,22 @@ kotyurgina::SecondMaximum::SecondMaximum():
   has_first_(false)
 {}
 
-void kotyurgina::SecondMaximum::operator()(int next)
+void kotyurgina::SecondMaximum::next(int number)
 {
   if (has_first_) {
-    if (next > first_()) {
+    if (number > first_()) {
       second_(first_());
     } else {
-      second_(next);
+      second_(number);
     }
   }
-  first_(next);
+  first_(number);
   has_first_ = true;
 }
 
-int kotyurgina::SecondMaximum::operator()() const
+kotyurgina::SeqResult kotyurgina::SecondMaximum::result() const
 {
-  return second_();
+  return {false, second_(), 0};
 }
 
 kotyurgina::DivisibleCount::DivisibleCount():
@@ -85,26 +100,36 @@ kotyurgina::DivisibleCount::DivisibleCount():
   has_pair_(false)
 {}
 
-void kotyurgina::DivisibleCount::operator()(int next)
+void kotyurgina::DivisibleCount::next(int number)
 {
   if (last_number_ != 0) {
     has_pair_ = true;
-    if (last_number_ == -1 || next % last_number_ == 0) {
+    if (last_number_ == -1 || number % last_number_ == 0) {
       if (count_ == std::numeric_limits< size_t >::max()) {
         throw std::overflow_error("Sequence is too long");
       }
       count_++;
     }
   }
-  last_number_ = next;
+  last_number_ = number;
 }
 
-size_t kotyurgina::DivisibleCount::operator()() const
+kotyurgina::SeqResult kotyurgina::DivisibleCount::result() const
 {
   if (!has_pair_) {
     throw std::logic_error("Not enough elements");
   }
-  return count_;
+  return {true, 0, count_};
+}
+
+kotyurgina::SeqResult kotyurgina::ISeqProperty::operator()() const
+{
+  return result();
+}
+
+void kotyurgina::ISeqProperty::operator()(int i)
+{
+  next(i);
 }
 
 int main()
@@ -112,17 +137,22 @@ int main()
   kotyurgina::SecondMaximum second_max;
   kotyurgina::DivisibleCount div_count;
 
+  const size_t property_count = 2;
+  kotyurgina::ISeqProperty *props[property_count] = {
+    &second_max, &div_count
+  };
+
+  bool overflowed[property_count] = {};
   int number = 0;
-  bool div_overflow = false;
 
   while ((std::cin >> number) && number != 0) {
-    second_max(number);
-
-    if (!div_overflow) {
-      try {
-        div_count(number);
-      } catch (const std::overflow_error &) {
-        div_overflow = true;
+    for (size_t i = 0; i < property_count; i++) {
+      if (!overflowed[i]) {
+        try {
+          (*props[i])(number);
+        } catch (const std::overflow_error &) {
+          overflowed[i] = true;
+        }
       }
     }
   }
@@ -134,23 +164,25 @@ int main()
 
   int code = 0;
 
-  try {
-    std::cout << second_max() << "\n";
-  } catch (const std::logic_error &e) {
-    std::cerr << e.what() << "\n";
-    code = 2;
-  }
+  for (size_t i = 0; i < property_count; i++) {
+    if (overflowed[i]) {
+      std::cerr << "Sequence is too long\n";
+      code = 2;
+      continue;
+    }
 
-  if (div_overflow) {
-    std::cerr << "Sequence is too long\n";
-    return 2;
-  }
+    try {
+      const kotyurgina::SeqResult result = (*props[i])();
 
-  try {
-    std::cout << div_count() << "\n";
-  } catch (const std::logic_error &e) {
-    std::cerr << e.what() << "\n";
-    code = 2;
+      if (result.is_count) {
+        std::cout << result.count_value << "\n";
+      } else {
+        std::cout << result.max_value << "\n";
+      }
+    } catch (const std::logic_error &e) {
+      std::cerr << e.what() << "\n";
+      code = 2;
+    }
   }
 
   return code;
