@@ -10,7 +10,6 @@ namespace manokhin {
   {
     char *const new_str = static_cast< char * >(malloc((size + k) * sizeof(char)));
     if (new_str == nullptr) {
-      std::cerr << "Bad alloc";
       throw std::bad_alloc();
     }
 
@@ -96,6 +95,7 @@ int main()
     manokhin::readStr(std::cin, size, str, cap);
   } catch (const std::bad_alloc &) {
     free(str);
+    std::cerr << "Bad alloc";
     return 1;
   }
 
