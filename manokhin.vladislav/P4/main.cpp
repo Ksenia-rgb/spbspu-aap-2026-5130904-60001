@@ -84,11 +84,9 @@ namespace manokhin {
   }
 }
 
-using namespace manokhin;
-
 int main()
 {
-  size_t size = 0, cap = INITIAL_SIZE;
+  size_t size = 0, cap = manokhin::INITIAL_SIZE;
   char *str = static_cast< char * >(malloc(cap * sizeof(char)));
 
   if (str == nullptr) {
@@ -99,7 +97,7 @@ int main()
   std::cin >> std::noskipws;
 
   try {
-    readStr(std::cin, size, str, cap);
+    manokhin::readStr(std::cin, size, str, cap);
   } catch (const std::bad_alloc &) {
     free(str);
     return 1;
@@ -111,11 +109,11 @@ int main()
     return 1;
   }
 
-  std::cout << getIdenticalNumInRow(str, size) << '\n';
+  std::cout << manokhin::getIdenticalNumInRow(str, size) << '\n';
 
-  if (char *buf = static_cast< char * >(malloc((size + SIZE2) * sizeof(char)))) {
+  if (char *buf = static_cast< char * >(malloc((size + manokhin::SIZE2) * sizeof(char)))) {
     size_t p = 0;
-    buf = getNewStrFromDiffChars(str, size, STR2, SIZE2, buf, p);
+    buf = manokhin::getNewStrFromDiffChars(str, size, manokhin::STR2, manokhin::SIZE2, buf, p);
 
     for (size_t i = 0; i < p; i++) {
       std::cout << buf[i];
