@@ -1,18 +1,20 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
+#include <stdexcept>
+#include "../common/shape.hpp"
 
 parshina::CompositeShape::CompositeShape():
   shapes_(nullptr),
   size_(0)
 {}
 
-parshina::CompositeShape::CompositeShape(const CompositeShape & other):
+parshina::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_(nullptr),
   size_(0)
 {
   if (other.size_ != 0)
   {
-    shapes_ = new Shape *[other.size_];
+    shapes_ = new Shape*[other.size_];
     try
     {
       for (size_t i = 0; i < other.size_; ++i)
@@ -29,7 +31,7 @@ parshina::CompositeShape::CompositeShape(const CompositeShape & other):
   }
 }
 
-parshina::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
+parshina::CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
   shapes_(other.shapes_),
   size_(other.size_)
 {
@@ -42,7 +44,7 @@ parshina::CompositeShape::~CompositeShape()
   clear();
 }
 
-parshina::CompositeShape & parshina::CompositeShape::operator=(const CompositeShape & other)
+parshina::CompositeShape& parshina::CompositeShape::operator=(const CompositeShape& other)
 {
   if (this != &other)
   {
@@ -56,7 +58,7 @@ parshina::CompositeShape & parshina::CompositeShape::operator=(const CompositeSh
   return *this;
 }
 
-parshina::CompositeShape & parshina::CompositeShape::operator=(CompositeShape && other) noexcept
+parshina::CompositeShape& parshina::CompositeShape::operator=(CompositeShape&& other) noexcept
 {
   if (this != &other)
   {
@@ -97,7 +99,7 @@ void parshina::CompositeShape::add(size_t index, const Shape & shape)
     throw std::out_of_range("Invalid index");
   }
 
-  Shape ** new_shapes = new Shape *[size_ + 1];
+  Shape** const new_shapes = new Shape*[size_ + 1];
   try
   {
     new_shapes[index] = shape.clone();
@@ -122,27 +124,27 @@ void parshina::CompositeShape::add(size_t index, const Shape & shape)
   ++size_;
 }
 
-void parshina::CompositeShape::append(const Shape & shape)
+void parshina::CompositeShape::append(const Shape& shape)
 {
   add(size_, shape);
 }
 
-void parshina::CompositeShape::preappend(const Shape & shape)
+void parshina::CompositeShape::preappend(const Shape& shape)
 {
   add(0, shape);
 }
 
-parshina::Shape & parshina::CompositeShape::get(size_t index)
+parshina::Shape& parshina::CompositeShape::get(size_t index)
 {
   return *shapes_[index];
 }
 
-const parshina::Shape & parshina::CompositeShape::get(size_t index) const
+const parshina::Shape& parshina::CompositeShape::get(size_t index) const
 {
   return *shapes_[index];
 }
 
-parshina::Shape & parshina::CompositeShape::at(size_t index)
+parshina::Shape& parshina::CompositeShape::at(size_t index)
 {
   if (index >= size_)
   {
@@ -151,7 +153,7 @@ parshina::Shape & parshina::CompositeShape::at(size_t index)
   return get(index);
 }
 
-const parshina::Shape & parshina::CompositeShape::at(size_t index) const
+const parshina::Shape& parshina::CompositeShape::at(size_t index) const
 {
   if (index >= size_)
   {
@@ -160,17 +162,17 @@ const parshina::Shape & parshina::CompositeShape::at(size_t index) const
   return get(index);
 }
 
-parshina::Shape & parshina::CompositeShape::first()
+parshina::Shape& parshina::CompositeShape::first()
 {
   return at(0);
 }
 
-const parshina::Shape & parshina::CompositeShape::first() const
+const parshina::Shape& parshina::CompositeShape::first() const
 {
   return at(0);
 }
 
-parshina::Shape & parshina::CompositeShape::last()
+parshina::Shape& parshina::CompositeShape::last()
 {
   if (empty())
   {
@@ -179,7 +181,7 @@ parshina::Shape & parshina::CompositeShape::last()
   return at(size_ - 1);
 }
 
-const parshina::Shape & parshina::CompositeShape::last() const
+const parshina::Shape& parshina::CompositeShape::last() const
 {
   if (empty())
   {
@@ -195,10 +197,10 @@ void parshina::CompositeShape::remove(size_t index)
     throw std::out_of_range("Invalid index");
   }
 
-  Shape ** new_shapes = nullptr;
+  Shape** new_shapes = nullptr;
   if (size_ > 1)
   {
-    new_shapes = new Shape *[size_ - 1];
+    new_shapes = new Shape*[size_ - 1];
   }
 
   for (size_t i = 0; i < index; ++i)

@@ -1,29 +1,32 @@
 #include <algorithm>
+#include <cstddef>
 #include <exception>
 #include <iostream>
 #include <stdexcept>
 
+#include "../common/base-types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/triangle.hpp"
+#include "../common/xquare.hpp"
 #include "composite-shape.hpp"
-#include "rectangle.hpp"
-#include "triangle.hpp"
-#include "xquare.hpp"
 
 namespace parshina
 {
-  void printFrameRect(const rectangle_t & frame);
-  rectangle_t getTotalFrameRect(const CompositeShape & shapes);
-  void printShapes(const CompositeShape & shapes);
-  void scaleShapes(CompositeShape & shapes, const point_t & point, double coef);
+  void printFrameRect(const rectangle_t& frame);
+  rectangle_t getTotalFrameRect(const CompositeShape& shapes);
+  void printShapes(const CompositeShape& shapes);
+  void scaleShapes(CompositeShape& shapes, const point_t& point, double coef);
 }
 
-void parshina::printFrameRect(const rectangle_t & frame)
+void parshina::printFrameRect(const rectangle_t& frame)
 {
   std::cout << "width: " << frame.width;
   std::cout << ", height: " << frame.height;
   std::cout << ", center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
 }
 
-parshina::rectangle_t parshina::getTotalFrameRect(const CompositeShape & shapes)
+parshina::rectangle_t parshina::getTotalFrameRect(const CompositeShape& shapes)
 {
   const double divisor = 2.0;
   const rectangle_t first = shapes.first().getFrameRect();
@@ -46,13 +49,13 @@ parshina::rectangle_t parshina::getTotalFrameRect(const CompositeShape & shapes)
   return {right - left, top - bottom, {(left + right) / divisor, (bottom + top) / divisor}};
 }
 
-void parshina::printShapes(const CompositeShape & shapes)
+void parshina::printShapes(const CompositeShape& shapes)
 {
   double total_area = 0.0;
 
   for (size_t i = 0; i < shapes.size(); ++i)
   {
-    const Shape & shape = shapes.at(i);
+    const Shape& shape = shapes.at(i);
     const double area = shape.getArea();
 
     std::cout << "Shape " << i + 1 << ", area: " << area << '\n';
@@ -70,11 +73,11 @@ void parshina::printShapes(const CompositeShape & shapes)
   }
 }
 
-void parshina::scaleShapes(CompositeShape & shapes, const point_t & point, double coef)
+void parshina::scaleShapes(CompositeShape& shapes, const point_t& point, double coef)
 {
   for (size_t i = 0; i < shapes.size(); ++i)
   {
-    Shape & shape = shapes.at(i);
+    Shape& shape = shapes.at(i);
 
     const rectangle_t before = shape.getFrameRect();
     shape.scale(coef);
@@ -99,19 +102,9 @@ int main()
     const double triangle_vertex_x = 4.0;
     const double triangle_vertex_y = 3.0;
 
-    parshina::Rectangle rectangle({
-      rectangle_width,
-      rectangle_height,
-      {1.0, rectangle_center_y}
-    });
-    parshina::Xquare xquare({xquare_center_x, 1.0}, xquare_diagonal);
-    parshina::Triangle triangle({
-      0.0, 0.0
-    }, {
-      triangle_vertex_x, 0.0
-    }, {
-      1.0, triangle_vertex_y
-    });
+    const parshina::Rectangle rectangle({rectangle_width, rectangle_height, {1.0, rectangle_center_y}});
+    const parshina::Xquare xquare({xquare_center_x, 1.0}, xquare_diagonal);
+    const parshina::Triangle triangle({0.0, 0.0}, {triangle_vertex_x, 0.0}, {1.0, triangle_vertex_y});
 
     parshina::CompositeShape shapes;
     shapes.append(rectangle);
@@ -147,12 +140,12 @@ int main()
       return 2;
     }
   }
-  catch (const std::invalid_argument & e)
+  catch (const std::invalid_argument& e)
   {
     std::cerr << e.what() << '\n';
     return 1;
   }
-  catch (const std::exception & e)
+  catch (const std::exception& e)
   {
     std::cerr << e.what() << '\n';
     return 2;
