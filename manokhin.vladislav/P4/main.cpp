@@ -28,13 +28,9 @@ namespace manokhin {
 
     while (input >> ch && ch != '\n') {
       if (size >= cap) {
-        try {
-          char *const new_str = extendStr(str, cap);
-          free(str);
-          str = new_str;
-        } catch (const std::bad_alloc &) {
-          throw;
-        }
+        char *const new_str = extendStr(str, cap);
+        free(str);
+        str = new_str;
       }
 
       str[size++] = ch;
