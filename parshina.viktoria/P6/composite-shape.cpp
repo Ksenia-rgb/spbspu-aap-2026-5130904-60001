@@ -77,7 +77,7 @@ void parshina::CompositeShape::clear()
   {
     delete shapes_[i];
   }
-  delete [] shapes_;
+  delete[] shapes_;
   shapes_ = nullptr;
   size_ = 0;
 }
@@ -92,7 +92,7 @@ bool parshina::CompositeShape::empty() const
   return size_ == 0;
 }
 
-void parshina::CompositeShape::add(size_t index, const Shape & shape)
+void parshina::CompositeShape::add(size_t index, const Shape& shape)
 {
   if (index > size_)
   {
@@ -106,7 +106,7 @@ void parshina::CompositeShape::add(size_t index, const Shape & shape)
   }
   catch (...)
   {
-    delete [] new_shapes;
+    delete[] new_shapes;
     throw;
   }
 
@@ -119,7 +119,7 @@ void parshina::CompositeShape::add(size_t index, const Shape & shape)
     new_shapes[i + 1] = shapes_[i];
   }
 
-  delete [] shapes_;
+  delete[] shapes_;
   shapes_ = new_shapes;
   ++size_;
 }
@@ -213,7 +213,7 @@ void parshina::CompositeShape::remove(size_t index)
   }
 
   delete shapes_[index];
-  delete [] shapes_;
+  delete[] shapes_;
   shapes_ = new_shapes;
   --size_;
 }
