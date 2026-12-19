@@ -34,7 +34,12 @@ namespace kotyurgina {
     void grow();
   };
 
+  int isSpace(int ch);
+
   std::istream &readLine(std::istream &in, AsciiString &str);
+
+  void appendWord(AsciiString *&words, size_t &count, AsciiString &word);
+  AsciiString *readWords(std::istream &in, size_t &count, int (*isSeparator)(int));
 }
 
 char *kotyurgina::readLine()
@@ -305,22 +310,94 @@ std::istream &kotyurgina::readLine(std::istream &in, AsciiString &str)
   return in;
 }
 
+void kotyurgina::appendWord(AsciiString *&words, size_t &count, AsciiString &word)
+{
+  if (count >= std::numeric_limits< size_t >::max() / sizeof(AsciiString)) {
+    throw std::length_error("Too many words");
+  }
+
+  AsciiString *const new_words = new AsciiString[count + 1];
+
+  for (size_t i = 0; i < count; ++i) {
+    new_words[i] = static_cast< AsciiString && >(words[i]);
+  }
+
+  new_words[count] = static_cast< AsciiString && >(word);
+
+  delete[] words;
+  words = new_words;
+  ++count;
+}
+
+kotyurgina::AsciiString *kotyurgina::readWords(std::istream &in, size_t &count, int (*isSeparator)(int))
+{
+  AsciiString *words = nullptr;
+  count = 0;
+
+  try {
+    AsciiString word;
+    char ch = '\0';
+
+    while (in.get(ch) && ch != '\n') {
+      if (isSeparator(ch) != 0) {
+        if (word.size() != 0) {
+          appendWord(words, count, word);
+        }
+      } else {
+        word.insert(word.size(), ch);
+      }
+    }
+
+    if (!in) {
+      delete[] words;
+      count = 0;
+      return nullptr;
+    }
+
+    if (word.size() != 0) {
+      appendWord(words, count, word);
+    }
+  } catch (...) {
+    delete[] words;
+    count = 0;
+    throw;
+  }
+
+  return words;
+}
+
+int kotyurgina::isSpace(int ch)
+{
+  if (ch == ' ' || ch == '\t' || ch == '\n' ||
+      ch == '\r' || ch == '\v' || ch == '\f') {
+    return 1;
+  }
+  return 0;
+}
+
 int main()
 {
-  try {
-    kotyurgina::AsciiString str;
+  size_t count = 0;
+  kotyurgina::AsciiString *words = nullptr;
 
-    if (!kotyurgina::readLine(std::cin, str)) {
+  try {
+    words = kotyurgina::readWords(std::cin, count, kotyurgina::isSpace);
+
+    if (!std::cin) {
       std::cerr << "Input or memory allocation error\n";
       return 1;
     }
 
-    std::cout << kotyurgina::hasSame(str.cStr(), "abs") << '\n';
-    std::cout << kotyurgina::countUniqueLatin(str.cStr()) << '\n';
+    for (size_t i = 0; i < count; ++i) {
+      std::cout << kotyurgina::hasSame(words[i].cStr(), "abs") << '\n';
+      std::cout << kotyurgina::countUniqueLatin(words[i].cStr()) << '\n';
+    }
   } catch (const std::exception &) {
+    delete[] words;
     std::cerr << "Input or memory allocation error\n";
     return 1;
   }
 
+  delete[] words;
   return 0;
 }
