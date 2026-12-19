@@ -39,7 +39,7 @@ namespace kotyurgina {
   std::istream &readLine(std::istream &in, AsciiString &str);
 
   void appendWord(AsciiString *&words, size_t &count, AsciiString &word);
-  AsciiString *readWords(std::istream &in, size_t &count, int (*isSeparator)(int));
+  AsciiString *readWords(std::istream &in, size_t &count, int (*is_separator)(int));
 }
 
 char *kotyurgina::readLine()
@@ -329,7 +329,7 @@ void kotyurgina::appendWord(AsciiString *&words, size_t &count, AsciiString &wor
   ++count;
 }
 
-kotyurgina::AsciiString *kotyurgina::readWords(std::istream &in, size_t &count, int (*isSeparator)(int))
+kotyurgina::AsciiString *kotyurgina::readWords(std::istream &in, size_t &count, int (*is_separator)(int))
 {
   AsciiString *words = nullptr;
   count = 0;
@@ -339,7 +339,7 @@ kotyurgina::AsciiString *kotyurgina::readWords(std::istream &in, size_t &count, 
     char ch = '\0';
 
     while (in.get(ch) && ch != '\n') {
-      if (isSeparator(ch) != 0) {
+      if (is_separator(ch) != 0) {
         if (word.size() != 0) {
           appendWord(words, count, word);
         }
@@ -368,8 +368,7 @@ kotyurgina::AsciiString *kotyurgina::readWords(std::istream &in, size_t &count, 
 
 int kotyurgina::isSpace(int ch)
 {
-  if (ch == ' ' || ch == '\t' || ch == '\n' ||
-      ch == '\r' || ch == '\v' || ch == '\f') {
+  if (ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r' || ch == '\v' || ch == '\f') {
     return 1;
   }
   return 0;
