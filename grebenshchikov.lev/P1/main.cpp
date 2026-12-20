@@ -5,6 +5,13 @@
 
 namespace grebenshchikov
 {
+  struct ISeqProperty
+  {
+    virtual ~ISeqProperty() = default;
+    virtual void operator()(long long value) = 0;
+    virtual long long operator()() const = 0;
+  };
+
   class FindMaximum
   {
   public:
@@ -27,12 +34,12 @@ namespace grebenshchikov
     long long min_;
   };
 
-  class FindSubMax
+  class FindSubMax: public ISeqProperty
   {
   public:
     FindSubMax();
-    void operator()(long long value);
-    long long operator()() const;
+    void operator()(long long value) override;
+    long long operator()() const override;
 
   private:
     FindMaximum max_;
@@ -40,12 +47,12 @@ namespace grebenshchikov
     size_t count_;
   };
 
-  class CountMin
+  class CountMin: public ISeqProperty
   {
   public:
     CountMin();
-    void operator()(long long value);
-    long long operator()() const;
+    void operator()(long long value) override;
+    long long operator()() const override;
 
   private:
     FindMinimum min_;
@@ -142,15 +149,20 @@ int main()
 {
   constexpr int invalid_input_code = 1;
   constexpr int calculation_error_code = 2;
+  constexpr size_t count = 2;
 
   grebenshchikov::FindSubMax sub_max;
   grebenshchikov::CountMin cnt_min;
 
+  grebenshchikov::ISeqProperty *const properties[count] = {&sub_max, &cnt_min};
+
   long long value = 0;
   while (std::cin >> value && value != 0)
   {
-    sub_max(value);
-    cnt_min(value);
+    for (size_t i = 0; i < count; ++i)
+    {
+      (*properties[i])(value);
+    }
   }
 
   if (std::cin.fail())
@@ -161,15 +173,17 @@ int main()
 
   int exit_code = 0;
 
-  try
+  for (size_t i = 0; i < count; ++i)
   {
-    std::cout << sub_max() << '\n';
+    try
+    {
+      std::cout << (*properties[i])() << '\n';
+    }
+    catch (const std::logic_error &)
+    {
+      std::cerr << "Error: sequence too short for SUB-MAX\n";
+      exit_code = calculation_error_code;
+    }
   }
-  catch (const std::logic_error &)
-  {
-    std::cerr << "Error: sequence too short for SUB-MAX\n";
-    exit_code = calculation_error_code;
-  }
-  std::cout << cnt_min() << '\n';
   return exit_code;
 }
