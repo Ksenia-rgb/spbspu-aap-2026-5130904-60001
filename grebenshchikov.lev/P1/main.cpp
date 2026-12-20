@@ -1,43 +1,156 @@
 #include <cstddef>
 #include <iostream>
 #include <limits>
+#include <stdexcept>
+
+namespace grebenshchikov
+{
+  class FindMaximum
+  {
+  public:
+    FindMaximum();
+    void operator()(long long value);
+    long long operator()() const;
+
+  private:
+    long long max_;
+  };
+
+  class FindMinimum
+  {
+  public:
+    FindMinimum();
+    void operator()(long long value);
+    long long operator()() const;
+
+  private:
+    long long min_;
+  };
+
+  class FindSubMax
+  {
+  public:
+    FindSubMax();
+    void operator()(long long value);
+    long long operator()() const;
+
+  private:
+    FindMaximum max_;
+    long long sub_max_;
+    size_t count_;
+  };
+
+  class CountMin
+  {
+  public:
+    CountMin();
+    void operator()(long long value);
+    long long operator()() const;
+
+  private:
+    FindMinimum min_;
+    long long count_;
+  };
+}
+
+grebenshchikov::FindMaximum::FindMaximum():
+  max_(std::numeric_limits< long long >::min())
+{}
+
+void grebenshchikov::FindMaximum::operator()(long long value)
+{
+  if (value > max_)
+  {
+    max_ = value;
+  }
+}
+
+long long grebenshchikov::FindMaximum::operator()() const
+{
+  return max_;
+}
+
+grebenshchikov::FindMinimum::FindMinimum():
+  min_(std::numeric_limits< long long >::max())
+{}
+
+void grebenshchikov::FindMinimum::operator()(long long value)
+{
+  if (value < min_)
+  {
+    min_ = value;
+  }
+}
+
+long long grebenshchikov::FindMinimum::operator()() const
+{
+  return min_;
+}
+
+grebenshchikov::FindSubMax::FindSubMax():
+  sub_max_(std::numeric_limits< long long >::min()),
+  count_(0)
+{}
+
+void grebenshchikov::FindSubMax::operator()(long long value)
+{
+  if (value >= max_())
+  {
+    sub_max_ = max_();
+  }
+  else if (value > sub_max_)
+  {
+    sub_max_ = value;
+  }
+  max_(value);
+  ++count_;
+}
+
+long long grebenshchikov::FindSubMax::operator()() const
+{
+  constexpr size_t min_length = 2;
+  if (count_ < min_length)
+  {
+    throw std::logic_error("Sequence too short");
+  }
+  return sub_max_;
+}
+
+grebenshchikov::CountMin::CountMin():
+  count_(0)
+{}
+
+void grebenshchikov::CountMin::operator()(long long value)
+{
+  if (value < min_())
+  {
+    count_ = 1;
+  }
+  else if (value == min_())
+  {
+    ++count_;
+  }
+  min_(value);
+}
+
+long long grebenshchikov::CountMin::operator()() const
+{
+  return count_;
+}
+
 int main()
 {
-  constexpr long long initial_max = std::numeric_limits< long long >::min();
-  constexpr long long initial_min = std::numeric_limits< long long >::max();
-  constexpr size_t min_length_for_sub_max = 2;
   constexpr int invalid_input_code = 1;
-  constexpr int short_sequence_code = 2;
-  long long max = initial_max;
-  long long sub_max = initial_max;
-  size_t ctn_min = 0;
-  long long min = initial_min;
-  size_t count = 0;
+  constexpr int calculation_error_code = 2;
+
+  grebenshchikov::FindSubMax sub_max;
+  grebenshchikov::CountMin cnt_min;
 
   long long value = 0;
   while (std::cin >> value && value != 0)
   {
-    if (value > max)
-    {
-      sub_max = max;
-      max = value;
-    }
-    else if (value >= sub_max && value < max)
-    {
-      sub_max = value;
-    }
-
-    if (value < min)
-    {
-      min = value;
-      ctn_min = 1;
-    }
-    else if (value == min)
-    {
-      ++ctn_min;
-    }
-
-    ++count;
+    sub_max(value);
+    cnt_min(value);
   }
 
   if (std::cin.fail())
@@ -47,16 +160,16 @@ int main()
   }
 
   int exit_code = 0;
-  if (count < min_length_for_sub_max)
+
+  try
+  {
+    std::cout << sub_max() << '\n';
+  }
+  catch (const std::logic_error &)
   {
     std::cerr << "Error: sequence too short for SUB-MAX\n";
-    exit_code = short_sequence_code;
+    exit_code = calculation_error_code;
   }
-  else
-  {
-    std::cout << sub_max << '\n';
-  }
-
-  std::cout << ctn_min << '\n';
+  std::cout << cnt_min() << '\n';
   return exit_code;
 }
