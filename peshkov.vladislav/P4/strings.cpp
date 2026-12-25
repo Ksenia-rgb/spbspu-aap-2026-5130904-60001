@@ -3,7 +3,7 @@
 #include <cstring>
 #include <new>
 
-char* readLine(std::istream* in, size_t* out_len)
+char* peshkov::readLine(std::istream* in, size_t* out_len)
 {
   constexpr size_t initial_capacity = 16;
   size_t capacity = initial_capacity;
@@ -34,7 +34,7 @@ char* readLine(std::istream* in, size_t* out_len)
   return buffer;
 }
 
-int hasSam(const char* str1, const char* str2)
+int peshkov::hasSam(const char* str1, const char* str2)
 {
   for (const char* i = str1; *i != '\0'; ++i) {
     for (const char* j = str2; *j != '\0'; ++j) {
@@ -46,7 +46,7 @@ int hasSam(const char* str1, const char* str2)
   return 0;
 }
 
-size_t countDgt(const char* str)
+size_t peshkov::countDgt(const char* str)
 {
   size_t count = 0;
   for (const char* i = str; *i != '\0'; ++i) {
@@ -57,7 +57,7 @@ size_t countDgt(const char* str)
   return count;
 }
 
-char* dgtSnd(char* dst, const char* src1, const char* src2)
+char* peshkov::dgtSnd(char* dst, const char* src1, const char* src2)
 {
   size_t pos = 0;
   for (const char* i = src1; *i != '\0'; ++i) {
