@@ -1,6 +1,7 @@
 #include "AftMax.hpp"
 #include "SubMax.hpp"
 
+#include <cstddef>
 #include <stdexcept>
 #include <iostream>
 
@@ -22,6 +23,7 @@ int main()
     return 1;
   }
 
+  const int short_sequence = 2;
   int code = 0;
   try
   {
@@ -31,7 +33,7 @@ int main()
   catch (const std::logic_error& e)
   {
     std::cerr << e.what() << '\n';
-    code = 2;
+    code = short_sequence;
   }
 
   try
@@ -42,7 +44,7 @@ int main()
   catch (const std::logic_error& e)
   {
     std::cerr << e.what() << '\n';
-    code = 2;
+    code = short_sequence;
   }
   return code;
 }

@@ -1,5 +1,5 @@
-#ifndef SUB_MAX
-#define SUB_MAX
+#ifndef SUB_MAX_HPP
+#define SUB_MAX_HPP
 
 #include "Max.hpp"
 

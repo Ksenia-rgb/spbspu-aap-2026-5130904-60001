@@ -1,5 +1,6 @@
 #include "AftMax.hpp"
 
+#include <cstddef>
 #include <stdexcept>
 
 namespace degtyarev

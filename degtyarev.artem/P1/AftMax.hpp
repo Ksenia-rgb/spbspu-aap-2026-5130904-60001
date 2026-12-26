@@ -1,5 +1,5 @@
-#ifndef AFT_MAX
-#define AFT_MAX
+#ifndef AFT_MAX_HPP
+#define AFT_MAX_HPP
 
 #include "Max.hpp"
 #include <cstddef>
