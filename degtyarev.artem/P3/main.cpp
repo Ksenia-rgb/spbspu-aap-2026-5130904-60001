@@ -1,4 +1,6 @@
-#include <algorithm>
+#include "array.hpp"
+#include "variants.hpp"
+
 #include <limits>
 #include <cstddef>
 #include <cstdlib>
@@ -7,97 +9,57 @@
 
 namespace degtyarev
 {
-  constexpr size_t maxFixedSize = 10000;
-
-  size_t countDifCols(const int *arr, size_t rows, size_t cols)
-  {
-    size_t cnt_cols = 0;
-    for (size_t i = 0; i < cols; ++i)
-    {
-      int flag = 0;
-      for (size_t j = i + cols; j < rows * cols; j = j + cols)
-      {
-        if (arr[j] == arr[j - cols])
-        {
-          flag = 1;
-          break;
-        }
-      }
-      if (flag == 0)
-      {
-        ++cnt_cols;
-      }
-    }
-    return cnt_cols;
-  }
-
-  int maxSumDiag(const int *arr, size_t rows, size_t cols)
-  {
-    const size_t n = std::min(rows, cols);
-    if (n < 2)
-    {
-      return 0;
-    }
-
-    int mx_sumd = std::numeric_limits< int >::min();
-    for (size_t i = 1; i < n; ++i)
-    {
-      int cnt = arr[i];
-      int cnt1 = arr[i * cols];
-      for (size_t j = 1; j <= n - 1 - i; ++j)
-      {
-        cnt += arr[i + (cols + 1) * j];
-        cnt1 += arr[i * cols + (cols + 1) * j];
-      }
-      mx_sumd = std::max(mx_sumd, std::max(cnt, cnt1));
-    }
-    return mx_sumd;
-  }
+  constexpr size_t max_fixed_size = 10000;
 }
 
 int main(int argc, char *argv[])
 {
-  if (argc < 4)
+  const int arg_count = 4;
+  const int input_index = 2;
+  const int output_index = 3;
+  const int file_error = 2;
+
+  if (argc < arg_count)
   {
     std::cerr << "Not enough arguments\n";
     return 1;
   }
-  if (argc > 4)
+  if (argc > arg_count)
   {
     std::cerr << "Too many arguments\n";
     return 1;
   }
-  if (argv[1][1] != '\0' || (*argv[1] != '1' && *argv[1] != '2'))
+  if (!*argv[1] || argv[1][1] != '\0' || (*argv[1] != '1' && *argv[1] != '2'))
   {
     std::cerr << "First parameter isnt a number or out of range\n";
     return 1;
   }
 
-  std::ifstream in(argv[2]);
+  std::ifstream in(argv[input_index]);
   size_t rows = 0, cols = 0;
   if (!in || !(in >> rows >> cols) || (rows == 0 && cols != 0) || (cols == 0 && rows != 0))
   {
     std::cerr << "Error reading file\n";
-    return 2;
+    return file_error;
   }
   if (cols != 0 && rows > std::numeric_limits< size_t >::max() / sizeof(int) / cols)
   {
     std::cerr << "Matrix is too big\n";
-    return 2;
+    return file_error;
   }
   const size_t size = rows * cols;
 
-  int fixed_arr[degtyarev::maxFixedSize] = {};
+  int fixed_arr[degtyarev::max_fixed_size] = {};
   int *dynamic_arr = nullptr;
   int *arr = nullptr;
   switch (*argv[1])
   {
   case '1':
   {
-    if (size > degtyarev::maxFixedSize)
+    if (size > degtyarev::max_fixed_size)
     {
       std::cerr << "Matrix is too big\n";
-      return 2;
+      return file_error;
     }
     arr = fixed_arr;
     break;
@@ -109,29 +71,26 @@ int main(int argc, char *argv[])
     if (dynamic_arr == nullptr && size != 0)
     {
       std::cerr << "Memory allocation error\n";
-      return 2;
+      return file_error;
     }
     arr = dynamic_arr;
     break;
   }
   }
 
-  for (size_t i = 0; i < size; ++i)
+  if (!degtyarev::readArray(in, arr, size))
   {
-    if (!(in >> arr[i]))
-    {
-      std::cerr << "Error reading file\n";
-      free(dynamic_arr);
-      return 2;
-    }
+    std::cerr << "Error reading file\n";
+    free(dynamic_arr);
+    return file_error;
   }
 
-  std::ofstream out(argv[3]);
+  std::ofstream out(argv[output_index]);
   if (!out)
   {
     std::cerr << "Cannot open output file\n";
     free(dynamic_arr);
-    return 2;
+    return file_error;
   }
   out << degtyarev::countDifCols(arr, rows, cols) << " " << degtyarev::maxSumDiag(arr, rows, cols) << '\n';
 
