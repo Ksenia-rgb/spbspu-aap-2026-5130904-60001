@@ -1,16 +1,17 @@
 #ifndef SUB_MAX_HPP
 #define SUB_MAX_HPP
 
+#include "ISeqProperty.hpp"
 #include "Max.hpp"
 
 namespace degtyarev
 {
-  class SubMax
+  class SubMax: public ISeqProperty
   {
-  public:
-    void operator()(int val);
-    int operator()() const;
   private:
+    void next(int val) override;
+    long long result() const override;
+
     Max max_;
     Max sub_max_;
   };

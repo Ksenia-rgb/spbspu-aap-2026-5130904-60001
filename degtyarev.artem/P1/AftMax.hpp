@@ -1,20 +1,21 @@
 #ifndef AFT_MAX_HPP
 #define AFT_MAX_HPP
 
+#include "ISeqProperty.hpp"
 #include "Max.hpp"
-#include <cstddef>
 
 namespace degtyarev
 {
-  class AftMax
+  class AftMax: public ISeqProperty
   {
   public:
     AftMax();
-    void operator()(int val);
-    size_t operator()() const;
   private:
+    void next(int val) override;
+    long long result() const override;
+
     Max max_;
-    size_t cnt_;
+    long long cnt_;
   };
 }
 

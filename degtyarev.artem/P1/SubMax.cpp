@@ -4,7 +4,7 @@
 
 namespace degtyarev
 {
-  void SubMax::operator()(int val)
+  void SubMax::next(int val)
   {
     if (!max_.empty())
     {
@@ -20,7 +20,7 @@ namespace degtyarev
     max_(val);
   }
 
-  int SubMax::operator()() const
+  long long SubMax::result() const
   {
     if (sub_max_.empty())
     {

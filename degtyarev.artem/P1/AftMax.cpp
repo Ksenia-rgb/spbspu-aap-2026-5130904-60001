@@ -1,6 +1,5 @@
 #include "AftMax.hpp"
 
-#include <cstddef>
 #include <stdexcept>
 
 namespace degtyarev
@@ -9,7 +8,7 @@ namespace degtyarev
     cnt_(0)
   {}
 
-  void AftMax::operator()(int val)
+  void AftMax::next(int val)
   {
     if (max_.empty() || max_() < val)
     {
@@ -22,7 +21,7 @@ namespace degtyarev
     max_(val);
   }
 
-  size_t AftMax::operator()() const
+  long long AftMax::result() const
   {
     if (max_.empty())
     {
