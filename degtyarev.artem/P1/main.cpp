@@ -1,36 +1,19 @@
+#include "AftMax.hpp"
+#include "SubMax.hpp"
+
+#include <stdexcept>
 #include <iostream>
 
 int main()
 {
-  int max = 0;
-  bool has_max = false;
-  int sub_max = 0;
-  bool has_sub_max = false;
-  size_t cnt = 0;
+  degtyarev::SubMax sub_max;
+  degtyarev::AftMax aft_max;
 
   int val = 0;
   while (std::cin >> val && val != 0)
   {
-    if (!has_max || max < val)
-    {
-      if (has_max)
-      {
-        sub_max = max;
-        has_sub_max = true;
-      }
-      max = val;
-      has_max = true;
-      cnt = 0;
-    }
-    else
-    {
-      ++cnt;
-      if (max != val && (!has_sub_max || sub_max < val))
-      {
-        sub_max = val;
-        has_sub_max = true;
-      }
-    }
+    sub_max(val);
+    aft_max(val);
   }
 
   if (std::cin.fail())
@@ -40,23 +23,25 @@ int main()
   }
 
   int code = 0;
-  if (has_sub_max)
+  try
   {
-    std::cout << "sub_max = " << sub_max << '\n';
+    const int result = sub_max();
+    std::cout << "sub_max = " << result << '\n';
   }
-  else
+  catch (const std::logic_error& e)
   {
-    std::cerr << "Sequence too short to compute sub-max\n";
+    std::cerr << e.what() << '\n';
     code = 2;
   }
 
-  if (has_max)
+  try
   {
-    std::cout << "aft-max = " << cnt << '\n';
+    const std::size_t result = aft_max();
+    std::cout << "aft-max = " << result << '\n';
   }
-  else
+  catch (const std::logic_error& e)
   {
-    std::cerr << "Sequence too short to compute aft-max\n";
+    std::cerr << e.what() << '\n';
     code = 2;
   }
   return code;
