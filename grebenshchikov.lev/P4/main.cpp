@@ -42,6 +42,9 @@ namespace grebenshchikov
     void extend();
   };
 
+  size_t getNextCapacity(size_t capacity);
+  bool isSpace(char ch);
+  size_t readStr(std::istream &in, String *&words, bool (*is_separator)(char));
   char *readStr(std::istream &in, size_t &size);
   std::istream &readStr(std::istream &in, String &str);
   char *latRmv(const char *src, char *result);
@@ -123,14 +126,19 @@ const char &grebenshchikov::String::operator[](size_t index) const
   return data()[index];
 }
 
-void grebenshchikov::String::extend()
+size_t grebenshchikov::getNextCapacity(size_t capacity)
 {
   constexpr size_t growth_factor = 2;
-  if (capacity_ > std::numeric_limits< size_t >::max() / growth_factor)
+  if (capacity > std::numeric_limits< size_t >::max() / growth_factor)
   {
     throw std::bad_alloc();
   }
-  const size_t new_capacity = capacity_ == 0 ? initial_capacity : capacity_ * growth_factor;
+  return capacity == 0 ? initial_capacity : capacity * growth_factor;
+}
+
+void grebenshchikov::String::extend()
+{
+  const size_t new_capacity = getNextCapacity(capacity_);
   char *const new_str = new char[new_capacity];
   std::memcpy(new_str, cStr(), size_ + 1);
   delete[] str_;
@@ -142,7 +150,7 @@ void grebenshchikov::String::insert(size_t index, char ch)
 {
   if (index > size_)
   {
-    throw std::out_of_range("Invalid insertion index");
+    throw std::out_of_range("Invalid insertion index\n");
   }
   if (size_ + 1 >= capacity_)
   {
@@ -161,7 +169,7 @@ void grebenshchikov::String::erase(size_t index)
 {
   if (index >= size_)
   {
-    throw std::out_of_range("Invalid removal index");
+    throw std::out_of_range("Invalid removal index\n");
   }
   for (size_t i = index; i < size_; ++i)
   {
@@ -220,6 +228,47 @@ char *grebenshchikov::readStr(std::istream &in, size_t &size)
   return result;
 }
 
+bool grebenshchikov::isSpace(char ch)
+{
+  return std::isspace(static_cast< unsigned char >(ch)) != 0;
+}
+
+size_t grebenshchikov::readStr(std::istream &in, String *&words, bool (*const is_separator)(char))
+{
+  size_t count = 0;
+  size_t capacity = 0;
+  bool new_word = true;
+  char ch = 0;
+  while (in.get(ch) && ch != '\n')
+  {
+    if (is_separator(ch))
+    {
+      new_word = true;
+      continue;
+    }
+    if (new_word)
+    {
+      if (count == capacity)
+      {
+        const size_t new_capacity = getNextCapacity(capacity);
+        String *const new_words = new String[new_capacity];
+        for (size_t i = 0; i < count; ++i)
+        {
+          new_words[i] = std::move(words[i]);
+        }
+        delete[] words;
+        words = new_words;
+        capacity = new_capacity;
+      }
+      ++count;
+      new_word = false;
+    }
+    String &word = words[count - 1];
+    word.insert(word.size(), ch);
+  }
+  return count;
+}
+
 char *grebenshchikov::latRmv(const char *const src, char *const result)
 {
   size_t j = 0;
@@ -256,26 +305,32 @@ char *grebenshchikov::shrSym(const char *const str, char *const result)
 
 int main()
 {
+  grebenshchikov::String *words = nullptr;
   try
   {
-    grebenshchikov::String str;
-    grebenshchikov::readStr(std::cin, str);
-    if (str.size() == 0)
+    const size_t count = grebenshchikov::readStr(std::cin, words, grebenshchikov::isSpace);
+    if (count == 0)
     {
       std::cerr << "Empty input\n";
       return 1;
     }
 
-    char *const lat_res = new char[str.size() + 1];
     char shr_res[grebenshchikov::alphabet_size + 1] = {};
-    std::cout << grebenshchikov::latRmv(str.cStr(), lat_res) << '\n';
-    std::cout << grebenshchikov::shrSym(str.cStr(), shr_res) << '\n';
-    delete[] lat_res;
+    for (size_t i = 0; i < count; ++i)
+    {
+      const grebenshchikov::String &word = words[i];
+      char *const lat_res = new char[word.size() + 1];
+      std::cout << grebenshchikov::latRmv(word.cStr(), lat_res) << '\n';
+      std::cout << grebenshchikov::shrSym(word.cStr(), shr_res) << '\n';
+      delete[] lat_res;
+    }
   }
   catch (const std::bad_alloc &)
   {
+    delete[] words;
     std::cerr << "Not enough memory\n";
     return 1;
   }
+  delete[] words;
   return 0;
 }
