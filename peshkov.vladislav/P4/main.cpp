@@ -10,7 +10,7 @@ int main()
   const char* const dgt_snd_second = "g1h2k";
 
   size_t length = 0;
-  char* const line = readLine(std::addressof(std::cin), std::addressof(length));
+  char* const line = peshkov::readLine(std::addressof(std::cin), std::addressof(length));
   if (line == nullptr) {
     std::cerr << "Error: not enough memory\n";
     return 1;
@@ -21,7 +21,7 @@ int main()
     return 1;
   }
 
-  const size_t result_size = length + countDgt(dgt_snd_second) + 1;
+  const size_t result_size = length + peshkov::countDgt(dgt_snd_second) + 1;
   char* const result = new (std::nothrow) char[result_size];
   if (result == nullptr) {
     delete[] line;
@@ -29,9 +29,9 @@ int main()
     return 1;
   }
 
-  dgtSnd(result, line, dgt_snd_second);
+  peshkov::dgtSnd(result, line, dgt_snd_second);
 
-  std::cout << hasSam(line, has_sam_second) << "\n";
+  std::cout << peshkov::hasSam(line, has_sam_second) << "\n";
   std::cout << result << "\n";
 
   delete[] result;
