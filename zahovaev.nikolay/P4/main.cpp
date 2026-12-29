@@ -48,7 +48,7 @@ namespace zahovaev {
 
   void dgtSnd(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
   {
-    size_t count_digits = digitsFromWords(str2, size2, buff);
+    const size_t count_digits = digitsFromWords(str2, size2, buff);
     for (size_t i = size1; i < size1 + count_digits; i++) {
       buff[i] = buff[i - size1];
     }

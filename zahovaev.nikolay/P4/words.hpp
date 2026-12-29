@@ -6,7 +6,7 @@ namespace zahovaev {
   struct Words {
   public:
     Words();
-    Words(const size_t size, const char field);
+    Words(size_t size, char field);
     Words(const Words& rhs);
     Words(const char* rhs, size_t size);
     ~Words();
@@ -17,12 +17,12 @@ namespace zahovaev {
     Words add(char el);
     size_t getSize() const;
     size_t getCon() const;
-    char getChar(const size_t i) const noexcept;
+    char getChar(size_t i) const noexcept;
     char* getStr() const;
   private:
-    size_t con_el;
-    size_t size;
-    char* the_words;
+    size_t con_el_;
+    size_t size_;
+    char* the_words_;
   };
 }
 #endif

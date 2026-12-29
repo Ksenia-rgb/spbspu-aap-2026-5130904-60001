@@ -1,110 +1,110 @@
 #include "words.hpp"
-#include <iostream>
+#include <stdexcept>
 #include <limits>
 
 namespace zahovaev {
   Words::Words():
-    con_el(0),
-    size(0),
-    the_words(nullptr)
+    con_el_(0),
+    size_(0),
+    the_words_(nullptr)
   {}
 
-  Words::Words(const size_t size, const char field):
-    con_el(size),
-    size(size),
-    the_words(new char[size])
+  Words::Words(size_t size, char field):
+    con_el_(size),
+    size_(size),
+    the_words_(new char[size])
   {
     for (size_t i = 0; i < size; i++) {
-      the_words[i] = field;
+      the_words_[i] = field;
     }
   }
 
   Words::Words(const Words& rhs):
-    con_el(rhs.con_el),
-    size(rhs.size),
-    the_words(new char[rhs.size])
+    con_el_(rhs.con_el_),
+    size_(rhs.size_),
+    the_words_(new char[rhs.size_])
   {
-    for (size_t i = 0; i < con_el; i++) {
-      the_words[i] = rhs.the_words[i];
+    for (size_t i = 0; i < con_el_; i++) {
+      the_words_[i] = rhs.the_words_[i];
     }
   }
 
   Words::Words(const char* rhs, size_t size):
-    con_el(size),
-    size(size),
-    the_words(new char[size])
+    con_el_(size),
+    size_(size),
+    the_words_(new char[size])
   {
     for (size_t i = 0; i < size; i++) {
-      the_words[i] = rhs[i];
+      the_words_[i] = rhs[i];
     }
   }
 
   Words& Words::operator=(Words&& rhs) noexcept
   {
-    std::swap(the_words, rhs.the_words);
-    std::swap(size, rhs.size);
-    std::swap(con_el, rhs.con_el);
+    std::swap(the_words_, rhs.the_words_);
+    std::swap(size_, rhs.size_);
+    std::swap(con_el_, rhs.con_el_);
     return *this;
   }
 
   Words& Words::operator=(const Words& rhs)
   {
     Words res(rhs);
-    std::swap(the_words, res.the_words);
-    std::swap(size, res.size);
-    std::swap(con_el, res.con_el);
+    std::swap(the_words_, res.the_words_);
+    std::swap(size_, res.size_);
+    std::swap(con_el_, res.con_el_);
     return *this;
   }
 
   Words::~Words()
   {
-    delete[] the_words;
+    delete[] the_words_;
   }
 
   Words Words::expand()
   {
-    if (size > std::numeric_limits< size_t >::max() / 2) {
+    if (size_ > std::numeric_limits< size_t >::max() / 2) {
       throw std::logic_error("Words::expand: Overflow");
     }
-    Words res(size * 2 + (size == 0), '0');
-    for (size_t i = 0; i < con_el; i++) {
-      res.the_words[i] = the_words[i];
+    Words res(size_ * 2 + (size_ == 0), '0');
+    for (size_t i = 0; i < con_el_; i++) {
+      res.the_words_[i] = the_words_[i];
     }
-    std::swap(the_words, res.the_words);
-    std::swap(size, res.size);
+    std::swap(the_words_, res.the_words_);
+    std::swap(size_, res.size_);
     return *this;
   }
 
   Words Words::add(char el)
   {
     Words res(*this);
-    if (con_el >= size) {
+    if (con_el_ >= size_) {
       res = res.expand();
     }
-    res.the_words[con_el++] = el;
-    std::swap(the_words, res.the_words);
-    std::swap(size, res.size);
+    res.the_words_[con_el_++] = el;
+    std::swap(the_words_, res.the_words_);
+    std::swap(size_, res.size_);
     return *this;
   }
 
   size_t Words::getSize() const
   {
-    return size;
+    return size_;
   }
 
   size_t Words::getCon() const
   {
-    return con_el;
+    return con_el_;
   }
 
   char Words::getChar(const size_t i) const noexcept
   {
-    return the_words[i];
+    return the_words_[i];
   }
 
   char* Words::getStr() const
   {
-    return the_words;
+    return the_words_;
   }
 }
 
