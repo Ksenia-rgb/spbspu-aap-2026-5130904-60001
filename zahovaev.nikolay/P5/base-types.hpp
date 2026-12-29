@@ -4,8 +4,8 @@
 struct point_t
 {
   double x, y;
-  point_t operator+(const point_t& rhs);
-  point_t operator-(const point_t& rhs);
+  point_t operator+(const point_t& rhs) const;
+  point_t operator-(const point_t& rhs) const;
   point_t operator*(const double& rhs);
   point_t& operator+=(const point_t& rhs);
   point_t& operator*=(const double& rhs);

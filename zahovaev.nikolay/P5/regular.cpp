@@ -1,5 +1,6 @@
 #include "regular.hpp"
 #include <cmath>
+#include <stdexcept>
 constexpr double pi = 3.14159265358979323846;
 
 Regular::Regular(size_t cnt_angles, double area, point_t center, double phi):
@@ -80,15 +81,22 @@ double Regular::getArea() const
 
 rectangle_t Regular::getFrameRect() const
 {
-  return {{(x_max_ + x_min_) /2,( y_max_ + y_min_) /2}, x_max_ - x_min_, (y_max_ - y_min_)};
+  return {{(x_max_ - x_min_)/2 + x_min_,( y_max_ - y_min_) /2 + y_min_}, (x_max_ - x_min_), (y_max_ - y_min_)};
 }
 
 void Regular::move(point_t new_center)
 {
-  this->moveFor(new_center.x - center_.x, new_center.y - center_.y);
+  this->move(new_center.x - center_.x, new_center.y - center_.y);
 }
-void Regular::moveFor(double x, double y)
+void Regular::move(double x, double y)
 {
+  try
+  {
+    isMoveCan(x_max_, x, y_max_, y);
+    isMoveCan(x_min_, x, y_min_, y);
+  } catch(...) {
+    throw std::logic_error("Regular::move(double, double): Overflow");
+  }
   center_.x += x;
   center_.y += y;
   x_max_ += x;
@@ -98,6 +106,15 @@ void Regular::moveFor(double x, double y)
 }
 void Regular::scale(double k)
 {
+  try {
+    isNotOverflow((x_max_ - center_.x) * k, center_.x, slozh);
+    isNotOverflow((x_min_ - center_.x) * k, center_.x, slozh);
+    isNotOverflow((y_max_ - center_.y) * k, center_.y, slozh);
+    isNotOverflow((y_min_ - center_.y) * k, center_.y, slozh);
+    isNotOverflow(area_, k*k, umn); 
+  } catch (...) {
+    throw std::logic_error("Regular::scale(double): Overflow");
+  }
   x_max_ = center_.x + (x_max_ - center_.x) * k;
   x_min_ = center_.x + (x_min_ - center_.x) * k;
   y_max_ = center_.y + (y_max_ - center_.y) * k;
@@ -105,7 +122,3 @@ void Regular::scale(double k)
   area_ *= k * k;
 }
 
-point_t Regular::getCenter() const
-{
-  return center_;
-}

@@ -13,10 +13,11 @@ public:
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t new_center) override;
-  void moveFor(double x, double y) override;
+  void move(double x, double y) override;
   void scale(double k) override;
-  point_t getCenter() const override;
 private:
+  void checkOverflowInAreaCounter(size_t i2, size_t i1 = 0) const;
+  void isCanScale(double k, size_t i) const;
   double polygonArea() const;
   point_t polygonCenter() const;
   point_t center_;

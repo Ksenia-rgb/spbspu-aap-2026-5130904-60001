@@ -1,4 +1,7 @@
-#include "figures.hpp"
+#include "rectangle.hpp"
+#include "polygon.hpp"
+#include "regular.hpp"
+#include "base-types.hpp"
 #include <iostream>
 
 void scaleFrom(Shape* a, double k, point_t center)
@@ -7,11 +10,7 @@ void scaleFrom(Shape* a, double k, point_t center)
     throw std::logic_error("scaleFrom: k too small");
   }
   a->scale(k);
-  point_t new_center = a->getCenter() - center;
-  //proverka
-  new_center *= k;
-  new_center += a->getCenter();
-  a->move(new_center);
+  a->move((1-k)*center.x, (1-k)*center.y);
 }
 
 rectangle_t getFrameRect(Shape** shapes, size_t size)
@@ -60,7 +59,7 @@ int main()
   point_t users_dot = {0, 0};
   std::cin >> k >> users_dot;
   if(!std::cin || !k) {
-    std::cerr << "bad input";
+    std::cerr << "bad input\n";
     return 1;
   }
   point_t points[10];
