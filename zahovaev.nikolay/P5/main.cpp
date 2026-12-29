@@ -56,28 +56,48 @@ void clear(Shape** figurs, size_t size)
 
 int main()
 {
-  double k = 0;
-  point_t users_dot = {0, 0};
-  std::cin >> k >> users_dot;
-  if (!std::cin || !k) {
-    std::cerr << "bad input\n";
-    return 1;
-  }
   point_t points[10];
   for (size_t i = 0; i < 10; i++) {
     points[i] = {(23.0 * i) / 3, (16.0 * i * i)};
   }
 
+  size_t size_f = 0;
   Shape* figurs[4];
-  figurs[0] = new Polygon({1, 2}, {30, 4}, {5, 6});
-  figurs[1] = new Polygon(points, 10);
-  figurs[2] = new Regular(Regular::fabRegRadius(73, 144, {52, 42}, 1.0 / 3.0));
-  figurs[3] = new Rectangle({21, 67}, 222, 1489);
-  for (size_t i = 0; i < 4; i++) {
-    check_status(std::cout, figurs);
-    scaleFrom(figurs[i], k, users_dot);
-    check_status(std::cout, figurs);
+  try
+  {
+    figurs[size_f++] = new Polygon({1, 2}, {30, 4}, {5, 6});
+    figurs[size_f++] = new Polygon(points, 10);
+    figurs[size_f++] = new Regular(Regular::fabRegRadius(73, 144, {52, 42}, 1.0 / 3.0));
+    figurs[size_f++] = new Rectangle({21, 67}, 222, 1489);
+  } catch(...) {
+    std::cerr << "S..sory i cant create figurs((((\n";
+    clear(figurs, size_f);
   }
-  clear(figurs, 4);
+
+  double k = 0;
+  point_t users_dot = {0, 0};
+  std::cin >> k >> users_dot;
+  if (!std::cin || !k) {
+    check_status(std::cout, figurs);
+    clear(figurs, size_f);
+    std::cerr << "bad input\n";
+    return 1;
+  }
+
+  size_t num_of_error = 0;
+  try
+  {
+    for (size_t i = 0; i < 4; i++) {
+      num_of_error = i;
+      check_status(std::cout, figurs);
+      scaleFrom(figurs[i], k, users_dot);
+      check_status(std::cout, figurs);
+    }
+  } catch(...) {
+    clear(figurs, size_f);
+    std::cerr << "Scale for figur " << num_of_error << " cant process\n";
+    return 2;
+  }
+  clear(figurs, size_f);
 }
 
