@@ -113,10 +113,17 @@ void Regular::scale(double k)
   } catch (...) {
     throw std::logic_error("Regular::scale(double): Overflow");
   }
+  if (k < 0) {
+    double buf = x_max_;
+    x_max_ = x_min_;
+    x_min_ = buf;
+    buf = y_max_;
+    y_max_ = y_min_;
+    y_min_ = buf;
+  }
   x_max_ = center_.x + (x_max_ - center_.x) * k;
   x_min_ = center_.x + (x_min_ - center_.x) * k;
   y_max_ = center_.y + (y_max_ - center_.y) * k;
   y_min_ = center_.y + (y_min_ - center_.y) * k;
   area_ *= k * k;
 }
-

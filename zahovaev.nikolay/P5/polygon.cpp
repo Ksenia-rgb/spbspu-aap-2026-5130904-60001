@@ -162,6 +162,14 @@ void Polygon::scale(double k)
       res.vertexes_[i]
           = {k * (res.vertexes_[i].x - center_.x) + center_.x, k * (res.vertexes_[i].y - center_.y) + center_.y};
     }
+    if (k < 0) {
+      double buf = x_max_;
+      x_max_ = x_min_;
+      x_min_ = buf;
+      buf = y_max_;
+      y_max_ = y_min_;
+      y_min_ = buf;
+    }
     x_max_ = k * (x_max_ - center_.x) + center_.x;
     x_min_ = k * (x_min_ - center_.x) + center_.x;
     y_max_ = k * (y_max_ - center_.y) + center_.y;
@@ -178,8 +186,6 @@ void Polygon::scale(double k)
 void Polygon::isCanScale(double k, size_t i) const
 {
   point_t diff = center_ - vertexes_[i];
-  isNotOverflow(diff.x, k, umn);
-  isNotOverflow(diff.y, k, umn);
   isNotOverflow(diff.x * k, center_.x, slozh);
   isNotOverflow(diff.y * k, center_.y, slozh);
 }

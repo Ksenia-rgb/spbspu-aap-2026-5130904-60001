@@ -1,4 +1,5 @@
 #include "rectangle.hpp"
+#include <cstdlib>
 #include <stdexcept>
 #include <limits>
 
@@ -43,7 +44,7 @@ void Rectangle::scale(double k)
   } catch (...) {
     std::logic_error("Rectangle::scale(double): Overflow");
   }
-  rectangle_.width *= k;
-  rectangle_.height *= k;
+  rectangle_.width *= std::abs(k);
+  rectangle_.height *= std::abs(k);
 }
 
