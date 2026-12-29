@@ -6,8 +6,8 @@
 
 void scaleFrom(Shape* a, double k, point_t center)
 {
-  if (!k) {
-    throw std::logic_error("scaleFrom(Shape*, double, point_t): Shape cant have zero area");
+  if (k <= 0) {
+    throw std::logic_error("scaleFrom: k too small");
   }
   a->scale(k);
   a->move((1 - k) * center.x, (1 - k) * center.y);
@@ -69,22 +69,15 @@ int main()
   }
 
   Shape* figurs[4];
-  size_t size_f = 0;
-  try {
-    figurs[size_f++] = new Polygon({1, 2}, {30, 4}, {5, 6});
-    figurs[size_f++] = new Polygon(points, 10);
-    figurs[size_f++] = new Regular(Regular::fabRegRadius(73, 144, {52, 42}, 1.0 / 3.0));
-    figurs[size_f++] = new Rectangle({21, 67}, 222, 1489);
-    for (size_t i = 0; i < 4; i++) {
-      check_status(std::cout, figurs);
-      scaleFrom(figurs[i], k, users_dot);
-      check_status(std::cout, figurs);
-    }
-    clear(figurs, 4);
-  } catch (...) {
-    std::cerr << "Cant do some acts";
-    clear(figurs, size_f);
-    return 2;
+  figurs[0] = new Polygon({1, 2}, {30, 4}, {5, 6});
+  figurs[1] = new Polygon(points, 10);
+  figurs[2] = new Regular(Regular::fabRegRadius(73, 144, {52, 42}, 1.0 / 3.0));
+  figurs[3] = new Rectangle({21, 67}, 222, 1489);
+  for (size_t i = 0; i < 4; i++) {
+    check_status(std::cout, figurs);
+    scaleFrom(figurs[i], k, users_dot);
+    check_status(std::cout, figurs);
   }
+  clear(figurs, 4);
 }
 
