@@ -1,5 +1,5 @@
-#ifndef WORDS_HPP_FILE
-#define WORDS_HPP_FILE
+#ifndef WORDS_HPP
+#define WORDS_HPP
 #include <cstddef>
 
 namespace zahovaev {
