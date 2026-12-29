@@ -82,6 +82,11 @@ namespace degtyarev
     capacity_ = new_capacity;
   }
 
+  void String::pushBack(char c)
+  {
+    insert(size_, c);
+  }
+
   void String::insert(size_t pos, char c)
   {
     if (pos > size_)

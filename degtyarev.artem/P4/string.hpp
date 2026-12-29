@@ -16,6 +16,7 @@ namespace degtyarev
     String &operator=(const String &other);
     String &operator=(String &&other) noexcept;
 
+    void pushBack(char c);
     void insert(size_t pos, char c);
     void erase(size_t pos, size_t count = 1);
     char &operator[](size_t pos);
