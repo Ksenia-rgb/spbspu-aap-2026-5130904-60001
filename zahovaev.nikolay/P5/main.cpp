@@ -6,8 +6,8 @@
 
 void scaleFrom(Shape* a, double k, point_t center)
 {
-  if (!k) {
-    throw std::logic_error("scaleFrom(Shape*, double, point_t): Shape cant have zero area");
+  if (k <= 0) {
+    throw std::logic_error("scaleFrom: k too small");
   }
   a->scale(k);
   a->move((1 - k) * center.x, (1 - k) * center.y);
@@ -56,22 +56,15 @@ void clear(Shape** figurs, size_t size)
 
 int main()
 {
-  double k = 0;
-  point_t users_dot = {0, 0};
-  std::cin >> k >> users_dot;
-  if (!std::cin || !k) {
-    std::cerr << "bad input\n";
-    return 1;
-  }
-
+  const size_t points_size = 10;
   const double a = 23, b = 16;
-  point_t points[10];
-  for (size_t i = 0; i < 10; i++) {
+  point_t points[points_size];
+  for (size_t i = 0; i < points_size; i++) {
     points[i] = {(a * i) / 3, (b * i * i)};
   }
 
-  Shape* figurs[4];
   size_t size_f = 0;
+  Shape* figurs[4];
   try {
     const point_t p1 = {1, 2}, p2 = {30, 4}, p3 = {5, 6};
 
@@ -83,19 +76,39 @@ int main()
     const double width = 222, height = 1489;
 
     figurs[size_f++] = new Polygon(p1, p2, p3);
-    figurs[size_f++] = new Polygon(points, 10);
+    figurs[size_f++] = new Polygon(points, points_size);
     figurs[size_f++] = new Regular(Regular::fabRegRadius(cnt_angles, radius, center_reg, phi));
     figurs[size_f++] = new Rectangle(center_rect, width, height);
     for (size_t i = 0; i < 4; i++) {
       checkStatus(std::cout, figurs);
+    }
+  } catch (...) {
+    std::cerr << "S..sory i cant create figurs((((\n";
+    clear(figurs, size_f);
+  }
+
+  double k = 0;
+  point_t users_dot = {0, 0};
+  std::cin >> users_dot >> k;
+  if (!std::cin || !k) {
+    checkStatus(std::cout, figurs);
+    clear(figurs, size_f);
+    std::cerr << "bad input\n";
+    return 1;
+  }
+
+  size_t num_of_error = 0;
+  try {
+    for (size_t i = 0; i < 4; i++) {
+      num_of_error = i;
       scaleFrom(figurs[i], k, users_dot);
       checkStatus(std::cout, figurs);
     }
-    clear(figurs, 4);
   } catch (...) {
-    std::cerr << "Cant do some acts";
     clear(figurs, size_f);
+    std::cerr << "Scale for figur " << num_of_error << " cant process\n";
     return 2;
   }
+  clear(figurs, size_f);
 }
 
