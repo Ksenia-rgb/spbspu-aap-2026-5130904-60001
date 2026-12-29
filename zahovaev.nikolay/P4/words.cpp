@@ -1,4 +1,6 @@
 #include "words.hpp"
+#include <iostream>
+#include <limits>
 
 namespace zahovaev {
   Words::Words():
@@ -32,7 +34,7 @@ namespace zahovaev {
     size(size),
     the_words(new char[size])
   {
-    for (size_t i = 1; i < size; i++) {
+    for (size_t i = 0; i < size; i++) {
       the_words[i] = rhs[i];
     }
   }

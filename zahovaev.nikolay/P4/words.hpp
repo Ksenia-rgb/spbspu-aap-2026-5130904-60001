@@ -1,8 +1,6 @@
 #ifndef WORDS_HPP_FILE
 #define WORDS_HPP_FILE
 #include <cstddef>
-#include <iostream>
-#include <limits>
 
 namespace zahovaev {
   struct Words {

@@ -1,4 +1,6 @@
 #include "words.hpp"
+#include <iostream>
+#include <limits>
 
 namespace zahovaev {
   void uniTwo(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
@@ -47,10 +49,12 @@ namespace zahovaev {
   void dgtSnd(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
   {
     size_t count_digits = digitsFromWords(str2, size2, buff);
-    for (size_t i = count_digits + size1; i > size1; i--) {
-      buff[i - 1] = buff[count_digits + size1 - i];
+    for (size_t i = size1; i < size1 + count_digits; i++) {
+      buff[i] = buff[i - size1];
     }
-    uniTwo(str1, size1, buff, count_digits, buff);
+    for (size_t i = 0; i < size1; i++) {
+      buff[i] = str1[i];
+    }
   }
 }
 
@@ -63,6 +67,7 @@ int main()
     while (std::cin >> std::noskipws >> el && el != '\n') {
       first_words.add(el);
     }
+
     if (!std::cin) {
       std::cerr << "What do you do with my stdin((";
     }
@@ -70,21 +75,26 @@ int main()
       std::cerr << "Overflow\n";
       return 1;
     }
+
     zahovaev::Words third_words(first_words.getCon() + second_words.getCon(), '0');
     zahovaev::uniTwo(
         first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
+
     for (size_t i = 0; i < third_words.getCon(); i++) {
       std::cout << third_words.getChar(i);
     }
     std::cout << "\n";
+
     zahovaev::Words fourst_words(
-        first_words.getCon() + zahovaev::countDigits(second_words.getStr(), second_words.getCon()), '0');
-    zahovaev::dgtSnd(first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(),
+        second_words.getCon() + zahovaev::countDigits(first_words.getStr(), first_words.getCon()), '0');
+    zahovaev::dgtSnd(second_words.getStr(), second_words.getCon(), first_words.getStr(), first_words.getCon(),
         fourst_words.getStr());
+
     for (size_t i = 0; i < fourst_words.getCon(); i++) {
       std::cout << fourst_words.getChar(i);
     }
     std::cout << "\n";
+
   } catch (const std::bad_alloc& e) {
     std::cerr << "Bad allocation\n";
     return 1;
