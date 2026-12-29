@@ -70,13 +70,14 @@ int main()
 
     if (!std::cin) {
       std::cerr << "What do you do with my stdin((";
+      return 1;
     }
     if (first_words.getCon() > std::numeric_limits< size_t >::max() - second_words.getCon()) {
       std::cerr << "Overflow\n";
       return 1;
     }
 
-    zahovaev::Words third_words(first_words.getCon() + second_words.getCon(), '0');
+    const zahovaev::Words third_words(first_words.getCon() + second_words.getCon(), '0');
     zahovaev::uniTwo(
         first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
 
@@ -85,7 +86,7 @@ int main()
     }
     std::cout << "\n";
 
-    zahovaev::Words fourst_words(
+    const zahovaev::Words fourst_words(
         second_words.getCon() + zahovaev::countDigits(first_words.getStr(), first_words.getCon()), '0');
     zahovaev::dgtSnd(second_words.getStr(), second_words.getCon(), first_words.getStr(), first_words.getCon(),
         fourst_words.getStr());
