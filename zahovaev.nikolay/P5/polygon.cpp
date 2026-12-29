@@ -49,8 +49,7 @@ Polygon::Polygon(point_t* points, size_t size):
   y_min_(points[0].y),
   area_(0)
 {
-  for (size_t i = 0; i < size; i++)
-  {
+  for (size_t i = 0; i < size; i++) {
     vertexes_[i] = points[i];
     x_max_ = std::max(x_max_, points[i].x);
     x_min_ = std::min(x_min_, points[i].x);
@@ -60,7 +59,7 @@ Polygon::Polygon(point_t* points, size_t size):
   try {
     area_ = this->polygonArea();
     center_ = this->polygonCenter();
-  } catch(...) {
+  } catch (...) {
     throw std::logic_error("Polygon::Polygon(point_t *, size_t): Overflow");
   }
 }
@@ -75,9 +74,8 @@ double Polygon::polygonArea() const
   try {
     this->checkOverflowInAreaCounter(0, size_ - 1);
     double area = vertexes_[size_ - 1].x / 2 * vertexes_[0].y - vertexes_[size_ - 1].y / 2 * vertexes_[0].x;
-    for (size_t i = 0; i < size_ - 1; i++)
-    {
-      this->checkOverflowInAreaCounter(i+1);
+    for (size_t i = 0; i < size_ - 1; i++) {
+      this->checkOverflowInAreaCounter(i + 1);
       area += vertexes_[i].x / 2 * vertexes_[i + 1].y - vertexes_[i].y / 2 * vertexes_[i + 1].x;
     }
     return area;
@@ -96,16 +94,17 @@ point_t Polygon::polygonCenter() const
   double cx = 0;
   double cy = 0;
   try {
-    for (size_t i = 0; i < size_ - 1; i++)
-    {
-      isNotOverflow(vertexes_[i].x, vertexes_[i+1].x, slozh);
-      this->checkOverflowInAreaCounter(i+1);
-      isNotOverflow((vertexes_[i].x + vertexes_[i+1].x), vertexes_[i].x * vertexes_[i+1].y - vertexes_[i].y * vertexes_[i+1].x, umn);
+    for (size_t i = 0; i < size_ - 1; i++) {
+      isNotOverflow(vertexes_[i].x, vertexes_[i + 1].x, slozh);
+      this->checkOverflowInAreaCounter(i + 1);
+      isNotOverflow(vertexes_[i].x + vertexes_[i + 1].x,
+          vertexes_[i].x * vertexes_[i + 1].y - vertexes_[i].y * vertexes_[i + 1].x, umn);
       cx += (vertexes_[i].x + vertexes_[i + 1].x)
           * (vertexes_[i].x * vertexes_[i + 1].y - vertexes_[i + 1].x * vertexes_[i].y);
-      isNotOverflow(vertexes_[i].y, vertexes_[i+1].y, slozh);
-      this->checkOverflowInAreaCounter(i+1);
-      isNotOverflow((vertexes_[i].x + vertexes_[i+1].x), vertexes_[i].x * vertexes_[i+1].y - vertexes_[i].y * vertexes_[i+1].x, umn);
+      isNotOverflow(vertexes_[i].y, vertexes_[i + 1].y, slozh);
+      this->checkOverflowInAreaCounter(i + 1);
+      isNotOverflow(vertexes_[i].x + vertexes_[i + 1].x,
+          vertexes_[i].x * vertexes_[i + 1].y - vertexes_[i].y * vertexes_[i + 1].x, umn);
       cy += (vertexes_[i].y + vertexes_[i + 1].y)
           * (vertexes_[i].y * vertexes_[i + 1].x - vertexes_[i + 1].y * vertexes_[i].x);
     }
@@ -117,7 +116,7 @@ point_t Polygon::polygonCenter() const
 
 rectangle_t Polygon::getFrameRect() const
 {
-  return {{(x_max_ / 2 + x_min_ / 2),( y_max_ / 2 + y_min_ / 2)}, x_max_ - x_min_, (y_max_ - y_min_)};
+  return {{(x_max_ / 2 + x_min_ / 2), (y_max_ / 2 + y_min_ / 2)}, x_max_ - x_min_, (y_max_ - y_min_)};
 }
 
 void Polygon::move(point_t new_center)
@@ -135,8 +134,7 @@ void Polygon::move(double x, double y)
   try {
     Polygon res(vertexes_, size_);
     point_t new_center = {x, y};
-    for (size_t i = 0; i < size_; i++)
-    {
+    for (size_t i = 0; i < size_; i++) {
       isMoveCan(res.vertexes_[i].x, new_center.x, res.vertexes_[i].y, new_center.y);
       res.vertexes_[i] += new_center;
     }
@@ -147,7 +145,7 @@ void Polygon::move(double x, double y)
     y_min_ += new_center.y;
     std::swap(res.center_, center_);
     std::swap(res.vertexes_, vertexes_);
-    std::swap(res.size_, size_); 
+    std::swap(res.size_, size_);
   } catch (...) {
     throw std::logic_error("Polygon::move(double, double): Overflow");
   }
@@ -155,13 +153,11 @@ void Polygon::move(double x, double y)
 
 void Polygon::scale(double k)
 {
-  try
-  {
+  try {
     isNotOverflow(k, k, umn);
-    isNotOverflow(area_, k*k, umn);
+    isNotOverflow(area_, k * k, umn);
     Polygon res(vertexes_, size_);
-    for (size_t i = 0; i < size_; i++)
-    {
+    for (size_t i = 0; i < size_; i++) {
       res.isCanScale(k, i);
       res.vertexes_[i]
           = {k * (res.vertexes_[i].x - center_.x) + center_.x, k * (res.vertexes_[i].y - center_.y) + center_.y};
@@ -170,11 +166,11 @@ void Polygon::scale(double k)
     x_min_ = k * (x_min_ - center_.x) + center_.x;
     y_max_ = k * (y_max_ - center_.y) + center_.y;
     y_min_ = k * (y_min_ - center_.y) + center_.y;
-    area_ *= k*k;
+    area_ *= k * k;
     std::swap(res.center_, center_);
     std::swap(res.vertexes_, vertexes_);
     std::swap(res.size_, size_);
-  } catch(...) {
+  } catch (...) {
     throw std::logic_error("Polygon::scale(double): Overflow");
   }
 }

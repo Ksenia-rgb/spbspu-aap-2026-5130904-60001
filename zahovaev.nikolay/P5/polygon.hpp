@@ -3,8 +3,7 @@
 #include "shape.hpp"
 #include <cstddef>
 
-class Polygon: public Shape
-{
+class Polygon: public Shape {
 public:
   Polygon(point_t p1, point_t p2, point_t p3);
   Polygon(point_t* points, size_t size);

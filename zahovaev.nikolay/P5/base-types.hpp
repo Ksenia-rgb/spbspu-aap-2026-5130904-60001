@@ -1,8 +1,7 @@
 #ifndef BASE_TYPES_HPP_FILE
 #define BASE_TYPES_HPP_FILE
 #include <istream>
-struct point_t
-{
+struct point_t {
   double x, y;
   point_t operator+(const point_t& rhs) const;
   point_t operator-(const point_t& rhs) const;
@@ -13,8 +12,7 @@ struct point_t
 
 std::istream& operator>>(std::istream& in, point_t& rhs);
 
-struct rectangle_t
-{
+struct rectangle_t {
   point_t pos;
   double width, height;
 };

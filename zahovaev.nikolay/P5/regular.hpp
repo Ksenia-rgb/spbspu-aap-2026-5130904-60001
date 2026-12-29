@@ -3,8 +3,7 @@
 #include "shape.hpp"
 #include <cstddef>
 
-class Regular: public Shape
-{
+class Regular: public Shape {
 public:
   Regular(Regular&& rhs);
   static Regular fabRegRadius(size_t cnt_angles, double radius, point_t center = {0, 0}, double phi = 0);

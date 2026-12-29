@@ -19,15 +19,12 @@ void Shape::isNotOverflow(double a, double b, double (*func)(double a, double b)
   }
 }
 
-
 void Shape::isMoveCan(double x1, double x2, double y1, double y2)
 {
-  try
-  {
+  try {
     isNotOverflow(x1, x2, slozh);
     isNotOverflow(y1, y2, slozh);
-  } catch (...)
-  {
+  } catch (...) {
     throw std::logic_error("Shape::isMoveCan: Overflow");
   }
 }

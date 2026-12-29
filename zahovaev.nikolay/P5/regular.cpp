@@ -13,8 +13,7 @@ Regular::Regular(size_t cnt_angles, double area, point_t center, double phi):
   area_(area)
 {
   double norm_phi = std::fmod(phi, 2 * pi / cnt_angles);
-  if (norm_phi < 0)
-  {
+  if (norm_phi < 0) {
     norm_phi += 2 * pi / cnt_angles;
   }
   const double step = 2 * pi / cnt_angles;
@@ -81,7 +80,7 @@ double Regular::getArea() const
 
 rectangle_t Regular::getFrameRect() const
 {
-  return {{(x_max_ - x_min_)/2 + x_min_,( y_max_ - y_min_) /2 + y_min_}, (x_max_ - x_min_), (y_max_ - y_min_)};
+  return {{(x_max_ - x_min_) / 2 + x_min_, (y_max_ - y_min_) / 2 + y_min_}, x_max_ - x_min_, (y_max_ - y_min_)};
 }
 
 void Regular::move(point_t new_center)
@@ -90,11 +89,10 @@ void Regular::move(point_t new_center)
 }
 void Regular::move(double x, double y)
 {
-  try
-  {
+  try {
     isMoveCan(x_max_, x, y_max_, y);
     isMoveCan(x_min_, x, y_min_, y);
-  } catch(...) {
+  } catch (...) {
     throw std::logic_error("Regular::move(double, double): Overflow");
   }
   center_.x += x;
@@ -111,7 +109,7 @@ void Regular::scale(double k)
     isNotOverflow((x_min_ - center_.x) * k, center_.x, slozh);
     isNotOverflow((y_max_ - center_.y) * k, center_.y, slozh);
     isNotOverflow((y_min_ - center_.y) * k, center_.y, slozh);
-    isNotOverflow(area_, k*k, umn); 
+    isNotOverflow(area_, k * k, umn);
   } catch (...) {
     throw std::logic_error("Regular::scale(double): Overflow");
   }

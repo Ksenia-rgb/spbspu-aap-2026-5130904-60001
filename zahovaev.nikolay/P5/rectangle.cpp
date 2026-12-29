@@ -13,7 +13,7 @@ Rectangle::Rectangle(point_t center, double width, double height):
 
 double Rectangle::getArea() const
 {
-  if (rectangle_.width > std::numeric_limits<double>::max() / rectangle_.height){
+  if (rectangle_.width > std::numeric_limits< double >::max() / rectangle_.height) {
     throw std::logic_error("Rectangle::getArea(): Overflow");
   }
   return rectangle_.width * rectangle_.height;
@@ -43,7 +43,7 @@ void Rectangle::scale(double k)
   } catch (...) {
     std::logic_error("Rectangle::scale(double): Overflow");
   }
-  rectangle_.width *=k;
-  rectangle_.height *=k;
+  rectangle_.width *= k;
+  rectangle_.height *= k;
 }
 

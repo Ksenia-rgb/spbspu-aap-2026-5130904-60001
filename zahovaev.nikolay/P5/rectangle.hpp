@@ -2,8 +2,7 @@
 #define RECTANGLE_HPP_FILE
 #include "shape.hpp"
 
-class Rectangle: public Shape
-{
+class Rectangle: public Shape {
 public:
   Rectangle(point_t center, double width, double height);
   ~Rectangle() = default;
