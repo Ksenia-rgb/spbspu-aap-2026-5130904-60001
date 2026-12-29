@@ -1,9 +1,8 @@
-#ifndef RECTANGLE_HPP_FILE
-#define RECTANGLE_HPP_FILE
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 #include "shape.hpp"
 
-class Rectangle: public Shape
-{
+class Rectangle: public Shape {
 public:
   Rectangle(point_t center, double width, double height);
   ~Rectangle() = default;
@@ -11,9 +10,8 @@ public:
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t new_center) override;
-  void moveFor(double x, double y) override;
+  void move(double x, double y) override;
   void scale(double k) override;
-  point_t getCenter() const override;
 private:
   rectangle_t rectangle_;
 };

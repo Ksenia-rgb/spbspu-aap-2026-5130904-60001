@@ -1,10 +1,9 @@
-#ifndef REGULAR_HPP_FILE
-#define REGULAR_HPP_FILE
+#ifndef REGULAR_HPP
+#define REGULAR_HPP
 #include "shape.hpp"
 #include <cstddef>
 
-class Regular: public Shape
-{
+class Regular: public Shape {
 public:
   Regular(Regular&& rhs);
   static Regular fabRegRadius(size_t cnt_angles, double radius, point_t center = {0, 0}, double phi = 0);
@@ -14,9 +13,8 @@ public:
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t new_center) override;
-  void moveFor(double x, double y) override;
+  void move(double x, double y) override;
   void scale(double k) override;
-  point_t getCenter() const override;
 private:
   Regular(size_t cnt_angles, double area, point_t center, double phi);
   static double regularArea(size_t cnt_angles, double apophema);

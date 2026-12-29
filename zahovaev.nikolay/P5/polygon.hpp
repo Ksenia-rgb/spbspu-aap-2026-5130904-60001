@@ -1,10 +1,9 @@
-#ifndef POLYGON_HPP_FILE
-#define POLYGON_HPP_FILE
+#ifndef POLYGON_HPP
+#define POLYGON_HPP
 #include "shape.hpp"
 #include <cstddef>
 
-class Polygon: public Shape
-{
+class Polygon: public Shape {
 public:
   Polygon(point_t p1, point_t p2, point_t p3);
   Polygon(point_t* points, size_t size);
@@ -13,10 +12,11 @@ public:
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t new_center) override;
-  void moveFor(double x, double y) override;
+  void move(double x, double y) override;
   void scale(double k) override;
-  point_t getCenter() const override;
 private:
+  void checkOverflowInAreaCounter(size_t i2, size_t i1 = 0) const;
+  void isCanScale(double k, size_t i) const;
   double polygonArea() const;
   point_t polygonCenter() const;
   point_t center_;
