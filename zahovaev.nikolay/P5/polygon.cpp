@@ -178,7 +178,7 @@ void Polygon::scale(double k)
 
 void Polygon::isCanScale(double k, size_t i) const
 {
-  point_t diff = center_ - vertexes_[i];
+  const point_t diff = center_ - vertexes_[i];
   isNotOverflow(diff.x, k, umn);
   isNotOverflow(diff.y, k, umn);
   isNotOverflow(diff.x * k, center_.x, slozh);
