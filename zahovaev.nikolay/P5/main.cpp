@@ -75,7 +75,7 @@ int main()
 
   double k = 0;
   point_t users_dot = {0, 0};
-  std::cin >> k >> users_dot;
+  std::cin >> users_dot >> k;
   if (!std::cin || !k) {
     check_status(std::cout, figurs);
     clear(figurs, size_f);
