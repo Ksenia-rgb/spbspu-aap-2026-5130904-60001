@@ -91,6 +91,7 @@ double Polygon::getArea() const
 
 point_t Polygon::polygonCenter() const
 {
+  const double six = 6;
   double cx = 0;
   double cy = 0;
   try {
@@ -111,7 +112,7 @@ point_t Polygon::polygonCenter() const
   } catch (...) {
     throw std::logic_error("Polygon::polygonCenter: Overflow");
   }
-  return {cx / 6 / area_, cy / 6 / area_};
+  return {cx / six / area_, cy / six / area_};
 }
 
 rectangle_t Polygon::getFrameRect() const
@@ -133,7 +134,7 @@ void Polygon::move(double x, double y)
 {
   try {
     Polygon res(vertexes_, size_);
-    point_t new_center = {x, y};
+    const point_t new_center = {x, y};
     for (size_t i = 0; i < size_; i++) {
       isMoveCan(res.vertexes_[i].x, new_center.x, res.vertexes_[i].y, new_center.y);
       res.vertexes_[i] += new_center;

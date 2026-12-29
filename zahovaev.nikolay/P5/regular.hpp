@@ -1,5 +1,5 @@
-#ifndef REGULAR_HPP_FILE
-#define REGULAR_HPP_FILE
+#ifndef REGULAR_HPP
+#define REGULAR_HPP
 #include "shape.hpp"
 #include <cstddef>
 

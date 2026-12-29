@@ -9,7 +9,7 @@ point_t point_t::operator-(const point_t& rhs) const
   return {x - rhs.x, y - rhs.y};
 }
 
-point_t point_t::operator*(const double& rhs)
+point_t point_t::operator*(const double& rhs) const
 {
   return {x * rhs, y * rhs};
 }

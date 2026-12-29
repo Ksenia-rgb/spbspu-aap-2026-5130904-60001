@@ -1,5 +1,5 @@
-#ifndef SHAPE_HPP_FILE
-#define SHAPE_HPP_FILE
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 #include "base-types.hpp"
 
 class Shape {

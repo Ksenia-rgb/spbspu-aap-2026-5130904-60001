@@ -1,11 +1,11 @@
-#ifndef BASE_TYPES_HPP_FILE
-#define BASE_TYPES_HPP_FILE
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 #include <istream>
 struct point_t {
   double x, y;
   point_t operator+(const point_t& rhs) const;
   point_t operator-(const point_t& rhs) const;
-  point_t operator*(const double& rhs);
+  point_t operator*(const double& rhs) const;
   point_t& operator+=(const point_t& rhs);
   point_t& operator*=(const double& rhs);
 };

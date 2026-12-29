@@ -18,21 +18,21 @@ Regular::Regular(size_t cnt_angles, double area, point_t center, double phi):
   }
   const double step = 2 * pi / cnt_angles;
   const double R = std::sqrt(2 * area / cnt_angles / std::sin(step));
-  const double firstVertexAngle = pi / 2 - norm_phi + pi / cnt_angles;
+  const double first_vertex_angle = pi / 2 - norm_phi + pi / cnt_angles;
 
-  const double kTop = std::lround((pi / 2 - firstVertexAngle) / step);
-  const double kBottom = std::lround((3 * pi / 2 - firstVertexAngle) / step);
-  const double kRight = std::lround((0.0 - firstVertexAngle) / step);
-  const double kLeft = std::lround((pi - firstVertexAngle) / step);
+  const double k_top = std::lround((pi / 2 - first_vertex_angle) / step);
+  const double k_bottom = std::lround((3 * pi / 2 - first_vertex_angle) / step);
+  const double k_right = std::lround((0.0 - first_vertex_angle) / step);
+  const double k_left = std::lround((pi - first_vertex_angle) / step);
 
-  const double rightAngle = firstVertexAngle + kRight * step;
-  const double leftAngle = firstVertexAngle + kLeft * step;
-  double topAngle = firstVertexAngle + kTop * step;
-  double bottomAngle = firstVertexAngle + kBottom * step;
-  x_max_ = center.x + R * std::cos(rightAngle);
-  y_max_ = center.y + R * std::sin(topAngle);
-  x_min_ = center.x + R * std::cos(leftAngle);
-  y_min_ = center.y + R * std::sin(bottomAngle);
+  const double right_angle = first_vertex_angle + k_right * step;
+  const double left_angle = first_vertex_angle + k_left * step;
+  const double top_angle = first_vertex_angle + k_top * step;
+  const double bottom_angle = first_vertex_angle + k_bottom * step;
+  x_max_ = center.x + R * std::cos(right_angle);
+  y_max_ = center.y + R * std::sin(top_angle);
+  x_min_ = center.x + R * std::cos(left_angle);
+  y_min_ = center.y + R * std::sin(bottom_angle);
 }
 
 Regular::Regular(Regular&& rhs)
@@ -49,7 +49,7 @@ Regular::Regular(Regular&& rhs)
 Regular Regular::fabRegRadius(size_t cnt_angles, double radius, point_t center, double phi)
 {
   double area = 0;
-  double apophema = radius * std::cos(pi / cnt_angles);
+  const double apophema = radius * std::cos(pi / cnt_angles);
   area = regularArea(cnt_angles, apophema);
   return Regular(cnt_angles, area, center, phi);
 }
@@ -63,7 +63,7 @@ Regular Regular::fabRegApophema(size_t cnt_angles, double apophema, point_t cent
 Regular Regular::fabRegLen(size_t cnt_angles, double len, point_t center, double phi)
 {
   double area = 0;
-  double apophema = len / std::tan(pi / cnt_angles) / 2;
+  const double apophema = len / std::tan(pi / cnt_angles) / 2;
   area = regularArea(cnt_angles, apophema);
   return Regular(cnt_angles, area, center, phi);
 }
