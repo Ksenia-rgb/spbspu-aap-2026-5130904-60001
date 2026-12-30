@@ -1,33 +1,28 @@
-#ifndef WORD_HPP
-#define WORD_HPP
-#include <cstddef>
+#ifndef WORDS_HPP
+#define WORDS_HPP
+#include "word.hpp"
 
 namespace zahovaev {
-  struct Word {
+  class Words {
   public:
-    Word();
-    Word(size_t size, char field);
-    Word(const Word& rhs);
-    Word(Word&& rhs) noexcept;
-    Word(const char* begin, size_t size);
-    ~Word();
-    Word& operator=(Word&& rhs) noexcept;
-    Word& operator=(const Word& rhs);
+    Words();
+    Words(const Words& rhs);
+    Words(Words&& rhs) noexcept;
+    ~Words();
+    Words& operator=(Words&& rhs) noexcept;
+    Words& operator=(const Words& rhs);
 
-    Word expand();
-    Word add(char el);
-    Word add(char el, size_t i);
-    Word rem() noexcept;
-    Word rem(size_t i) noexcept;
-    size_t getSize() const;
     size_t getCon() const;
-    char getChar(size_t i) const noexcept;
-    char* getStr() const;
+    size_t getSize() const;
+    Word* getWords() const;
+    void add(const Word& el);
+    void rem() noexcept;
   private:
-    const char space_char_ = ' ';
+    Words(size_t size);
     size_t con_el_;
     size_t size_;
-    char* the_word_;
+    Word* the_words_;
   };
 }
+
 #endif
