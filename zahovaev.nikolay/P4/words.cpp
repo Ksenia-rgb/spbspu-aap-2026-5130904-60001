@@ -1,108 +1,141 @@
 #include "words.hpp"
+#include "word.hpp"
+#include <cstddef>
+#include <new>
+#include <stdexcept>
+#include <limits>
 
 namespace zahovaev {
+  Word* allocateWord(size_t n)
+  {
+    if (!n) {
+      return nullptr;
+    }
+
+    Word* const ptr = static_cast< Word* >(std::malloc(n * sizeof(Word)));
+    if (!ptr) {
+      throw std::bad_alloc();
+    }
+    return ptr;
+  }
+
   Words::Words():
-    con_el(0),
-    size(0),
-    the_words(nullptr)
+    con_el_(0),
+    size_(0),
+    the_words_(nullptr)
   {}
 
-  Words::Words(const size_t size, const char field):
-    con_el(size),
-    size(size),
-    the_words(new char[size])
-  {
-    for (size_t i = 0; i < size; i++) {
-      the_words[i] = field;
-    }
-  }
+  Words::Words(size_t size):
+    con_el_(0),
+    size_(size),
+    the_words_(allocateWord(size))
+  {}
 
   Words::Words(const Words& rhs):
-    con_el(rhs.con_el),
-    size(rhs.size),
-    the_words(new char[rhs.size])
+    con_el_(0),
+    size_(rhs.size_),
+    the_words_(allocateWord(size_))
   {
-    for (size_t i = 0; i < con_el; i++) {
-      the_words[i] = rhs.the_words[i];
+    try {
+      for (; con_el_ < rhs.con_el_; con_el_++) {
+        ::new (static_cast< void* >(the_words_ + con_el_)) Word(rhs.the_words_[con_el_]);
+      }
+    } catch (...) {
+      for (size_t i = 0; i < con_el_; i++) {
+        the_words_[i].~Word();
+      }
+      std::free(the_words_);
+      the_words_ = nullptr;
+      con_el_ = 0;
+      size_ = 0;
+      throw;
     }
   }
 
-  Words::Words(const char* rhs, size_t size):
-    con_el(size),
-    size(size),
-    the_words(new char[size])
+  Words::Words(Words&& rhs) noexcept:
+    con_el_(rhs.con_el_),
+    size_(rhs.size_),
+    the_words_(rhs.the_words_)
   {
-    for (size_t i = 1; i < size; i++) {
-      the_words[i] = rhs[i];
+    rhs.con_el_ = 0;
+    rhs.size_ = 0;
+    rhs.the_words_ = nullptr;
+  }
+
+  Words::~Words()
+  {
+    for (size_t i = 0; i < con_el_; i++) {
+      the_words_[i].~Word();
     }
+    std::free(the_words_);
   }
 
   Words& Words::operator=(Words&& rhs) noexcept
   {
-    std::swap(the_words, rhs.the_words);
-    std::swap(size, rhs.size);
-    std::swap(con_el, rhs.con_el);
+    std::swap(con_el_, rhs.con_el_);
+    std::swap(size_, rhs.size_);
+    std::swap(the_words_, rhs.the_words_);
     return *this;
   }
 
   Words& Words::operator=(const Words& rhs)
   {
+    if (rhs.the_words_ == the_words_) {
+      return *this;
+    }
     Words res(rhs);
-    std::swap(the_words, res.the_words);
-    std::swap(size, res.size);
-    std::swap(con_el, res.con_el);
+    std::swap(con_el_, res.con_el_);
+    std::swap(size_, res.size_);
+    std::swap(the_words_, res.the_words_);
     return *this;
-  }
-
-  Words::~Words()
-  {
-    delete[] the_words;
-  }
-
-  Words Words::expand()
-  {
-    if (size > std::numeric_limits< size_t >::max() / 2) {
-      throw std::logic_error("Words::expand: Overflow");
-    }
-    Words res(size * 2 + (size == 0), '0');
-    for (size_t i = 0; i < con_el; i++) {
-      res.the_words[i] = the_words[i];
-    }
-    std::swap(the_words, res.the_words);
-    std::swap(size, res.size);
-    return *this;
-  }
-
-  Words Words::add(char el)
-  {
-    Words res(*this);
-    if (con_el >= size) {
-      res = res.expand();
-    }
-    res.the_words[con_el++] = el;
-    std::swap(the_words, res.the_words);
-    std::swap(size, res.size);
-    return *this;
-  }
-
-  size_t Words::getSize() const
-  {
-    return size;
   }
 
   size_t Words::getCon() const
   {
-    return con_el;
+    return con_el_;
+  }
+  size_t Words::getSize() const
+  {
+    return size_;
+  }
+  Word* Words::getWords() const
+  {
+    return the_words_;
   }
 
-  char Words::getChar(const size_t i) const noexcept
+  void Words::add(const Word& el)
   {
-    return the_words[i];
+    if (con_el_ < size_) {
+      ::new (static_cast< void* >(the_words_ + con_el_)) Word(el);
+      con_el_++;
+      return;
+    }
+
+    if (size_ == std::numeric_limits< size_t >::max()) {
+      throw std::logic_error("Words::add(const Word&): Overflow");
+    }
+    Word* res = allocateWord(size_ + 1);
+    try {
+      ::new (static_cast< void* >(res + con_el_)) Word(el);
+    } catch (...) {
+      std::free(res);
+      throw;
+    }
+
+    for (size_t i = 0; i < con_el_; i++) {
+      ::new (static_cast< void* >(res + i)) Word(std::move(the_words_[i]));
+    }
+    for (size_t i = 0; i < con_el_; i++) {
+      the_words_[i].~Word();
+    }
+    std::free(the_words_);
+    std::swap(the_words_, res);
+    size_++;
+    con_el_++;
   }
 
-  char* Words::getStr() const
+  void Words::rem() noexcept
   {
-    return the_words;
+    the_words_[--con_el_].~Word();
   }
 }
-
