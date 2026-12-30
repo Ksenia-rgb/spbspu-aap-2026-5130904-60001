@@ -7,7 +7,9 @@ namespace zahovaev {
   {
     const size_t max_size_t = std::numeric_limits< size_t >::max();
     const size_t four = 4, five = 5;
-    if (size < max_size_t / 2) {
+    if (!size) {
+      return 1;
+    } else if (size < max_size_t / 2) {
       return size * 2;
     } else if (size / 2 < max_size_t / 3) {
       return size * 3 / 2;
@@ -15,8 +17,6 @@ namespace zahovaev {
       return size * five / four;
     } else if (size < max_size_t) {
       return size + 1;
-    } else if (!size) {
-      return 1;
     }
     throw std::logic_error("newNonLinearSize(size_t): Overflow");
   }
@@ -52,7 +52,9 @@ namespace zahovaev {
     size_(rhs.size_),
     the_word_(rhs.the_word_)
   {
-    delete[] rhs.the_word_;
+    rhs.con_el_ = 0;
+    rhs.size_ = 0;
+    rhs.the_word_ = nullptr;
   }
 
   Word::Word(const char* begin, size_t size):
@@ -109,7 +111,7 @@ namespace zahovaev {
 
   void Word::add(char el, size_t i)
   {
-    if (i && i - 1 > con_el_) {
+    if (i && i > con_el_) {
       throw std::logic_error("Word::add(char, size_t): i is too big");
     }
     Word res(*this);
