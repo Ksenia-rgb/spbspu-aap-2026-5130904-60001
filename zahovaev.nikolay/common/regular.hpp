@@ -6,8 +6,8 @@
 class Regular: public Shape
 {
 public:
-  Regular(Regular& rhs);
-  Regular(Regular&& rhs);
+  Regular(const Regular& rhs);
+  Regular(Regular&& rhs) noexcept;
   static Regular fabRegRadius(size_t cnt_angles, double radius, point_t center = {0, 0}, double phi = 0);
   static Regular fabRegApophema(size_t cnt_angles, double apophema, point_t center = {0, 0}, double phi = 0);
   static Regular fabRegLen(size_t cnt_angles, double len, point_t center = {0, 0}, double phi = 0);
@@ -16,9 +16,8 @@ public:
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t new_center) override;
-  void moveFor(double x, double y) override;
+  void move(double x, double y) override;
   void scale(double k) override;
-  point_t getCenter() const override;
 private:
   Regular(size_t cnt_angles, double area, point_t center, double phi);
   static double regularArea(size_t cnt_angles, double apophema);
