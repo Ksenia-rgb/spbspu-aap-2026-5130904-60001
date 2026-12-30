@@ -1,5 +1,7 @@
 #ifndef COMP_SHAPE_HPP_FILE
 #define COMP_SHAPE_HPP_FILE
+#include "../common/shape.hpp"
+#include <cstddef>
 
 class CompShape
 {
@@ -14,7 +16,7 @@ public:
   void append(const Shape* fig);
   void preappend(const Shape* fig);
 
-  void add(const Shape* fig size_t id);
+  void add(const Shape* fig, size_t id);
 
   const Shape*& first();
   const Shape* const& first() const;
@@ -49,6 +51,6 @@ private:
   const Shape** figurs_;
   size_t size_;
   size_t capacity_;
-}
+};
 
 #endif
