@@ -57,12 +57,12 @@ namespace zahovaev {
     }
   }
 
-  void readWords(std::istream& in, Words& first_words, bool (*isProbel)(char))
+  void readWords(std::istream& in, Words& first_words, bool (*is_probel)(char))
   {
-    char el;
+    char el = '0';
     Word buf;
     while (in >> std::noskipws >> el && el != '\n') {
-      if (isProbel(el)) {
+      if (is_probel(el)) {
         first_words.add(buf);
         buf = Word();
         continue;
@@ -84,7 +84,7 @@ int main()
 {
   try {
     zahovaev::Words first_words;
-    const char* argument = "abvgd ef123";
+    const char* const argument = "abvgd ef123";
     const zahovaev::Word second_words(argument, 11);
 
     zahovaev::readWords(std::cin, first_words, zahovaev::isProbel);

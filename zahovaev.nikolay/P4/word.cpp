@@ -5,13 +5,14 @@
 namespace zahovaev {
   size_t newNonLinearSize(size_t size)
   {
-    size_t max_size_t = std::numeric_limits< size_t >::max();
+    const size_t max_size_t = std::numeric_limits< size_t >::max();
+    const size_t four = 4, five = 5;
     if (size < max_size_t / 2) {
       return size * 2;
     } else if (size / 2 < max_size_t / 3) {
       return size * 3 / 2;
-    } else if (size / 4 < max_size_t / 5) {
-      return size * 5 / 4;
+    } else if (size / four < max_size_t / five) {
+      return size * five / four;
     } else if (size < max_size_t) {
       return size + 1;
     } else if (!size) {
@@ -87,16 +88,15 @@ namespace zahovaev {
     delete[] the_word_;
   }
 
-  Word Word::expand()
+  Word Word::expand() const
   {
     try {
       Word res(newNonLinearSize(size_), '0');
       for (size_t i = 0; i < con_el_; i++) {
         res.the_word_[i] = the_word_[i];
       }
-      std::swap(the_word_, res.the_word_);
-      std::swap(size_, res.size_);
-      return *this;
+      res.con_el_ = con_el_;
+      return res;
     } catch (...) {
       throw std::logic_error("Word::expand(): Overflow");
     }

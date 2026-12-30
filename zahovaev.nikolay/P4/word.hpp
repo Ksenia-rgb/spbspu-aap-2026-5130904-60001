@@ -14,7 +14,7 @@ namespace zahovaev {
     Word& operator=(Word&& rhs) noexcept;
     Word& operator=(const Word& rhs);
 
-    Word expand();
+    Word expand() const;
     void add(char el);
     void add(char el, size_t i);
     void rem() noexcept;
