@@ -1,4 +1,6 @@
 #include "words.hpp"
+#include <iostream>
+#include <limits>
 
 namespace zahovaev {
   void uniTwo(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
@@ -46,50 +48,86 @@ namespace zahovaev {
 
   void dgtSnd(const char* str1, const size_t size1, const char* str2, const size_t size2, char* buff) noexcept
   {
-    size_t count_digits = digitsFromWords(str2, size2, buff);
-    for (size_t i = count_digits + size1; i > size1; i--) {
-      buff[i - 1] = buff[count_digits + size1 - i];
+    const size_t count_digits = digitsFromWords(str2, size2, buff);
+    for (size_t i = size1 + count_digits - 1; i >= size1; i--) {
+      buff[i] = buff[i - size1];
     }
-    uniTwo(str1, size1, buff, count_digits, buff);
+    for (size_t i = 0; i < size1; i++) {
+      buff[i] = str1[i];
+    }
+  }
+
+  void readWords(std::istream& in, Words& first_words, bool (*is_probel)(char))
+  {
+    char el = '0';
+    Word buf;
+    while (in >> std::noskipws >> el && el != '\n') {
+      if (is_probel(el)) {
+        first_words.add(buf);
+        buf = Word();
+        continue;
+      }
+      buf.add(el);
+    }
+    if (in) {
+      first_words.add(buf);
+    }
+  }
+
+  bool isProbel(char k)
+  {
+    return k == ' ';
   }
 }
 
 int main()
 {
   try {
-    char el = '0';
     zahovaev::Words first_words;
-    const zahovaev::Words second_words("abvgd ef123", 11);
-    while (std::cin >> std::noskipws >> el && el != '\n') {
-      first_words.add(el);
-    }
+    const char* const argument = "abvgd ef123";
+    const zahovaev::Word second_words(argument, 11);
+
+    zahovaev::readWords(std::cin, first_words, zahovaev::isProbel);
+
     if (!std::cin) {
-      std::cerr << "What do you do with my stdin((";
-    }
-    if (first_words.getCon() > std::numeric_limits< size_t >::max() - second_words.getCon()) {
-      std::cerr << "Overflow\n";
+      std::cerr << "What do you do with my stdin((\n";
       return 1;
     }
-    zahovaev::Words third_words(first_words.getCon() + second_words.getCon(), '0');
-    zahovaev::uniTwo(
-        first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(), third_words.getStr());
-    for (size_t i = 0; i < third_words.getCon(); i++) {
-      std::cout << third_words.getChar(i);
+    for (size_t i = 0; i < first_words.getCon(); i++) {
+      if (first_words.getWords()[i].getCon() > std::numeric_limits< size_t >::max() - second_words.getCon()) {
+        std::cerr << "Overflow\n";
+        return 1;
+      }
     }
-    std::cout << "\n";
-    zahovaev::Words fourst_words(
-        first_words.getCon() + zahovaev::countDigits(second_words.getStr(), second_words.getCon()), '0');
-    zahovaev::dgtSnd(first_words.getStr(), first_words.getCon(), second_words.getStr(), second_words.getCon(),
-        fourst_words.getStr());
-    for (size_t i = 0; i < fourst_words.getCon(); i++) {
-      std::cout << fourst_words.getChar(i);
+
+    for (size_t i = 0; i < first_words.getCon(); i++) {
+      const zahovaev::Word third_words(first_words.getWords()[i].getCon() + second_words.getCon(), '0');
+      zahovaev::uniTwo(first_words.getWords()[i].getStr(), first_words.getWords()[i].getCon(), second_words.getStr(),
+          second_words.getCon(), third_words.getStr());
+
+      for (size_t j = 0; j < third_words.getCon(); j++) {
+        std::cout << third_words.getChar(j);
+      }
+      std::cout << "\n";
     }
-    std::cout << "\n";
+
+    for (size_t i = 0; i < first_words.getCon(); i++) {
+      const zahovaev::Word fourst_words(second_words.getCon()
+              + zahovaev::countDigits(first_words.getWords()[i].getStr(), first_words.getWords()[i].getCon()),
+          '0');
+      zahovaev::dgtSnd(second_words.getStr(), second_words.getCon(), first_words.getWords()[i].getStr(),
+          first_words.getWords()[i].getCon(), fourst_words.getStr());
+
+      for (size_t j = 0; j < fourst_words.getCon(); j++) {
+        std::cout << fourst_words.getChar(j);
+      }
+      std::cout << "\n";
+    }
   } catch (const std::bad_alloc& e) {
     std::cerr << "Bad allocation\n";
     return 1;
   } catch (const std::logic_error& e) {
-    std::cerr << "Overflow\n";
+    std::cerr << e.what() << "\n";
     return 1;
   }
 }
