@@ -12,7 +12,7 @@ namespace zahovaev {
       return nullptr;
     }
 
-    Word* ptr = static_cast< Word* >(std::malloc(n * sizeof(Word)));
+    Word* const ptr = static_cast< Word* >(std::malloc(n * sizeof(Word)));
     if (!ptr) {
       throw std::bad_alloc();
     }

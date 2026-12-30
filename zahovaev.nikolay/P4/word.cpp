@@ -11,7 +11,7 @@ namespace zahovaev {
       return nullptr;
     }
 
-    char* ptr = static_cast< char* >(std::malloc(n * sizeof(char)));
+    char* const ptr = static_cast< char* >(std::malloc(n * sizeof(char)));
     if (!ptr) {
       throw std::bad_alloc();
     }
