@@ -1,8 +1,23 @@
 #include "word.hpp"
 #include <stdexcept>
+#include <new>
+#include <cstdlib>
 #include <limits>
 
 namespace zahovaev {
+  char* allocateChar(size_t n)
+  {
+    if (!n) {
+      return nullptr;
+    }
+
+    char* ptr = static_cast< char* >(std::malloc(n * sizeof(char)));
+    if (!ptr) {
+      throw std::bad_alloc();
+    }
+    return ptr;
+  }
+
   size_t newNonLinearSize(size_t size)
   {
     const size_t max_size_t = std::numeric_limits< size_t >::max();
@@ -12,9 +27,9 @@ namespace zahovaev {
     } else if (size < max_size_t / 2) {
       return size * 2;
     } else if (size / 2 < max_size_t / 3) {
-      return size * 3 / 2;
+      return size / 2 * 3;
     } else if (size / four < max_size_t / five) {
-      return size * five / four;
+      return size / four * five;
     } else if (size < max_size_t) {
       return size + 1;
     }
@@ -30,7 +45,7 @@ namespace zahovaev {
   Word::Word(size_t size, char field):
     con_el_(size),
     size_(size),
-    the_word_(new char[size])
+    the_word_(allocateChar(size))
   {
     for (size_t i = 0; i < size; i++) {
       the_word_[i] = field;
@@ -40,7 +55,7 @@ namespace zahovaev {
   Word::Word(const Word& rhs):
     con_el_(rhs.con_el_),
     size_(rhs.size_),
-    the_word_(new char[rhs.size_])
+    the_word_(allocateChar(rhs.size_))
   {
     for (size_t i = 0; i < con_el_; i++) {
       the_word_[i] = rhs.the_word_[i];
@@ -60,7 +75,7 @@ namespace zahovaev {
   Word::Word(const char* begin, size_t size):
     con_el_(size),
     size_(size),
-    the_word_(new char[size])
+    the_word_(allocateChar(size))
   {
     size_t j = 0;
     for (const char* i = begin; i < begin + size; i++) {
@@ -87,7 +102,7 @@ namespace zahovaev {
 
   Word::~Word()
   {
-    delete[] the_word_;
+    std::free(the_word_);
   }
 
   Word Word::expand() const
@@ -99,7 +114,7 @@ namespace zahovaev {
       }
       res.con_el_ = con_el_;
       return res;
-    } catch (...) {
+    } catch (const std::logic_error& e) {
       throw std::logic_error("Word::expand(): Overflow");
     }
   }
@@ -111,7 +126,7 @@ namespace zahovaev {
 
   void Word::add(char el, size_t i)
   {
-    if (i && i > con_el_) {
+    if (i > con_el_) {
       throw std::logic_error("Word::add(char, size_t): i is too big");
     }
     Word res(*this);
