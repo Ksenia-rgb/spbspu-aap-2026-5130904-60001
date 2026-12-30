@@ -1,53 +1,21 @@
 #include <iostream>
-#include <algorithm>
 #include <cstdlib>
+#include <new>
 #include <stdexcept>
 
 #include "rectangle.hpp"
 #include "regular.hpp"
 #include "polygon.hpp"
+#include "shape-utils.hpp"
 
-namespace degtyarev
+namespace
 {
-  double getTotalArea(const Shape* const* arr, size_t size)
-  {
-    double sum = 0;
-    for (size_t i = 0; i < size; ++i)
-    {
-      sum += arr[i]->getArea();
-    }
-    return sum;
-  }
-
-  void printFrame(const rectangle_t& rect)
+  void printFrame(const degtyarev::rectangle_t& rect)
   {
     std::cout << rect.width << ' ' << rect.height << ' ' << rect.pos.x << ' ' << rect.pos.y;
   }
 
-  rectangle_t getOverallFrame(const Shape* const* arr, size_t size)
-  {
-    rectangle_t rec = arr[0]->getFrameRect();
-    double left = rec.pos.x - rec.width / 2;
-    double right = rec.pos.x + rec.width / 2;
-    double bottom = rec.pos.y - rec.height / 2;
-    double top = rec.pos.y + rec.height / 2;
-
-    for (size_t i = 1; i < size; ++i)
-    {
-      const rectangle_t temp = arr[i]->getFrameRect();
-
-      left = std::min(left, temp.pos.x - temp.width / 2);
-      right = std::max(right, temp.pos.x + temp.width / 2);
-      bottom = std::min(bottom, temp.pos.y - temp.height / 2);
-      top = std::max(top, temp.pos.y + temp.height / 2);
-    }
-    rec.height = top - bottom;
-    rec.width = right - left;
-    rec.pos = {left + rec.width / 2, bottom + rec.height / 2};
-    return rec;
-  }
-
-  void printShapes(const Shape* const* arr, size_t size)
+  void printShapes(const degtyarev::Shape* const* arr, size_t size)
   {
     for (size_t i = 0; i < size; ++i)
     {
@@ -56,50 +24,30 @@ namespace degtyarev
       std::cout << '\n';
     }
 
-    std::cout << getTotalArea(arr, size) << '\n';
-    printFrame(getOverallFrame(arr, size));
+    std::cout << degtyarev::getTotalArea(arr, size) << '\n';
+    printFrame(degtyarev::getOverallFrame(arr, size));
     std::cout << '\n';
-  }
-
-  void scaleFromPoint(Shape& shape, point_t point, double k)
-  {
-    if (k <= 0)
-    {
-      throw std::invalid_argument("k <= 0");
-    }
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(point);
-    const point_t after = shape.getFrameRect().pos;
-    const double dx = after.x - before.x;
-    const double dy = after.y - before.y;
-    shape.scale(k);
-    shape.move(-k * dx, -k * dy);
-  }
-
-  void scaleAll(Shape* const* arr, size_t size, point_t point, double k)
-  {
-    for (size_t i = 0; i < size; ++i)
-    {
-      scaleFromPoint(*arr[i], point, k);
-    }
   }
 }
 
 int main()
 {
   const size_t count = 4;
-  void* const memory = malloc(count * sizeof(degtyarev::Shape*));
-  if (memory == nullptr)
+  degtyarev::Shape** const shapes = static_cast< degtyarev::Shape** >(malloc(count * sizeof(degtyarev::Shape*)));
+  if (shapes == nullptr)
   {
     std::cerr << "bad alloc\n";
     return 1;
   }
-  degtyarev::Shape** const shapes = reinterpret_cast< degtyarev::Shape** >(memory);
+
   for (size_t i = 0; i < count; ++i)
   {
     shapes[i] = nullptr;
   }
 
+  void* memory[count] = {};
+  const size_t sizes[count] = {
+      sizeof(degtyarev::Rectangle), sizeof(degtyarev::Regular), sizeof(degtyarev::Polygon), sizeof(degtyarev::Polygon)};
   int code = 0;
   const size_t size = 3;
   const degtyarev::point_t points[size] = {{0.0, 0.0}, {6.0, 0.0}, {0.0, 3.0}};
@@ -107,12 +55,21 @@ int main()
   const degtyarev::point_t right_top = {5.0, 7.0};
   try
   {
-    shapes[0] = new degtyarev::Rectangle(left_bottom, right_top);
-    shapes[1] = new degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, 3);
-    degtyarev::Polygon* const polygon = new degtyarev::Polygon(points, size);
+    for (size_t i = 0; i < count; ++i)
+    {
+      memory[i] = malloc(sizes[i]);
+      if (memory[i] == nullptr)
+      {
+        throw std::bad_alloc();
+      }
+    }
+
+    shapes[0] = new (memory[0]) degtyarev::Rectangle(left_bottom, right_top);
+    shapes[1] = new (memory[1]) degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, 3);
+    degtyarev::Polygon* const polygon = new (memory[2]) degtyarev::Polygon(points, size);
     shapes[2] = polygon;
-    shapes[3] = new degtyarev::Polygon(*polygon);
-    degtyarev::printShapes(shapes, count);
+    shapes[3] = new (memory[3]) degtyarev::Polygon(*polygon);
+    printShapes(shapes, count);
     double x = 0.0;
     double y = 0.0;
     double k = 0.0;
@@ -122,7 +79,7 @@ int main()
       throw std::invalid_argument("bad value");
     }
     degtyarev::scaleAll(shapes, count, {x, y}, k);
-    degtyarev::printShapes(shapes, count);
+    printShapes(shapes, count);
   }
   catch (const std::exception& e)
   {
@@ -132,7 +89,11 @@ int main()
 
   for (size_t i = 0; i < count; ++i)
   {
-    delete shapes[i];
+    if (shapes[i] != nullptr)
+    {
+      shapes[i]->~Shape();
+    }
+    free(memory[i]);
   }
   free(shapes);
   return code;

@@ -16,7 +16,7 @@ namespace degtyarev
     {
       throw std::invalid_argument("count < 3");
     }
-    points_ = reinterpret_cast< point_t* >(malloc(count_ * sizeof(point_t)));
+    points_ = static_cast< point_t* >(malloc(count_ * sizeof(point_t)));
     if (points_ == nullptr)
     {
       throw std::bad_alloc();
@@ -32,7 +32,7 @@ namespace degtyarev
     }
   }
 
-  double Polygon::getArea() const
+  double Polygon::getArea() const noexcept
   {
     double sum = 0.0;
     for (size_t i = 0; i < count_; ++i)
@@ -47,7 +47,7 @@ namespace degtyarev
     points_(nullptr),
     count_(other.count_)
   {
-    points_ = reinterpret_cast< point_t* >(malloc(count_ * sizeof(point_t)));
+    points_ = static_cast< point_t* >(malloc(count_ * sizeof(point_t)));
     if (points_ == nullptr)
     {
       throw std::bad_alloc();
@@ -58,12 +58,12 @@ namespace degtyarev
     }
   }
 
-  Polygon::~Polygon()
+  Polygon::~Polygon() noexcept
   {
     free(points_);
   }
 
-  point_t Polygon::getCenter() const
+  point_t Polygon::getCenter() const noexcept
   {
     double twice_area = 0.0;
     double sum_x = 0.0;
@@ -80,7 +80,7 @@ namespace degtyarev
     return {sum_x / divider, sum_y / divider};
   }
 
-  rectangle_t Polygon::getFrameRect() const
+  rectangle_t Polygon::getFrameRect() const noexcept
   {
     double minx = points_[0].x;
     double maxx = points_[0].x;
@@ -101,7 +101,7 @@ namespace degtyarev
     return rec;
   }
 
-  void Polygon::move(double dx, double dy)
+  void Polygon::move(double dx, double dy) noexcept
   {
     for (size_t i = 0; i < count_; ++i)
     {
@@ -110,7 +110,7 @@ namespace degtyarev
     }
   }
 
-  void Polygon::move(point_t pos)
+  void Polygon::move(point_t pos) noexcept
   {
     const point_t center = getCenter();
     const double dx = pos.x - center.x;
