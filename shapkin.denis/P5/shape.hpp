@@ -4,8 +4,7 @@
 #include "base-types.hpp"
 
 namespace shapkin {
-  class Shape
-  {
+  class Shape {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const noexcept = 0;

@@ -4,8 +4,7 @@
 #include "shape.hpp"
 
 namespace shapkin {
-  class Rectangle: public Shape
-  {
+  class Rectangle: public Shape {
   public:
     Rectangle(double width, double height, const point_t & center);
     double getArea() const noexcept override;

@@ -44,14 +44,14 @@ namespace shapkin {
 
   void printShapes(const Shape * const * shapes, size_t count)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (size_t i = 0; i < count; ++i) {
       const double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
       std::cout << "Shape " << i + 1 << ": area = " << area << ", frame: ";
       printFrame(shapes[i]->getFrameRect());
     }
-    std::cout << "Total area = " << totalArea << '\n';
+    std::cout << "Total area = " << total_area << '\n';
     std::cout << "Common frame: ";
     printFrame(getCommonFrame(shapes, count));
   }
@@ -75,10 +75,9 @@ int main()
   const shapkin::point_t rectangleCenter{1.0, 2};
   const shapkin::point_t ellipseCenter{10.0, 5.0};
 
-  shapkin::Shape * const shapes[] = {
-    new (rectangleMemory) shapkin::Rectangle(width, height, rectangleCenter),
-    new (ellipseMemory) shapkin::Ellipse(ellipseCenter, radiusX, radiusY)
-  };
+  shapkin::Shape * const rectangle = new (rectangleMemory) shapkin::Rectangle(width, height, rectangleCenter);
+  shapkin::Shape * const ellipse = new (ellipseMemory) shapkin::Ellipse(ellipseCenter, radiusX, radiusY);
+  shapkin::Shape * const shapes[] = {rectangle, ellipse};
   const size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
   shapkin::point_t point{0.0, 0.0};

@@ -4,10 +4,9 @@
 #include "shape.hpp"
 
 namespace shapkin {
-  class Ellipse: public Shape
-  {
+  class Ellipse: public Shape {
   public:
-    Ellipse(const point_t & center, double radiusX, double radiusY);
+    Ellipse(const point_t & center, double radius_x, double radius_y);
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     void move(const point_t & point) noexcept override;
@@ -16,8 +15,8 @@ namespace shapkin {
 
   private:
     point_t center_;
-    double radiusX_;
-    double radiusY_;
+    double radius_x_;
+    double radius_y_;
   };
 }
 

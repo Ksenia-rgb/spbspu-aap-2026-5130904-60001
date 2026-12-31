@@ -2,12 +2,12 @@
 #include <cmath>
 #include <stdexcept>
 
-shapkin::Ellipse::Ellipse(const point_t & center, double radiusX, double radiusY):
+shapkin::Ellipse::Ellipse(const point_t & center, double radius_x, double radius_y):
   center_(center),
-  radiusX_(radiusX),
-  radiusY_(radiusY)
+  radius_x_(radius_x),
+  radius_y_(radius_y)
 {
-  if (radiusX <= 0.0 || radiusY <= 0.0) {
+  if (radius_x <= 0.0 || radius_y <= 0.0) {
     throw std::invalid_argument("Ellipse radii must be positive");
   }
 }
@@ -15,12 +15,12 @@ shapkin::Ellipse::Ellipse(const point_t & center, double radiusX, double radiusY
 double shapkin::Ellipse::getArea() const noexcept
 {
   const double pi = std::acos(-1.0);
-  return pi * radiusX_ * radiusY_;
+  return pi * radius_x_ * radius_y_;
 }
 
 shapkin::rectangle_t shapkin::Ellipse::getFrameRect() const noexcept
 {
-  return {2 * radiusX_, 2 * radiusY_, center_};
+  return {2 * radius_x_, 2 * radius_y_, center_};
 }
 
 void shapkin::Ellipse::move(const point_t & point) noexcept
@@ -36,6 +36,6 @@ void shapkin::Ellipse::move(double dx, double dy) noexcept
 
 void shapkin::Ellipse::scale(double factor) noexcept
 {
-  radiusX_ *= factor;
-  radiusY_ *= factor;
+  radius_x_ *= factor;
+  radius_y_ *= factor;
 }
