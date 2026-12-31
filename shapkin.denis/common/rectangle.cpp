@@ -1,4 +1,6 @@
 #include "rectangle.hpp"
+#include <cstdlib>
+#include <new>
 #include <stdexcept>
 
 shapkin::Rectangle::Rectangle(double width, double height, const point_t & center):
@@ -9,6 +11,15 @@ shapkin::Rectangle::Rectangle(double width, double height, const point_t & cente
   if (width <= 0.0 || height <= 0.0) {
     throw std::invalid_argument("Rectangle sides must be positive");
   }
+}
+
+shapkin::Shape * shapkin::Rectangle::clone() const
+{
+  void * const memory = std::malloc(sizeof(Rectangle));
+  if (memory == nullptr) {
+    throw std::bad_alloc();
+  }
+  return new (memory) Rectangle(*this);
 }
 
 double shapkin::Rectangle::getArea() const noexcept

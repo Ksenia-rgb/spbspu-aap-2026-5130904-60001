@@ -1,5 +1,7 @@
 #include "ellipse.hpp"
 #include <cmath>
+#include <cstdlib>
+#include <new>
 #include <stdexcept>
 
 shapkin::Ellipse::Ellipse(const point_t & center, double radius_x, double radius_y):
@@ -10,6 +12,15 @@ shapkin::Ellipse::Ellipse(const point_t & center, double radius_x, double radius
   if (radius_x <= 0.0 || radius_y <= 0.0) {
     throw std::invalid_argument("Ellipse radii must be positive");
   }
+}
+
+shapkin::Shape * shapkin::Ellipse::clone() const
+{
+  void * const memory = std::malloc(sizeof(Ellipse));
+  if (memory == nullptr) {
+    throw std::bad_alloc();
+  }
+  return new (memory) Ellipse(*this);
 }
 
 double shapkin::Ellipse::getArea() const noexcept

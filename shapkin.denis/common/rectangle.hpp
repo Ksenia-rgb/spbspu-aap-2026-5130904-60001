@@ -1,12 +1,13 @@
-#ifndef ELLIPSE_HPP
-#define ELLIPSE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace shapkin {
-  class Ellipse: public Shape {
+  class Rectangle: public Shape {
   public:
-    Ellipse(const point_t & center, double radius_x, double radius_y);
+    Rectangle(double width, double height, const point_t & center);
+    Shape * clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     void move(const point_t & point) noexcept override;
@@ -14,9 +15,9 @@ namespace shapkin {
     void scale(double factor) noexcept override;
 
   private:
+    double width_;
+    double height_;
     point_t center_;
-    double radius_x_;
-    double radius_y_;
   };
 }
 
