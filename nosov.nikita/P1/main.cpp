@@ -1,52 +1,25 @@
-#include <cstddef>
 #include <iostream>
-#include <limits>
+#include <cstddef>
+#include <exception>
+#include "seq-property.hpp"
+#include "pth-trp.hpp"
+#include "div-rem.hpp"
 
 int main()
 {
   constexpr int invalid_input_code = 1;
   constexpr int internal_error_code = 2;
-  constexpr int max_int = std::numeric_limits< int >::max();
 
-  int st = 0;
-  int nd = 0;
+  nosov::PthTrp triples;
+  nosov::DivRem divisible;
+  nosov::ISeqProperty& pth = triples;
+  nosov::ISeqProperty& div = divisible;
+
   int rd = 0;
-
-  size_t length = 0;
-  size_t triples_count = 0;
-  size_t divisible_count = 0;
-
   while ((std::cin >> rd) && (rd != 0))
   {
-    if (length >= 1)
-    {
-      if ((nd == -1) || ((rd % nd) == 0))
-      {
-        ++divisible_count;
-      }
-    }
-
-    if ((st > 0) && (nd > 0) && (rd > 0))
-    {
-      if ((st > max_int / st) || (nd > max_int / nd) || (rd > max_int / rd))
-      {
-        std::cerr << "Error: overflow in pth-trp\n";
-        return internal_error_code;
-      }
-      if ((st * st) > (max_int - (nd * nd)))
-      {
-        std::cerr << "Error: overflow in pth-trp\n";
-        return internal_error_code;
-      }
-      if (((st * st) + (nd * nd)) == (rd * rd))
-      {
-        ++triples_count;
-      }
-    }
-
-    st = nd;
-    nd = rd;
-    ++length;
+    pth(rd);
+    div(rd);
   }
 
   if (std::cin.fail())
@@ -55,14 +28,28 @@ int main()
     return invalid_input_code;
   }
 
-  std::cout << "pth-trp = " << triples_count << '\n';
-
-  if (length < 2)
+  int result = 0;
+  try
   {
-    std::cerr << "Sequence too short to compute div-rem\n";
-    return internal_error_code;
+    const std::size_t triples_count = pth();
+    std::cout << "pth-trp = " << triples_count << '\n';
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << e.what() << '\n';
+    result = internal_error_code;
   }
 
-  std::cout << "div-rem = " << divisible_count << '\n';
-  return 0;
+  try
+  {
+    const std::size_t divisible_count = div();
+    std::cout << "div-rem = " << divisible_count << '\n';
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << e.what() << '\n';
+    result = internal_error_code;
+  }
+
+  return result;
 }
