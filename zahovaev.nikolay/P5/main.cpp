@@ -4,8 +4,7 @@
 #include "base-types.hpp"
 #include <iostream>
 
-namespace zahovaev
-{
+namespace zahovaev {
   void scaleFrom(Shape* a, double k, point_t center)
   {
     if (k <= 0) {
