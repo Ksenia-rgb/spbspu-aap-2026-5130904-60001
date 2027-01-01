@@ -14,22 +14,22 @@ namespace zahovaev {
     CompShape& operator=(CompShape&& rhs) noexcept;
     ~CompShape() noexcept;
     
-    void append(const Shape* fig);
-    void preappend(const Shape* fig);
+    void append(Shape* fig);
+    void preappend(Shape* fig);
 
-    void add(const Shape* fig, size_t id);
+    void add(Shape* fig, size_t id);
 
-    const Shape*& first();
-    const Shape* const& first() const;
+    Shape*& first();
+    Shape* const& first() const;
 
-    const Shape*& last();
-    const Shape* const& last() const;
+    Shape*& last();
+    Shape* const& last() const;
     
-    const Shape*& at(size_t id);
-    const Shape* const& at(size_t id) const;
+    Shape*& at(size_t id);
+    Shape* const& at(size_t id) const;
 
-    const Shape*& get(size_t id) noexcept;
-    const Shape*const& get(size_t id) const noexcept;
+    Shape*& get(size_t id) noexcept;
+    Shape*const& get(size_t id) const noexcept;
 
     void remove(size_t id) noexcept;
     void removeSafety(size_t id);
@@ -48,8 +48,10 @@ namespace zahovaev {
     
     void reserve(size_t new_cap);
     void shrink();
+
+    size_t getSize() const;
   private:
-    const Shape** figurs_;
+    Shape** figurs_;
     size_t size_;
     size_t capacity_;
   };

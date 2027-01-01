@@ -1,6 +1,7 @@
 #include "comp-shape.hpp"
 #include <limits>
 #include <stdexcept>
+#include <utility>
 
 namespace zahovaev {
   CompShape::CompShape():
@@ -11,7 +12,7 @@ namespace zahovaev {
 
 
   CompShape::CompShape(const CompShape& rhs):
-    figurs_(new const Shape*[rhs.capacity_]),
+    figurs_(new Shape*[rhs.capacity_]),
     size_(0),
     capacity_(rhs.capacity_)
   {
@@ -50,17 +51,17 @@ namespace zahovaev {
     this->clear();
   }
 
-  void CompShape::append(const Shape* fig)
+  void CompShape::append(Shape* fig)
   {
     this->add(fig, size_);
   }
 
-  void CompShape::preappend(const Shape* fig)
+  void CompShape::preappend(Shape* fig)
   {
     this->add(fig, 0);
   }
 
-  void CompShape::add(const Shape* fig, size_t id)
+  void CompShape::add(Shape* fig, size_t id)
   {
     if (id > size_) {
       throw std::logic_error("CompShape::add(const Shape*, size_t): id too big");
@@ -79,27 +80,27 @@ namespace zahovaev {
     size_++;
   }
 
-  const Shape*& CompShape::first()
+  Shape*& CompShape::first()
   {
     return this->at(0);
   }
 
-  const Shape* const& CompShape::first() const
+  Shape* const& CompShape::first() const
   {
     return this->at(0);
   }
 
-  const Shape*& CompShape::last()
+  Shape*& CompShape::last()
   {
     return this->at(size_ - 1);
   }
 
-  const Shape* const& CompShape::last() const
+  Shape* const& CompShape::last() const
   {
     return this->at(size_-1);
   }
 
-  const Shape*& CompShape::at(size_t id)
+  Shape*& CompShape::at(size_t id)
   {
     if (id >= size_) {
       throw std::logic_error("CompShape::at: id is too big");
@@ -107,7 +108,7 @@ namespace zahovaev {
     return figurs_[id];
   }
 
-  const Shape* const& CompShape::at(size_t id) const
+  Shape* const& CompShape::at(size_t id) const
   {
     if (id >= size_) {
       throw std::logic_error("CompShape::at: id is too big");
@@ -116,12 +117,12 @@ namespace zahovaev {
   }
 
 
-  const Shape*& CompShape::get(size_t id) noexcept
+  Shape*& CompShape::get(size_t id) noexcept
   {
     return figurs_[id];
   }
 
-  const Shape* const& CompShape::get(size_t id) const noexcept
+  Shape* const& CompShape::get(size_t id) const noexcept
   {
     return figurs_[id];
   }
@@ -188,7 +189,7 @@ namespace zahovaev {
     if (new_cap < size_) {
       throw std::logic_error("CompShape::reserve: new_cap is too small");
     }
-    const Shape** new_figurs_ = new const Shape*[new_cap];
+    Shape** new_figurs_ = new Shape*[new_cap];
     for (size_t i = 0; i < size_; i++) {
       new_figurs_[i] = figurs_[i];
     }
@@ -200,5 +201,10 @@ namespace zahovaev {
   void CompShape::shrink()
   {
     reserve(size_);
+  }
+
+  size_t CompShape::getSize() const
+  {
+    return size_;
   }
 }
