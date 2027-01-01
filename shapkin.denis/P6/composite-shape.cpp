@@ -7,25 +7,25 @@
 
 namespace shapkin {
   namespace {
-    void destroyShape(Shape * shape) noexcept
+    void destroyShape(Shape *shape) noexcept
     {
-      void * const memory = dynamic_cast<void *>(shape);
+      void *const memory = dynamic_cast< void * >(shape);
       shape->~Shape();
       std::free(memory);
     }
 
-    Shape ** allocateArray(size_t size)
+    Shape **allocateArray(size_t size)
     {
-      void * const memory = std::malloc(size * sizeof(Shape *));
+      void *const memory = std::malloc(size * sizeof(Shape *));
       if (memory == nullptr) {
         throw std::bad_alloc();
       }
-      return static_cast<Shape **>(memory);
+      return static_cast< Shape ** >(memory);
     }
   }
 }
 
-shapkin::CompositeShape::CompositeShape(const CompositeShape & other):
+shapkin::CompositeShape::CompositeShape(const CompositeShape &other):
   Shape()
 {
   try {
@@ -38,7 +38,7 @@ shapkin::CompositeShape::CompositeShape(const CompositeShape & other):
   }
 }
 
-shapkin::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
+shapkin::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
   Shape()
 {
   swap(other);
@@ -49,7 +49,7 @@ shapkin::CompositeShape::~CompositeShape()
   clear();
 }
 
-shapkin::CompositeShape & shapkin::CompositeShape::operator=(const CompositeShape & other)
+shapkin::CompositeShape &shapkin::CompositeShape::operator=(const CompositeShape &other)
 {
   if (this != &other) {
     CompositeShape copy(other);
@@ -58,7 +58,7 @@ shapkin::CompositeShape & shapkin::CompositeShape::operator=(const CompositeShap
   return *this;
 }
 
-shapkin::CompositeShape & shapkin::CompositeShape::operator=(CompositeShape && other) noexcept
+shapkin::CompositeShape &shapkin::CompositeShape::operator=(CompositeShape &&other) noexcept
 {
   if (this != &other) {
     clear();
@@ -67,9 +67,9 @@ shapkin::CompositeShape & shapkin::CompositeShape::operator=(CompositeShape && o
   return *this;
 }
 
-shapkin::Shape * shapkin::CompositeShape::clone() const
+shapkin::Shape *shapkin::CompositeShape::clone() const
 {
-  void * const memory = std::malloc(sizeof(CompositeShape));
+  void *const memory = std::malloc(sizeof(CompositeShape));
   if (memory == nullptr) {
     throw std::bad_alloc();
   }
@@ -95,7 +95,7 @@ shapkin::rectangle_t shapkin::CompositeShape::getFrameRect() const noexcept
   return getCommonFrame(shapes_, size_);
 }
 
-void shapkin::CompositeShape::move(const point_t & point) noexcept
+void shapkin::CompositeShape::move(const point_t &point) noexcept
 {
   const point_t center = getFrameRect().pos;
   move(point.x - center.x, point.y - center.y);
@@ -116,24 +116,24 @@ void shapkin::CompositeShape::scale(double factor) noexcept
   }
 }
 
-void shapkin::CompositeShape::preappend(const Shape & shape)
+void shapkin::CompositeShape::preappend(const Shape &shape)
 {
   add(0, shape);
 }
 
-void shapkin::CompositeShape::append(const Shape & shape)
+void shapkin::CompositeShape::append(const Shape &shape)
 {
   add(size_, shape);
 }
 
-void shapkin::CompositeShape::add(size_t index, const Shape & shape)
+void shapkin::CompositeShape::add(size_t index, const Shape &shape)
 {
   if (index > size_) {
     throw std::out_of_range("Invalid index");
   }
 
-  Shape * const copy = shape.clone();
-  Shape ** shapes = nullptr;
+  Shape *const copy = shape.clone();
+  Shape **shapes = nullptr;
   try {
     shapes = allocateArray(size_ + 1);
   } catch (...) {
@@ -149,32 +149,32 @@ void shapkin::CompositeShape::add(size_t index, const Shape & shape)
     shapes[i + 1] = shapes_[i];
   }
 
-  std::free(static_cast<void *>(shapes_));
+  std::free(static_cast< void * >(shapes_));
   shapes_ = shapes;
   ++size_;
 }
 
-shapkin::Shape & shapkin::CompositeShape::first() noexcept
+shapkin::Shape &shapkin::CompositeShape::first() noexcept
 {
   return *shapes_[0];
 }
 
-const shapkin::Shape & shapkin::CompositeShape::first() const noexcept
+const shapkin::Shape &shapkin::CompositeShape::first() const noexcept
 {
   return *shapes_[0];
 }
 
-shapkin::Shape & shapkin::CompositeShape::last() noexcept
+shapkin::Shape &shapkin::CompositeShape::last() noexcept
 {
   return *shapes_[size_ - 1];
 }
 
-const shapkin::Shape & shapkin::CompositeShape::last() const noexcept
+const shapkin::Shape &shapkin::CompositeShape::last() const noexcept
 {
   return *shapes_[size_ - 1];
 }
 
-shapkin::Shape & shapkin::CompositeShape::at(size_t index)
+shapkin::Shape &shapkin::CompositeShape::at(size_t index)
 {
   if (index >= size_) {
     throw std::out_of_range("Invalid index");
@@ -182,7 +182,7 @@ shapkin::Shape & shapkin::CompositeShape::at(size_t index)
   return *shapes_[index];
 }
 
-const shapkin::Shape & shapkin::CompositeShape::at(size_t index) const
+const shapkin::Shape &shapkin::CompositeShape::at(size_t index) const
 {
   if (index >= size_) {
     throw std::out_of_range("Invalid index");
@@ -190,12 +190,12 @@ const shapkin::Shape & shapkin::CompositeShape::at(size_t index) const
   return *shapes_[index];
 }
 
-shapkin::Shape & shapkin::CompositeShape::get(size_t index) noexcept
+shapkin::Shape &shapkin::CompositeShape::get(size_t index) noexcept
 {
   return *shapes_[index];
 }
 
-const shapkin::Shape & shapkin::CompositeShape::get(size_t index) const noexcept
+const shapkin::Shape &shapkin::CompositeShape::get(size_t index) const noexcept
 {
   return *shapes_[index];
 }
@@ -228,7 +228,7 @@ void shapkin::CompositeShape::clear() noexcept
   for (size_t i = 0; i < size_; ++i) {
     destroyShape(shapes_[i]);
   }
-  std::free(static_cast<void *>(shapes_));
+  std::free(static_cast< void * >(shapes_));
   shapes_ = nullptr;
   size_ = 0;
 }
@@ -252,7 +252,7 @@ void shapkin::CompositeShape::erase(size_t index) noexcept
   --size_;
 }
 
-void shapkin::CompositeShape::swap(CompositeShape & other) noexcept
+void shapkin::CompositeShape::swap(CompositeShape &other) noexcept
 {
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);
