@@ -4,8 +4,7 @@
 #include <cstddef>
 
 namespace zahovaev {
-  class CompShape
-  {
+  class CompShape {
   public:
     CompShape();
     CompShape(const CompShape& rhs);
@@ -13,7 +12,7 @@ namespace zahovaev {
     CompShape& operator=(const CompShape& rhs);
     CompShape& operator=(CompShape&& rhs) noexcept;
     ~CompShape() noexcept;
-    
+
     void append(Shape* fig);
     void preappend(Shape* fig);
 
@@ -24,12 +23,12 @@ namespace zahovaev {
 
     Shape*& last();
     Shape* const& last() const;
-    
+
     Shape*& at(size_t id);
     Shape* const& at(size_t id) const;
 
     Shape*& get(size_t id) noexcept;
-    Shape*const& get(size_t id) const noexcept;
+    Shape* const& get(size_t id) const noexcept;
 
     void remove(size_t id) noexcept;
     void removeSafety(size_t id);
@@ -41,11 +40,11 @@ namespace zahovaev {
     void dropLastSafety();
 
     void clear() noexcept;
-    
+
     size_t size() const noexcept;
     size_t capacity() const noexcept;
     bool empty() const noexcept;
-    
+
     void reserve(size_t new_cap);
     void shrink();
 

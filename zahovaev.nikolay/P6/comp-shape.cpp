@@ -10,14 +10,13 @@ namespace zahovaev {
     capacity_(0)
   {}
 
-
   CompShape::CompShape(const CompShape& rhs):
     figurs_(new Shape*[rhs.capacity_]),
     size_(0),
     capacity_(rhs.capacity_)
   {
     try {
-      for (; size_ < rhs.size_;size_++) {
+      for (; size_ < rhs.size_; size_++) {
         figurs_[size_] = rhs.figurs_[size_]->clone();
       }
     } catch (...) {
@@ -67,14 +66,14 @@ namespace zahovaev {
       throw std::logic_error("CompShape::add(const Shape*, size_t): id too big");
     }
     if (size_ == capacity_) {
-      if (capacity_ > std::numeric_limits<size_t>::max() / 2) {
+      if (capacity_ > std::numeric_limits< size_t >::max() / 2) {
         throw std::logic_error("CompShape::add(const Shape*, size_t): Overflow");
       }
-      this->reserve(capacity_*2 + !capacity_);
+      this->reserve(capacity_ * 2 + !capacity_);
     }
 
     for (size_t i = size_; i > id; i--) {
-      figurs_[i] = figurs_[i-1];
+      figurs_[i] = figurs_[i - 1];
     }
     figurs_[id] = fig;
     size_++;
@@ -97,7 +96,7 @@ namespace zahovaev {
 
   Shape* const& CompShape::last() const
   {
-    return this->at(size_-1);
+    return this->at(size_ - 1);
   }
 
   Shape*& CompShape::at(size_t id)
@@ -116,7 +115,6 @@ namespace zahovaev {
     return figurs_[id];
   }
 
-
   Shape*& CompShape::get(size_t id) noexcept
   {
     return figurs_[id];
@@ -130,8 +128,8 @@ namespace zahovaev {
   void CompShape::remove(size_t id) noexcept
   {
     delete figurs_[id];
-    for (size_t i = id; i < size_-1; i++) {
-      figurs_[i] = figurs_[i+1];
+    for (size_t i = id; i < size_ - 1; i++) {
+      figurs_[i] = figurs_[i + 1];
     }
     size_--;
   }
@@ -144,7 +142,6 @@ namespace zahovaev {
     this->remove(id);
   }
 
-
   void CompShape::dropFirst() noexcept
   {
     this->remove(0);
@@ -155,21 +152,20 @@ namespace zahovaev {
   }
   void CompShape::dropLast() noexcept
   {
-    this->remove(size_-1);
+    this->remove(size_ - 1);
   }
   void CompShape::dropLastSafety()
   {
-    this->removeSafety(size_-1);
+    this->removeSafety(size_ - 1);
   }
 
   void CompShape::clear() noexcept
   {
-    for(size_t i = 0; i < size_; i++) {
+    for (size_t i = 0; i < size_; i++) {
       delete figurs_[i];
     }
     delete[] figurs_;
   }
-
 
   size_t CompShape::size() const noexcept
   {

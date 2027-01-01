@@ -78,7 +78,7 @@ namespace zahovaev {
     area = regularArea(cnt_angles, apophema);
     return Regular(cnt_angles, area, center, phi);
   }
-  
+
   Regular* Regular::clone() const
   {
     return new Regular(*this);
