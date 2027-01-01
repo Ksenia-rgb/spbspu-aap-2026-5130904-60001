@@ -45,7 +45,7 @@ namespace zahovaev {
           << " " << rect.height << "\n";
       all_areas += loc_area;
     }
-    std::cout << all_areas << "\n\n";
+    std::cout << all_areas << "\n";
     return out;
   }
 
@@ -74,9 +74,7 @@ int main()
     figurs.append(zahovaev::Polygon(points, points_size).clone());
     figurs.append(zahovaev::Regular::fabRegRadius(cnt_angles, radius, center_reg, phi).clone());
     figurs.append(zahovaev::Rectangle(center_rect, width, height).clone());
-    for (size_t i = 0; i < 4; i++) {
-      zahovaev::checkStatus(std::cout, figurs);
-    }
+    zahovaev::checkStatus(std::cout, figurs) << "\n";
   } catch (...) {
     std::cerr << "S..sory i cant create figurs((((\n";
     return 1;
@@ -86,7 +84,6 @@ int main()
   zahovaev::point_t users_dot = {0, 0};
   std::cin >> users_dot >> k;
   if (!std::cin || !k) {
-    zahovaev::checkStatus(std::cout, figurs);
     std::cerr << "bad input\n";
     return 1;
   }
@@ -95,9 +92,12 @@ int main()
   try {
     for (size_t i = 0; i < figurs.getSize(); i++) {
       num_of_error = i;
+      zahovaev::checkStatus(std::cout, figurs) << "\n";
       zahovaev::scaleFrom(figurs.get(i), k, users_dot);
-      zahovaev::checkStatus(std::cout, figurs);
+      zahovaev::checkStatus(std::cout, figurs) << "\n";
     }
+    zahovaev::rectangle_t rect = zahovaev::getFrameRect(figurs);
+    std::cout << rect.pos.x << " " << rect.pos.y << " " << rect.width << " " << rect.height << "\n";
   } catch (...) {
     std::cerr << "Scale for figur " << num_of_error << " cant process\n";
     return 2;
