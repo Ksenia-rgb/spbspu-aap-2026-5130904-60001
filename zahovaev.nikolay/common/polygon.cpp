@@ -65,6 +65,26 @@ namespace zahovaev {
     }
   }
 
+  Polygon::Polygon(const Polygon& rhs):
+    center_(rhs.center_),
+    vertexes_(new point_t[rhs.size_]),
+    size_(rhs.size_),
+    x_max_(rhs.x_max_),
+    y_max_(rhs.y_max_),
+    x_min_(rhs.x_min_),
+    y_min_(rhs.y_min_),
+    area_(rhs.area_)
+  {
+    for (size_t i = 0; i < size_; i++) {
+      vertexes_[i] = rhs.vertexes_[i];
+    }
+  }
+
+  Polygon* Polygon::clone() const
+  {
+    return new Polygon(*this);
+  }
+
   Polygon::~Polygon()
   {
     delete[] vertexes_;

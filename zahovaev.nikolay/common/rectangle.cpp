@@ -1,4 +1,5 @@
 #include "rectangle.hpp"
+#include "base-types.hpp"
 #include <stdexcept>
 #include <limits>
 
@@ -10,6 +11,15 @@ namespace zahovaev {
       throw std::logic_error("Rectangle::Rectangle(): width and height must be greater then 0");
     }
     rectangle_ = {center, width, height};
+  }
+
+  Rectangle::Rectangle(const Rectangle& rhs):
+    rectangle_(rhs.rectangle_)
+  {}
+
+  Rectangle* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 
   double Rectangle::getArea() const

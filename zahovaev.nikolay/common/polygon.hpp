@@ -1,5 +1,5 @@
-#ifndef POLYGON_HPP_FILE
-#define POLYGON_HPP_FILE
+#ifndef POLYGON_HPP
+#define POLYGON_HPP
 #include "shape.hpp"
 #include <cstddef>
 
@@ -19,6 +19,9 @@ namespace zahovaev {
     void move(double x, double y) override;
     void scale(double k) override;
   private:
+    void checkOverflowInAreaCounter(size_t i2, size_t i1 = 0) const;
+    void isCanScale(double k, size_t i) const;
+
     double polygonArea() const;
     point_t polygonCenter() const;
     point_t center_;

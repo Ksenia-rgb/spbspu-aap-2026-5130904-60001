@@ -36,6 +36,16 @@ namespace zahovaev {
     y_min_ = center.y + R * std::sin(bottom_angle);
   }
 
+  Regular::Regular(const Regular& rhs):
+    center_(rhs.center_),
+    cnt_angles_(rhs.cnt_angles_),
+    x_max_(rhs.x_max_),
+    y_max_(rhs.y_max_),
+    x_min_(rhs.x_min_),
+    y_min_(rhs.y_min_),
+    area_(rhs.area_)
+  {}
+
   Regular::Regular(Regular&& rhs) noexcept
   {
     std::swap(center_, rhs.center_);
@@ -67,6 +77,11 @@ namespace zahovaev {
     const double apophema = len / std::tan(pi / cnt_angles) / 2;
     area = regularArea(cnt_angles, apophema);
     return Regular(cnt_angles, area, center, phi);
+  }
+  
+  Regular* Regular::clone() const
+  {
+    return new Regular(*this);
   }
 
   double Regular::regularArea(size_t cnt_angles, double apophema)

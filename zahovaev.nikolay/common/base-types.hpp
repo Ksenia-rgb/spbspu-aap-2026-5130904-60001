@@ -1,5 +1,5 @@
-#ifndef BASE_TYPES_HPP_FILE
-#define BASE_TYPES_HPP_FILE
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 #include <istream>
 
 namespace zahovaev {
