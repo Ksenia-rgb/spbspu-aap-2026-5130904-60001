@@ -4,7 +4,8 @@
 #include "base-types.hpp"
 #include <iostream>
 
-namespace zahovaev {
+namespace zahovaev
+{
   void scaleFrom(Shape* a, double k, point_t center)
   {
     if (k <= 0) {
@@ -80,9 +81,7 @@ int main()
     figurs[size_f++] = new zahovaev::Polygon(points, points_size);
     figurs[size_f++] = new zahovaev::Regular(zahovaev::Regular::fabRegRadius(cnt_angles, radius, center_reg, phi));
     figurs[size_f++] = new zahovaev::Rectangle(center_rect, width, height);
-    for (size_t i = 0; i < 4; i++) {
-      zahovaev::checkStatus(std::cout, figurs, size_f);
-    }
+    zahovaev::checkStatus(std::cout, figurs, size_f);
   } catch (...) {
     std::cerr << "S..sory i cant create figurs((((\n";
     zahovaev::clear(figurs, size_f);
@@ -93,7 +92,6 @@ int main()
   zahovaev::point_t users_dot = {0, 0};
   std::cin >> users_dot >> k;
   if (!std::cin || !k) {
-    zahovaev::checkStatus(std::cout, figurs, size_f);
     zahovaev::clear(figurs, size_f);
     std::cerr << "bad input\n";
     return 1;
