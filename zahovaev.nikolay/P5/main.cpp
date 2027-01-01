@@ -44,7 +44,7 @@ namespace zahovaev {
           << " " << rect.height << "\n";
       all_areas += loc_area;
     }
-    std::cout << all_areas << "\n\n";
+    std::cout << all_areas << "\n";
     return out;
   }
 
@@ -80,7 +80,7 @@ int main()
     figurs[size_f++] = new zahovaev::Polygon(points, points_size);
     figurs[size_f++] = new zahovaev::Regular(zahovaev::Regular::fabRegRadius(cnt_angles, radius, center_reg, phi));
     figurs[size_f++] = new zahovaev::Rectangle(center_rect, width, height);
-    zahovaev::checkStatus(std::cout, figurs, size_f);
+    zahovaev::checkStatus(std::cout, figurs, size_f) << "\n";
   } catch (...) {
     std::cerr << "S..sory i cant create figurs((((\n";
     zahovaev::clear(figurs, size_f);
@@ -100,8 +100,9 @@ int main()
   try {
     for (size_t i = 0; i < 4; i++) {
       num_of_error = i;
+      zahovaev::checkStatus(std::cout, figurs, size_f) << "\n";
       zahovaev::scaleFrom(figurs[i], k, users_dot);
-      zahovaev::checkStatus(std::cout, figurs, size_f);
+      zahovaev::checkStatus(std::cout, figurs, size_f) << "\n";
     }
     const zahovaev::rectangle_t rect = zahovaev::getFrameRect(figurs, size_f);
     std::cout << rect.pos.x << " " << rect.pos.y << " " << rect.width << " " << rect.height << "\n";
