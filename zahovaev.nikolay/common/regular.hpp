@@ -4,8 +4,7 @@
 #include <cstddef>
 
 namespace zahovaev {
-  class Regular: public Shape
-  {
+  class Regular: public Shape {
   public:
     Regular(const Regular& rhs);
     Regular(Regular&& rhs) noexcept;

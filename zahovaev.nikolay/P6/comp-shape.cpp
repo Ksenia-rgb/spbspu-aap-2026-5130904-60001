@@ -185,13 +185,13 @@ namespace zahovaev {
     if (new_cap < size_) {
       throw std::logic_error("CompShape::reserve: new_cap is too small");
     }
-    Shape** new_figurs_ = new Shape*[new_cap];
+    Shape** new_figurs = new Shape*[new_cap];
     for (size_t i = 0; i < size_; i++) {
-      new_figurs_[i] = figurs_[i];
+      new_figurs[i] = figurs_[i];
     }
-    std::swap(new_figurs_, figurs_);
+    std::swap(new_figurs, figurs_);
     capacity_ = new_cap;
-    delete[] new_figurs_;
+    delete[] new_figurs;
   }
 
   void CompShape::shrink()

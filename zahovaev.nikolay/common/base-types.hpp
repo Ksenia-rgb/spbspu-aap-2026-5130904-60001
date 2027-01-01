@@ -3,8 +3,7 @@
 #include <istream>
 
 namespace zahovaev {
-  struct point_t
-  {
+  struct point_t {
     double x, y;
     point_t operator+(const point_t& rhs) const;
     point_t operator-(const point_t& rhs) const;
@@ -15,8 +14,7 @@ namespace zahovaev {
 
   std::istream& operator>>(std::istream& in, point_t& rhs);
 
-  struct rectangle_t
-  {
+  struct rectangle_t {
     point_t pos;
     double width, height;
   };

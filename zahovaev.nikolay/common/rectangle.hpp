@@ -3,8 +3,7 @@
 #include "shape.hpp"
 
 namespace zahovaev {
-  class Rectangle: public Shape
-  {
+  class Rectangle: public Shape {
   public:
     Rectangle(point_t center, double width, double height);
     Rectangle(const Rectangle& rhs);
