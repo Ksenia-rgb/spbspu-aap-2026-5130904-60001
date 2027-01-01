@@ -70,7 +70,7 @@ namespace zahovaev {
       if (capacity_ > std::numeric_limits<size_t>::max() / 2) {
         throw std::logic_error("CompShape::add(const Shape*, size_t): Overflow");
       }
-      this->reserve(capacity_*2);
+      this->reserve(capacity_*2 + !capacity_);
     }
 
     for (size_t i = size_; i > id; i--) {

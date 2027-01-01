@@ -49,12 +49,6 @@ namespace zahovaev {
     return out;
   }
 
-  void clear(Shape** figurs, size_t size)
-  {
-    for (size_t i = 0; i < size; i++) {
-      delete figurs[i];
-    }
-  }
 }
 int main()
 {
