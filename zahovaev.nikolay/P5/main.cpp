@@ -106,8 +106,8 @@ int main()
       zahovaev::scaleFrom(figurs[i], k, users_dot);
       zahovaev::checkStatus(std::cout, figurs, size_f);
     }
-    zahovaev::rectangle_t rect = zahovaev::getFrameRect(figurs, size_f);
-    std::cout << rect.pos.x << " "  << rect.pos.y << " "  << rect.width << " " << rect.height << "\n";
+    const zahovaev::rectangle_t rect = zahovaev::getFrameRect(figurs, size_f);
+    std::cout << rect.pos.x << " " << rect.pos.y << " " << rect.width << " " << rect.height << "\n";
   } catch (...) {
     zahovaev::clear(figurs, size_f);
     std::cerr << "Scale for figur " << num_of_error << " cant process\n";
