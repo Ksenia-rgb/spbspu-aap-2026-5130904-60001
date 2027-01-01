@@ -16,5 +16,5 @@ namespace zahovaev {
   private:
     rectangle_t rectangle_;
   };
-  }
+}
 #endif

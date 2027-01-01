@@ -34,7 +34,7 @@ namespace zahovaev {
     return {{(x_max + x_min) / 2, (y_max + y_min) / 2}, x_max - x_min, (y_max - y_min)};
   }
 
-  std::ostream& checkStatus(std::ostream& out, Shape** figurs, size_t size = 4)
+  std::ostream& checkStatus(std::ostream& out, Shape** figurs, size_t size)
   {
     double all_areas = 0;
     for (size_t j = 0; j < size; j++) {
@@ -81,19 +81,20 @@ int main()
     figurs[size_f++] = new zahovaev::Regular(zahovaev::Regular::fabRegRadius(cnt_angles, radius, center_reg, phi));
     figurs[size_f++] = new zahovaev::Rectangle(center_rect, width, height);
     for (size_t i = 0; i < 4; i++) {
-      checkStatus(std::cout, figurs);
+      zahovaev::checkStatus(std::cout, figurs, size_f);
     }
   } catch (...) {
     std::cerr << "S..sory i cant create figurs((((\n";
-    clear(figurs, size_f);
+    zahovaev::clear(figurs, size_f);
+    return 1;
   }
 
   double k = 0;
   zahovaev::point_t users_dot = {0, 0};
   std::cin >> users_dot >> k;
   if (!std::cin || !k) {
-    checkStatus(std::cout, figurs);
-    clear(figurs, size_f);
+    zahovaev::checkStatus(std::cout, figurs, size_f);
+    zahovaev::clear(figurs, size_f);
     std::cerr << "bad input\n";
     return 1;
   }
@@ -102,14 +103,16 @@ int main()
   try {
     for (size_t i = 0; i < 4; i++) {
       num_of_error = i;
-      scaleFrom(figurs[i], k, users_dot);
-      checkStatus(std::cout, figurs);
+      zahovaev::scaleFrom(figurs[i], k, users_dot);
+      zahovaev::checkStatus(std::cout, figurs, size_f);
     }
+    zahovaev::rectangle_t rect = zahovaev::getFrameRect(figurs, size_f);
+    std::cout << rect.pos.x << " "  << rect.pos.y << " "  << rect.width << " " << rect.height << "\n";
   } catch (...) {
-    clear(figurs, size_f);
+    zahovaev::clear(figurs, size_f);
     std::cerr << "Scale for figur " << num_of_error << " cant process\n";
     return 2;
   }
-  clear(figurs, size_f);
+  zahovaev::clear(figurs, size_f);
 }
 
