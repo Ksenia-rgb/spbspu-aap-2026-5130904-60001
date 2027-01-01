@@ -1,174 +1,166 @@
 #include <cstddef>
-#include <cstdint>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <limits>
 
 namespace shapkin {
-
-long long countLocalMax(long long* a, long long rows, long long cols) {
-    long long count = 0;
-    for (long long i = 1; i < rows - 1; i++) {
-        for (long long j = 1; j < cols - 1; j++) {
-            bool isMax = true;
-            for (long long di = -1; di <= 1 && isMax; di++) {
-                for (long long dj = -1; dj <= 1; dj++) {
-                    if (di == 0 && dj == 0) {
-                        continue;
-                    }
-                    if (a[(i + di) * cols + (j + dj)] >= a[i * cols + j]) {
-                        isMax = false;
-                        break;
-                    }
-                }
+  size_t countLocalMax(const long long * a, size_t rows, size_t cols) noexcept
+  {
+    size_t count = 0;
+    for (size_t i = 1; i + 1 < rows; ++i) {
+      for (size_t j = 1; j + 1 < cols; ++j) {
+        const long long value = a[i * cols + j];
+        bool is_max = true;
+        for (size_t row = i - 1; row <= i + 1 && is_max; ++row) {
+          for (size_t col = j - 1; col <= j + 1 && is_max; ++col) {
+            if ((row != i || col != j) && a[row * cols + col] >= value) {
+              is_max = false;
             }
-            if (isMax) {
-                count++;
-            }
+          }
         }
+        if (is_max) {
+          ++count;
+        }
+      }
     }
     return count;
-}
+  }
 
-void spiral(long long* a, long long rows, long long cols) {
-    long long top = 0;
-    long long bottom = rows - 1;
-    long long left = 0;
-    long long right = cols - 1;
+  void spiral(long long * a, size_t rows, size_t cols) noexcept
+  {
+    if (rows == 0 || cols == 0) {
+      return;
+    }
+
+    size_t top = 0;
+    size_t bottom = rows;
+    size_t left = 0;
+    size_t right = cols;
     long long step = 1;
 
-    while (top <= bottom && left <= right) {
-        for (long long i = bottom; i >= top; i--) {
-            a[i * cols + left] -= step;
-            step++;
-        }
-        left++;
+    while (top < bottom && left < right) {
+      for (size_t i = bottom; i > top; --i) {
+        a[(i - 1) * cols + left] -= step++;
+      }
+      ++left;
 
-        for (long long j = left; j <= right; j++) {
-            a[top * cols + j] -= step;
-            step++;
-        }
-        top++;
+      for (size_t j = left; j < right; ++j) {
+        a[top * cols + j] -= step++;
+      }
+      ++top;
 
-        if (left <= right) {
-            for (long long i = top; i <= bottom; i++) {
-                a[i * cols + right] -= step;
-                step++;
-            }
-            right--;
+      if (left < right) {
+        for (size_t i = top; i < bottom; ++i) {
+          a[i * cols + right - 1] -= step++;
         }
+        --right;
+      }
 
-        if (top <= bottom) {
-            for (long long j = right; j >= left; j--) {
-                a[bottom * cols + j] -= step;
-                step++;
-            }
-            bottom--;
+      if (top < bottom) {
+        for (size_t j = right; j > left; --j) {
+          a[(bottom - 1) * cols + j - 1] -= step++;
         }
+        --bottom;
+      }
     }
-}
+  }
 
-bool readNumber(const char* s, long long& num) {
-    if (s[0] == '\0') {
-        return false;
+  std::istream & readArray(std::istream & in, long long * a, size_t size)
+  {
+    for (size_t i = 0; i < size && in; ++i) {
+      in >> a[i];
     }
-    num = 0;
-    for (int i = 0; s[i] != '\0'; i++) {
-        if (s[i] < '0' || s[i] > '9') {
-            return false;
-        }
-        long long digit = s[i] - '0';
-        if (num <= (std::numeric_limits<long long>::max() - digit) / 10) {
-            num = num * 10 + digit;
-        } else {
-            num = std::numeric_limits<long long>::max();
-        }
-    }
-    return true;
-}
+    return in;
+  }
 
-bool readArray(std::ifstream& in, long long* a, long long n) {
-    for (long long i = 0; i < n; i++) {
-        if (!(in >> a[i])) {
-            return false;
-        }
-    }
-    char c;
-    if (in >> c) {
-        return false;
-    }
-    return true;
-}
-
-void writeResult(std::ofstream& out, long long* a, long long rows, long long cols) {
-    out << countLocalMax(a, rows, cols) << '\n';
-
-    spiral(a, rows, cols);
+  std::ostream & writeMatrix(std::ostream & out, const long long * a, size_t rows, size_t cols)
+  {
     out << rows << ' ' << cols;
-    for (long long i = 0; i < rows * cols; i++) {
-        out << ' ' << a[i];
+    for (size_t i = 0; i < rows * cols; ++i) {
+      out << ' ' << a[i];
     }
-    out << '\n';
+    return out;
+  }
 }
 
-}
+int main(int argc, char * argv[])
+{
+  if (argc != 4) {
+    std::cerr << "Wrong number of arguments\n";
+    return 1;
+  }
 
-int main(int argc, char* argv[]) {
-    if (argc != 4) {
-        std::cerr << "Wrong number of arguments\n";
-        return 1;
-    }
+  char * end = nullptr;
+  const int base = 10;
+  const long long num = std::strtoll(argv[1], &end, base);
+  if (end == argv[1] || *end != '\0') {
+    std::cerr << "First parameter is not a number\n";
+    return 1;
+  }
+  if (num != 1 && num != 2) {
+    std::cerr << "First parameter is out of range\n";
+    return 1;
+  }
 
-    long long num;
-    if (!shapkin::readNumber(argv[1], num)) {
-        std::cerr << "First parameter is not a number\n";
-        return 1;
-    }
-    if (num != 1 && num != 2) {
-        std::cerr << "First parameter is out of range\n";
-        return 1;
-    }
+  std::ifstream in(argv[2]);
+  if (!in) {
+    std::cerr << "Cannot open input file\n";
+    return 2;
+  }
 
-    std::ifstream in(argv[2]);
-    if (!in) {
-        std::cerr << "Cannot open input file\n";
-        return 2;
-    }
+  long long input_rows = 0;
+  long long input_cols = 0;
+  if (!(in >> input_rows >> input_cols) || input_rows < 0 || input_cols < 0) {
+    std::cerr << "Input is not a two-dimensional array\n";
+    return 2;
+  }
 
-    long long rows, cols;
-    if (!(in >> rows >> cols) || rows < 0 || cols < 0) {
-        std::cerr << "Input is not a two-dimensional array\n";
-        return 2;
-    }
-    if (rows > 0 && cols > std::numeric_limits<long long>::max() / rows) {
-        std::cerr << "Matrix is too big\n";
-        return 2;
-    }
-    long long n = rows * cols;
+  const size_t rows = static_cast< size_t >(input_rows);
+  const size_t cols = static_cast< size_t >(input_cols);
+  const size_t max_dynamic_size = std::numeric_limits< size_t >::max() / sizeof(long long);
+  if (cols != 0 && rows > max_dynamic_size / cols) {
+    std::cerr << "Matrix is too big\n";
+    return 2;
+  }
+  const size_t size = rows * cols;
 
-    std::ofstream out(argv[3]);
-    if (!out) {
-        std::cerr << "Cannot open output file\n";
-        return 2;
-    }
+  const size_t max_fixed_size = 10000;
+  long long fixed_array[max_fixed_size] = {};
+  long long * dynamic_array = nullptr;
+  long long * a = fixed_array;
 
-    if (static_cast<unsigned long long>(n) > SIZE_MAX / sizeof(long long)) {
-        std::cerr << "Not enough memory\n";
-        return 2;
+  if (num == 1 && size > max_fixed_size) {
+    std::cerr << "Matrix is too big\n";
+    return 2;
+  }
+  if (num == 2 && size > 0) {
+    dynamic_array = static_cast< long long * >(std::malloc(size * sizeof(long long)));
+    if (dynamic_array == nullptr) {
+      std::cerr << "Not enough memory\n";
+      return 2;
     }
-    long long* a = static_cast<long long*>(std::malloc((n > 0 ? n : 1) * sizeof(long long)));
-    if (a == nullptr) {
-        std::cerr << "Not enough memory\n";
-        return 2;
-    }
-    if (!shapkin::readArray(in, a, n)) {
-        std::cerr << "Input is not a two-dimensional array\n";
-        std::free(a);
-        return 2;
-    }
-    shapkin::writeResult(out, a, rows, cols);
-    std::free(a);
+    a = dynamic_array;
+  }
 
-    return 0;
+  char extra = '\0';
+  if (!shapkin::readArray(in, a, size) || in >> extra) {
+    std::cerr << "Input is not a two-dimensional array\n";
+    std::free(dynamic_array);
+    return 2;
+  }
+
+  std::ofstream out(argv[3]);
+  if (!out) {
+    std::cerr << "Cannot open output file\n";
+    std::free(dynamic_array);
+    return 2;
+  }
+
+  out << shapkin::countLocalMax(a, rows, cols) << '\n';
+  shapkin::spiral(a, rows, cols);
+  shapkin::writeMatrix(out, a, rows, cols) << '\n';
+
+  std::free(dynamic_array);
+  return 0;
 }
