@@ -1,11 +1,11 @@
-#include "array.hpp"
-#include "variants.hpp"
-
-#include <limits>
 #include <cstddef>
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
+#include <limits>
+
+#include "array.hpp"
+#include "variants.hpp"
 
 namespace degtyarev
 {
