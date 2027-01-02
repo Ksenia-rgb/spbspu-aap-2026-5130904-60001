@@ -1,61 +1,49 @@
+#include <cstddef>
 #include <iostream>
+#include <stdexcept>
+#include "count-min.hpp"
+#include "find-sub-max.hpp"
+#include "i-seq-property.hpp"
+
 int main()
 {
-  constexpr long long INITIAL_MAX = -1000000000000;
-  constexpr long long INITIAL_MIN = 1000000000000;
-  constexpr long long MIN_LENGTH_FOR_SUB_MAX = 2;
-  constexpr int INVALID_INPUT_CODE = 1;
-  constexpr int SHORT_SEQUENCE_CODE = 2;
-  long long max = INITIAL_MAX;
-  long long sub_max = INITIAL_MAX;
-  long long ctn_min = 0;
-  long long min = INITIAL_MIN;
-  long long count = 0;
+  constexpr int invalid_input_code = 1;
+  constexpr int calculation_error_code = 2;
+  constexpr size_t count = 2;
 
-  while (true)
+  grebenshchikov::FindSubMax sub_max;
+  grebenshchikov::CountMin cnt_min;
+
+  grebenshchikov::ISeqProperty *const properties[count] = {&sub_max, &cnt_min};
+
+  long long value = 0;
+  while (std::cin >> value && value != 0)
   {
-    long long a = 0;
-    std::cin >> a;
-
-    if (std::cin.fail())
+    for (size_t i = 0; i < count; ++i)
     {
-      std::cerr << "Error: input is not a valid sequence of integers\n";
-      return INVALID_INPUT_CODE;
+      (*properties[i])(value);
     }
-    if (a == 0)
-    {
-      break;
-    }
-    if (a > max)
-    {
-      sub_max = max;
-      max = a;
-    }
-    else if (a >= sub_max && a < max)
-    {
-      sub_max = a;
-    }
-    if (a < min)
-    {
-      min = a;
-      ctn_min = 0;
-    }
-    if (a == min)
-    {
-      ++ctn_min;
-    }
-    ++count;
   }
+
+  if (std::cin.fail())
+  {
+    std::cerr << "Error: input is not a valid sequence of integers\n";
+    return invalid_input_code;
+  }
+
   int exit_code = 0;
-  if (count < MIN_LENGTH_FOR_SUB_MAX)
+
+  for (size_t i = 0; i < count; ++i)
   {
-    std::cerr << "Error: sequence too short for SUB-MAX\n";
-    exit_code = SHORT_SEQUENCE_CODE;
+    try
+    {
+      std::cout << (*properties[i])() << '\n';
+    }
+    catch (const std::logic_error &)
+    {
+      std::cerr << "Error: sequence too short for SUB-MAX\n";
+      exit_code = calculation_error_code;
+    }
   }
-  else
-  {
-    std::cout << sub_max << '\n';
-  }
-  std::cout << ctn_min << '\n';
   return exit_code;
 }
