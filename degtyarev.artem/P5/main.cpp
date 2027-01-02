@@ -1,38 +1,35 @@
-#include <iostream>
+#include <cstddef>
 #include <cstdlib>
+#include <exception>
+#include <iostream>
 #include <new>
 #include <stdexcept>
 
+#include "base-types.hpp"
+#include "polygon.hpp"
 #include "rectangle.hpp"
 #include "regular.hpp"
-#include "polygon.hpp"
 #include "shape-utils.hpp"
+#include "shape.hpp"
 
 namespace
 {
-  void printFrame(const degtyarev::rectangle_t& rect)
-  {
-    std::cout << rect.width << ' ' << rect.height << ' ' << rect.pos.x << ' ' << rect.pos.y;
-  }
-
-  void printShapes(const degtyarev::Shape* const* arr, size_t size)
+  std::ostream& printShapes(std::ostream& out, const degtyarev::Shape* const* arr, size_t size)
   {
     for (size_t i = 0; i < size; ++i)
     {
-      std::cout << arr[i]->getArea() << ' ';
-      printFrame(arr[i]->getFrameRect());
-      std::cout << '\n';
+      degtyarev::printShape(out, *arr[i]) << '\n';
     }
-
-    std::cout << degtyarev::getTotalArea(arr, size) << '\n';
-    printFrame(degtyarev::getOverallFrame(arr, size));
-    std::cout << '\n';
+    out << degtyarev::getTotalArea(arr, size) << '\n';
+    return degtyarev::printFrame(out, degtyarev::getOverallFrame(arr, size));
   }
 }
 
 int main()
 {
   const size_t count = 4;
+  const size_t polygon_index = 2;
+  const size_t copy_index = 3;
   degtyarev::Shape** const shapes = static_cast< degtyarev::Shape** >(malloc(count * sizeof(degtyarev::Shape*)));
   if (shapes == nullptr)
   {
@@ -65,11 +62,11 @@ int main()
     }
 
     shapes[0] = new (memory[0]) degtyarev::Rectangle(left_bottom, right_top);
-    shapes[1] = new (memory[1]) degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, 3);
-    degtyarev::Polygon* const polygon = new (memory[2]) degtyarev::Polygon(points, size);
-    shapes[2] = polygon;
-    shapes[3] = new (memory[3]) degtyarev::Polygon(*polygon);
-    printShapes(shapes, count);
+    shapes[1] = new (memory[1]) degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, size);
+    degtyarev::Polygon* const polygon = new (memory[polygon_index]) degtyarev::Polygon(points, size);
+    shapes[polygon_index] = polygon;
+    shapes[copy_index] = new (memory[copy_index]) degtyarev::Polygon(*polygon);
+    printShapes(std::cout, shapes, count) << '\n';
     double x = 0.0;
     double y = 0.0;
     double k = 0.0;
@@ -79,7 +76,7 @@ int main()
       throw std::invalid_argument("bad value");
     }
     degtyarev::scaleAll(shapes, count, {x, y}, k);
-    printShapes(shapes, count);
+    printShapes(std::cout, shapes, count) << '\n';
   }
   catch (const std::exception& e)
   {

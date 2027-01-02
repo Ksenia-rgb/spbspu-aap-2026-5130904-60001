@@ -2,46 +2,45 @@
 
 #include <stdexcept>
 
-namespace degtyarev
+#include "base-types.hpp"
+#include "shape-utils.hpp"
+
+degtyarev::Rectangle::Rectangle(point_t left_bottom, point_t right_top):
+  rect_(makeFrame(left_bottom, right_top))
 {
-  Rectangle::Rectangle(point_t left_bottom, point_t right_top):
-    rect_{right_top.x - left_bottom.x, right_top.y - left_bottom.y,
-        {(right_top.x + left_bottom.x) / 2, (right_top.y + left_bottom.y) / 2}}
+  if ((right_top.x <= left_bottom.x) || (right_top.y <= left_bottom.y))
   {
-    if ((right_top.x <= left_bottom.x) || (right_top.y <= left_bottom.y))
-    {
-      throw std::invalid_argument("invalid points: right_top <= left_bottom");
-    }
+    throw std::invalid_argument("invalid points: right_top <= left_bottom");
   }
+}
 
-  double Rectangle::getArea() const
-  {
-    return rect_.width * rect_.height;
-  }
+double degtyarev::Rectangle::getArea() const noexcept
+{
+  return rect_.width * rect_.height;
+}
 
-  rectangle_t Rectangle::getFrameRect() const
-  {
-    return rect_;
-  }
+degtyarev::rectangle_t degtyarev::Rectangle::getFrameRect() const noexcept
+{
+  return rect_;
+}
 
-  void Rectangle::move(point_t pos)
-  {
-    rect_.pos = pos;
-  }
+void degtyarev::Rectangle::move(point_t pos) noexcept
+{
+  rect_.pos = pos;
+}
 
-  void Rectangle::move(double dx, double dy)
-  {
-    rect_.pos.x += dx;
-    rect_.pos.y += dy;
-  }
+void degtyarev::Rectangle::move(double dx, double dy) noexcept
+{
+  rect_.pos.x += dx;
+  rect_.pos.y += dy;
+}
 
-  void Rectangle::scale(double k)
+void degtyarev::Rectangle::scale(double k)
+{
+  if (k <= 0)
   {
-    if (k <= 0)
-    {
-      throw std::invalid_argument("k <= 0");
-    }
-    rect_.height *= k;
-    rect_.width *= k;
+    throw std::invalid_argument("k <= 0");
   }
+  rect_.height *= k;
+  rect_.width *= k;
 }

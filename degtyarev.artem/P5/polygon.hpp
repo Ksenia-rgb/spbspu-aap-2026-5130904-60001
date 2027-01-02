@@ -3,6 +3,7 @@
 
 #include <cstddef>
 
+#include "base-types.hpp"
 #include "shape.hpp"
 
 namespace degtyarev

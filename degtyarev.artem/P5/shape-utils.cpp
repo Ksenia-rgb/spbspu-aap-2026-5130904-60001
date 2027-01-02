@@ -1,67 +1,95 @@
 #include "shape-utils.hpp"
 
 #include <algorithm>
+#include <cstddef>
+#include <ostream>
 #include <stdexcept>
 
-namespace degtyarev
+#include "base-types.hpp"
+#include "shape.hpp"
+
+std::ostream& degtyarev::printFrame(std::ostream& out, const rectangle_t& rect)
 {
-  double getTotalArea(const Shape* const* arr, size_t size)
+  return out << rect.width << ' ' << rect.height << ' ' << rect.pos.x << ' ' << rect.pos.y;
+}
+
+std::ostream& degtyarev::printShape(std::ostream& out, const Shape& shape)
+{
+  out << shape.getArea() << ' ';
+  return printFrame(out, shape.getFrameRect());
+}
+
+void degtyarev::scaleFromPoint(Shape& shape, point_t point, double k)
+{
+  if (k <= 0)
   {
-    double sum = 0;
-    for (size_t i = 0; i < size; ++i)
-    {
-      sum += arr[i]->getArea();
-    }
-    return sum;
+    throw std::invalid_argument("k <= 0");
   }
+  const point_t before = shape.getFrameRect().pos;
+  shape.move({0.0, 0.0});
+  const point_t after = shape.getFrameRect().pos;
+  const point_t center = {before.x - after.x, before.y - after.y};
+  shape.scale(k);
+  shape.move({center.x + (k - 1) * (center.x - point.x), center.y + (k - 1) * (center.y - point.y)});
+}
 
-  rectangle_t getOverallFrame(const Shape* const* arr, size_t size)
+degtyarev::rectangle_t degtyarev::makeFrame(point_t left_bottom, point_t right_top) noexcept
+{
+  const double width = right_top.x - left_bottom.x;
+  const double height = right_top.y - left_bottom.y;
+  const double x = left_bottom.x + width / 2;
+  const double y = left_bottom.y + height / 2;
+  return {width, height, {x, y}};
+}
+
+degtyarev::rectangle_t degtyarev::unite(const rectangle_t& lhs, const rectangle_t& rhs) noexcept
+{
+  const double lhs_left = lhs.pos.x - lhs.width / 2;
+  const double lhs_right = lhs.pos.x + lhs.width / 2;
+  const double lhs_bottom = lhs.pos.y - lhs.height / 2;
+  const double lhs_top = lhs.pos.y + lhs.height / 2;
+
+  const double rhs_left = rhs.pos.x - rhs.width / 2;
+  const double rhs_right = rhs.pos.x + rhs.width / 2;
+  const double rhs_bottom = rhs.pos.y - rhs.height / 2;
+  const double rhs_top = rhs.pos.y + rhs.height / 2;
+
+  const double left = std::min(lhs_left, rhs_left);
+  const double right = std::max(lhs_right, rhs_right);
+  const double bottom = std::min(lhs_bottom, rhs_bottom);
+  const double top = std::max(lhs_top, rhs_top);
+
+  return makeFrame({left, bottom}, {right, top});
+}
+
+double degtyarev::getTotalArea(const Shape* const* arr, size_t size)
+{
+  double sum = 0.0;
+  for (size_t i = 0; i < size; ++i)
   {
-    if (size == 0)
-    {
-      throw std::invalid_argument("empty array");
-    }
-    rectangle_t rec = arr[0]->getFrameRect();
-    double left = rec.pos.x - rec.width / 2;
-    double right = rec.pos.x + rec.width / 2;
-    double bottom = rec.pos.y - rec.height / 2;
-    double top = rec.pos.y + rec.height / 2;
-
-    for (size_t i = 1; i < size; ++i)
-    {
-      const rectangle_t temp = arr[i]->getFrameRect();
-
-      left = std::min(left, temp.pos.x - temp.width / 2);
-      right = std::max(right, temp.pos.x + temp.width / 2);
-      bottom = std::min(bottom, temp.pos.y - temp.height / 2);
-      top = std::max(top, temp.pos.y + temp.height / 2);
-    }
-    rec.height = top - bottom;
-    rec.width = right - left;
-    rec.pos = {left + rec.width / 2, bottom + rec.height / 2};
-    return rec;
+    sum += arr[i]->getArea();
   }
+  return sum;
+}
 
-  void scaleFromPoint(Shape& shape, point_t point, double k)
+degtyarev::rectangle_t degtyarev::getOverallFrame(const Shape* const* arr, size_t size)
+{
+  if (size == 0)
   {
-    if (k <= 0)
-    {
-      throw std::invalid_argument("k <= 0");
-    }
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(point);
-    const point_t after = shape.getFrameRect().pos;
-    const double dx = after.x - before.x;
-    const double dy = after.y - before.y;
-    shape.scale(k);
-    shape.move(-k * dx, -k * dy);
+    throw std::invalid_argument("empty array");
   }
-
-  void scaleAll(Shape* const* arr, size_t size, point_t point, double k)
+  rectangle_t rec = arr[0]->getFrameRect();
+  for (size_t i = 1; i < size; ++i)
   {
-    for (size_t i = 0; i < size; ++i)
-    {
-      scaleFromPoint(*arr[i], point, k);
-    }
+    rec = unite(rec, arr[i]->getFrameRect());
+  }
+  return rec;
+}
+
+void degtyarev::scaleAll(Shape* const* arr, size_t size, point_t point, double k)
+{
+  for (size_t i = 0; i < size; ++i)
+  {
+    scaleFromPoint(*arr[i], point, k);
   }
 }
