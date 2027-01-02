@@ -1,14 +1,14 @@
 #include "composite-shape.hpp"
 #include <stddef.h>
 #include <cstdlib>
-#include <iostream>
+#include <ostream>
 #include <limits>
 #include <memory>
 #include <new>
 #include <stdexcept>
 #include <utility>
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 
 grebenshchikov::CompositeShape::CompositeShape() noexcept:
   shapes_(nullptr),
@@ -39,7 +39,7 @@ grebenshchikov::CompositeShape& grebenshchikov::CompositeShape::operator=(const 
   if (this != &other)
   {
     CompositeShape copy(other);
-    *this = std::move(copy);
+    swap(copy);
   }
   return *this;
 }
@@ -48,11 +48,16 @@ grebenshchikov::CompositeShape& grebenshchikov::CompositeShape::operator=(Compos
 {
   if (this != &other)
   {
-    clear();
-    shapes_ = std::exchange(other.shapes_, nullptr);
-    size_ = std::exchange(other.size_, 0);
+    CompositeShape moved(std::move(other));
+    swap(moved);
   }
   return *this;
+}
+
+void grebenshchikov::CompositeShape::swap(CompositeShape& other) noexcept
+{
+  std::swap(shapes_, other.shapes_);
+  std::swap(size_, other.size_);
 }
 
 void grebenshchikov::CompositeShape::add(size_t index, const Shape& shape)
@@ -66,17 +71,22 @@ void grebenshchikov::CompositeShape::add(size_t index, const Shape& shape)
     throw std::bad_alloc();
   }
   std::unique_ptr< Shape > copy(shape.clone());
-  Shape** const expanded = static_cast< Shape** >(std::realloc(shapes_, (size_ + 1) * sizeof(Shape*)));
+  Shape** const expanded = static_cast< Shape** >(std::malloc((size_ + 1) * sizeof(Shape*)));
   if (!expanded)
   {
     throw std::bad_alloc();
   }
-  shapes_ = expanded;
-  for (size_t i = size_; i > index; --i)
+  for (size_t i = 0; i < index; ++i)
   {
-    shapes_[i] = shapes_[i - 1];
+    expanded[i] = shapes_[i];
   }
-  shapes_[index] = copy.release();
+  expanded[index] = copy.release();
+  for (size_t i = index; i < size_; ++i)
+  {
+    expanded[i + 1] = shapes_[i];
+  }
+  std::free(shapes_);
+  shapes_ = expanded;
   ++size_;
 }
 
@@ -179,26 +189,25 @@ bool grebenshchikov::CompositeShape::empty() const noexcept
   return size_ == 0;
 }
 
-void grebenshchikov::CompositeShape::print() const
+std::ostream& grebenshchikov::print(std::ostream& out, const CompositeShape& shapes)
 {
   constexpr double half = 0.5;
   double total_area = 0.0;
 
-  if (!size_)
+  if (shapes.empty())
   {
-    std::cout << "0\n0 0 0 0\n";
-    return;
+    return out << "0\n0 0 0 0";
   }
-  const rectangle_t frame = shapes_[0]->getFrameRect();
+  const rectangle_t frame = shapes.first().getFrameRect();
   double left = frame.pos.x - frame.width * half;
   double right = frame.pos.x + frame.width * half;
   double bottom = frame.pos.y - frame.height * half;
   double top = frame.pos.y + frame.height * half;
 
-  for (size_t i = 0; i < size_; i++)
+  for (size_t i = 0; i < shapes.size(); ++i)
   {
-    const double area = shapes_[i]->getArea();
-    const rectangle_t frame_rect = shapes_[i]->getFrameRect();
+    const double area = shapes.get(i).getArea();
+    const rectangle_t frame_rect = shapes.get(i).getFrameRect();
 
     const double current_left = frame_rect.pos.x - frame_rect.width * half;
     const double current_right = frame_rect.pos.x + frame_rect.width * half;
@@ -222,8 +231,8 @@ void grebenshchikov::CompositeShape::print() const
       bottom = current_bottom;
     }
 
-    std::cout << area << ' ' << frame_rect.height << ' ' << frame_rect.width << ' ' << frame_rect.pos.x << ' '
-              << frame_rect.pos.y << '\n';
+    out << area << ' ' << frame_rect.height << ' ' << frame_rect.width << ' ' << frame_rect.pos.x << ' '
+        << frame_rect.pos.y << '\n';
     total_area += area;
   }
 
@@ -231,18 +240,18 @@ void grebenshchikov::CompositeShape::print() const
   const double total_width = right - left;
   const double total_height = top - bottom;
 
-  std::cout << total_area << '\n';
-  std::cout << total_height << ' ' << total_width << ' ' << total_center.x << ' ' << total_center.y << '\n';
+  out << total_area << '\n';
+  return out << total_height << ' ' << total_width << ' ' << total_center.x << ' ' << total_center.y;
 }
 
-void grebenshchikov::CompositeShape::scale(point_t pos, double factor)
+void grebenshchikov::scale(CompositeShape& shapes, point_t pos, double factor)
 {
-  for (size_t i = 0; i < size_; i++)
+  for (size_t i = 0; i < shapes.size(); ++i)
   {
-    const point_t old_center = shapes_[i]->getFrameRect().pos;
+    const point_t old_center = shapes.get(i).getFrameRect().pos;
     const point_t new_center{pos.x + (old_center.x - pos.x) * factor, pos.y + (old_center.y - pos.y) * factor};
 
-    shapes_[i]->scale(factor);
-    shapes_[i]->move(new_center);
+    shapes.get(i).scale(factor);
+    shapes.get(i).move(new_center);
   }
 }

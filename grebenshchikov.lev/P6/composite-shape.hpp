@@ -2,8 +2,9 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <stddef.h>
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
+#include <iosfwd>
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace grebenshchikov
 {
@@ -35,12 +36,14 @@ namespace grebenshchikov
     size_t size() const noexcept;
     bool empty() const noexcept;
 
-    void print() const;
-    void scale(point_t pos, double factor);
+    void swap(CompositeShape& other) noexcept;
   private:
     Shape** shapes_;
     size_t size_;
   };
+
+  std::ostream& print(std::ostream& out, const CompositeShape& shapes);
+  void scale(CompositeShape& shapes, point_t pos, double factor);
 }
 
 #endif

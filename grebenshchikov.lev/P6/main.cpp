@@ -1,9 +1,9 @@
 #include <iostream>
 #include <new>
-#include "../common/base-types.hpp"
-#include "../common/circle.hpp"
+#include <base-types.hpp>
+#include <circle.hpp>
+#include <rectangle.hpp>
 #include "composite-shape.hpp"
-#include "../common/rectangle.hpp"
 
 int main()
 {
@@ -21,7 +21,7 @@ int main()
     grebenshchikov::CompositeShape shapes;
     shapes.append(rect);
     shapes.append(circle);
-    shapes.print();
+    grebenshchikov::print(std::cout, shapes) << '\n';
 
     grebenshchikov::point_t pos{};
     double factor = 0.0;
@@ -30,8 +30,8 @@ int main()
       std::cerr << "Expected coordinates and a positive scale factor\n";
       return 1;
     }
-    shapes.scale(pos, factor);
-    shapes.print();
+    grebenshchikov::scale(shapes, pos, factor);
+    grebenshchikov::print(std::cout, shapes) << '\n';
   }
   catch (const std::bad_alloc &)
   {
