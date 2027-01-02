@@ -25,7 +25,7 @@ namespace zahovaev {
     double y_max = (rect.pos.y + rect.height / 2);
     double x_min = (rect.pos.x - rect.width / 2);
     double y_min = (rect.pos.y - rect.height / 2);
-    for (size_t i = 1; i < figurs.getSize(); i++) {
+    for (size_t i = 1; i < figurs.size(); i++) {
       const rectangle_t loc_rect = figurs.get(i)->getFrameRect();
       x_max = std::max(x_max, loc_rect.pos.x + loc_rect.width / 2);
       y_max = std::max(y_max, loc_rect.pos.y + loc_rect.height / 2);
@@ -38,7 +38,7 @@ namespace zahovaev {
   std::ostream& checkStatus(std::ostream& out, CompShape& figurs)
   {
     double all_areas = 0;
-    for (size_t j = 0; j < figurs.getSize(); j++) {
+    for (size_t j = 0; j < figurs.size(); j++) {
       const double loc_area = figurs.get(j)->getArea();
       const rectangle_t rect = figurs.get(j)->getFrameRect();
       out << "figure number: " << j << " " << loc_area << " " << rect.pos.x << " " << rect.pos.y << " " << rect.width
@@ -90,7 +90,7 @@ int main()
 
   size_t num_of_error = 0;
   try {
-    for (size_t i = 0; i < figurs.getSize(); i++) {
+    for (size_t i = 0; i < figurs.size(); i++) {
       num_of_error = i;
       zahovaev::checkStatus(std::cout, figurs) << "\n";
       zahovaev::scaleFrom(figurs.get(i), k, users_dot);

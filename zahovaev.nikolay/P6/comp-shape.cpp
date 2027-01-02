@@ -21,6 +21,7 @@ namespace zahovaev {
       }
     } catch (...) {
       this->clear();
+      throw;
     }
   }
   CompShape::CompShape(CompShape&& rhs) noexcept:
@@ -55,9 +56,51 @@ namespace zahovaev {
     this->add(fig, size_);
   }
 
+  void CompShape::append(const CompShape& fig)
+  {
+    this->add(fig, size_);
+  }
+
+  void CompShape::append(CompShape&& fig)
+  {
+    this->add(fig, size_);
+  }
+  CompShape* CompShape::append(Shape* fig) const
+  {
+    return this->add(fig, size_);
+  }
+  CompShape* CompShape::append(const CompShape& fig) const
+  {
+    return this->add(fig, size_);
+  }
+  CompShape* CompShape::append(CompShape&& fig) const
+  {
+    return this->add(fig, size_);
+  }
+
   void CompShape::preappend(Shape* fig)
   {
     this->add(fig, 0);
+  }
+  void CompShape::preappend(const CompShape& fig)
+  {
+    this->add(fig, 0);
+  }
+  void CompShape::preappend(CompShape&& fig)
+  {
+    this->add(fig, 0);
+  }
+  CompShape* CompShape::preappend(Shape* fig) const
+  {
+    return this->add(fig, 0);
+  }
+  CompShape* CompShape::preappend(const CompShape& fig) const
+  {
+    return this->add(fig, 0);
+  }
+  CompShape* CompShape::preappend(CompShape&& fig) const
+  {
+    return this->add(fig, 0);
   }
 
   void CompShape::add(Shape* fig, size_t id)
@@ -78,6 +121,209 @@ namespace zahovaev {
     figurs_[id] = fig;
     size_++;
   }
+
+  void CompShape::add(const CompShape& fig, size_t id)
+  {
+    if (id > size_) {
+      throw std::logic_error("CompShape::add(cosnt CompShape&, size_t): id too big");
+    }
+    if (size_ > std::numeric_limits<size_t>::max() - fig.size_) {
+      throw std::logic_error("CompShape::add(const CompShape&, size_t): Overflow");
+    }
+    this->add(std::move(CompShape(fig)), id);
+  }
+
+  void CompShape::add(CompShape&& fig, size_t id)
+  {
+    if (fig.figurs_ == figurs_ || fig.empty()) {
+      return;
+    }
+    if (size_ > std::numeric_limits<size_t>::max() - fig.size_) {
+      throw std::logic_error("CompShape::add(CompShape&&, size_t): Overflow");
+    }
+    if (id > size_) {
+      throw std::logic_error("CompShape::add(CompShape&&, size_t): id too big");
+    }
+    if (size_ + fig.size_ >= capacity_) {
+      if (capacity_ > std::numeric_limits< size_t >::max() / 2) {
+        throw std::logic_error("CompShape::add(const Shape*, size_t): Overflow");
+      }
+      this->reserve(size_ + fig.size_);
+    } 
+    for (size_t i = size_ ; i > id; i--) {
+      figurs_[i + fig.size_ - 1] = figurs_[i - 1];
+    }
+    for (size_t i = id; i < id + fig.size_; i++) {
+      figurs_[i] = fig.figurs_[i - id];
+    }
+    size_ += fig.size_;
+    fig.figurs_ = nullptr;
+    fig.size_ = 0;
+    fig.capacity_ = 0;
+  }
+
+  CompShape* CompShape::add(Shape* fig, size_t id) const
+  {
+    if (id > size_) {
+      throw std::logic_error("CompShape::add(Shape*, size_t): id too big");
+    }
+    CompShape* a = new CompShape(*this);
+    a->add(fig, id);
+    return a;
+  }
+  CompShape* CompShape::add(const CompShape& fig, size_t id) const
+  {
+    if (id > size_) {
+      throw std::logic_error("CompShape::add(Shape*, size_t): id too big");
+    }
+    if (size_ > std::numeric_limits<size_t>::max() - fig.size_) {
+      throw std::logic_error("CompShape::add(const CompShape&, size_t): Overflow");
+    }
+    CompShape* a = new CompShape(*this);
+    a->add(fig, id);
+    return a;
+  }
+  CompShape* CompShape::add(CompShape&& fig, size_t id) const
+  {
+    if (id > size_) {
+      throw std::logic_error("CompShape::add(Shape*, size_t): id too big");
+    }
+    if (size_ > std::numeric_limits<size_t>::max() - fig.size_) {
+      throw std::logic_error("CompShape::add(CompShape&&, size_t): Overflow");
+    }
+    CompShape* a = new CompShape(*this);
+    a->add(fig, id);
+    return a;
+  }
+
+  size_t CompShape::merge(Shape* fig)
+  {
+    return this->mergeAt(fig, size_);
+  }
+  size_t CompShape::merge(const CompShape& fig)
+  {
+    return this->mergeAt(fig, size_);
+  }
+  size_t CompShape::merge(CompShape&& fig)
+  {
+    return this->mergeAt(fig, size_);
+  }
+  size_t CompShape::merge()
+  {
+    return this->mergeAt();
+  }
+  CompShape* CompShape::merge(Shape* fig) const
+  {
+    return this->mergeAt(fig, size_);
+  }
+  CompShape* CompShape::merge(const CompShape& fig) const
+  {
+    return this->mergeAt(fig, size_);
+  }
+  CompShape* CompShape::merge(CompShape&& fig) const
+  {
+    return this->mergeAt(fig, size_);
+  }
+  CompShape* CompShape::merge() const
+  {
+    return this->mergeAt();
+  }
+
+  size_t CompShape::premerge(Shape* fig)
+  {
+    return this->mergeAt(fig, 0);
+  }
+  size_t CompShape::premerge(const CompShape& fig)
+  {
+    return this->mergeAt(fig, 0);
+  }
+  size_t CompShape::premerge(CompShape&& fig)
+  {
+    return this->mergeAt(fig, 0);
+  }
+  size_t CompShape::premerge()
+  {
+    return this->mergeAt();
+  }
+  CompShape* CompShape::premerge(Shape* fig) const
+  {
+    return this->mergeAt(fig, 0);
+  }
+  CompShape* CompShape::premerge(const CompShape& fig) const
+  {
+    return this->mergeAt(fig, 0);
+  }
+  CompShape* CompShape::premerge(CompShape&& fig) const
+  {
+    return this->mergeAt(fig, 0);
+  }
+  CompShape* CompShape::premerge() const
+  {
+    return this->mergeAt();
+  }
+
+  size_t CompShape::mergeAt(Shape* fig, size_t id)
+  {
+    if (id > size_) {
+      throw std::logic_error("CompShape::mergeAt(Shape*, size_t): id too big");
+    }
+    for (size_t i = 0; i < size_; i++) {
+      if (fig == figurs_[i]) {
+        return 1;
+      }
+    }
+    this->add(fig, id);
+    return 0;
+  }
+  size_t CompShape::mergeAt(const CompShape& fig, size_t id)
+  {
+    if (id > size_) {
+      throw std::logic_error("CompShape::mergeAt(cosnt CompShape&, size_t): id too big");
+    }
+    if (size_ > std::numeric_limits<size_t>::max() - fig.size_) {
+      throw std::logic_error("CompShape::mergeAt(const CompShape&, size_t): Overflow");
+    }
+    return this->mergeAt(std::move(CompShape(fig)), id);
+  }
+  size_t CompShape::mergeAt(CompShape&& fig, size_t id)
+  {
+    if (id > size_) {
+      throw std::logic_error("CompShape::mergeAt(CompShape&&, size_t): id too big");
+    }
+    if (size_ > std::numeric_limits<size_t>::max() - fig.size_) {
+      throw std::logic_error("CompShape::mergeAt(CompShape&&, size_t): Overflow");
+    }
+    size_t cnt = fig.mergeAt();
+    this->add(fig, id);
+    return cnt;
+  }
+  size_t CompShape::mergeAt()
+  {
+    return this->uniqFrom(*this);
+  }
+  CompShape* CompShape::mergeAt(Shape* fig, size_t id) const
+  {
+    CompShape* a = new CompShape(*this);
+    a->mergeAt(fig, id);
+    return a;
+  }
+  CompShape* CompShape::mergeAt(const CompShape& fig, size_t id) const
+  {
+    return this->mergeAt(std::move(CompShape(fig)), id);
+  }
+  CompShape* CompShape::mergeAt(CompShape&& fig, size_t id) const
+  {
+    CompShape* a = new CompShape(*this);
+    a->mergeAt(fig, id);
+    return a;
+  }
+  CompShape* CompShape::mergeAt() const
+  {
+    CompShape* a = new CompShape(*this);
+    a->mergeAt();
+    return a;
+  }
+
 
   Shape*& CompShape::first()
   {
@@ -199,8 +445,29 @@ namespace zahovaev {
     reserve(size_);
   }
 
-  size_t CompShape::getSize() const
+  void CompShape::notRemove(size_t id) noexcept
   {
-    return size_;
+    for (size_t i = id; i < size_ - 1; i++) {
+      figurs_[i] = figurs_[i + 1];
+    }
+    size_--;
+  }
+
+  size_t CompShape::uniqFrom(CompShape& fig) noexcept
+  {
+    size_t cnt = 0;
+    for (size_t i = 0; i < fig.size_;) {
+      bool is_uniq = true;
+      for (size_t j = 0; j < size_; j++) {
+        if (fig.figurs_[i] == figurs_[j]) {
+          cnt++;
+          is_uniq = false;
+          fig.notRemove(i);
+          break;
+        }
+      }
+      i += is_uniq;
+    }
+    return cnt;
   }
 }
