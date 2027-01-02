@@ -1,7 +1,3 @@
-#include "read.hpp"
-#include "string.hpp"
-#include "variants.hpp"
-
 #include <algorithm>
 #include <cctype>
 #include <cstddef>
@@ -9,7 +5,11 @@
 #include <iostream>
 #include <new>
 
-namespace degtyarev
+#include "read.hpp"
+#include "string.hpp"
+#include "variants.hpp"
+
+namespace
 {
   bool isSpace(char c)
   {
@@ -28,7 +28,7 @@ int main()
 
   try
   {
-    const size_t cnt = degtyarev::readStr(std::cin, words, degtyarev::isSpace);
+    const size_t cnt = degtyarev::readStr(std::cin, words, isSpace);
     if (!std::cin || cnt == 0)
     {
       std::cerr << "Empty input\n";

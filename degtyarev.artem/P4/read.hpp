@@ -1,10 +1,10 @@
 #ifndef READ_HPP
 #define READ_HPP
 
-#include "string.hpp"
-
 #include <cstddef>
 #include <iosfwd>
+
+#include "string.hpp"
 
 namespace degtyarev
 {

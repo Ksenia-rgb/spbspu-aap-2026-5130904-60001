@@ -1,9 +1,9 @@
 #ifndef WORDS_HPP
 #define WORDS_HPP
 
-#include "string.hpp"
-
 #include <cstddef>
+
+#include "string.hpp"
 
 namespace degtyarev
 {
