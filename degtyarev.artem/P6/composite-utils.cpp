@@ -36,6 +36,9 @@ void degtyarev::scaleAll(CompositeShape& shapes, point_t point, double k)
 {
   for (size_t i = 0; i < shapes.size(); ++i)
   {
-    scaleFromPoint(shapes.get(i), point, k);
+    if (shapes.isFirst(i))
+    {
+      scaleFromPoint(shapes.get(i), point, k);
+    }
   }
 }

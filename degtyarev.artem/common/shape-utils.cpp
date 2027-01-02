@@ -26,12 +26,11 @@ void degtyarev::scaleFromPoint(Shape& shape, point_t point, double k)
     throw std::invalid_argument("k <= 0");
   }
   const point_t before = shape.getFrameRect().pos;
-  shape.move(point);
+  shape.move({0.0, 0.0});
   const point_t after = shape.getFrameRect().pos;
-  const double dx = after.x - before.x;
-  const double dy = after.y - before.y;
+  const point_t center = {before.x - after.x, before.y - after.y};
   shape.scale(k);
-  shape.move(-k * dx, -k * dy);
+  shape.move({center.x + (k - 1) * (center.x - point.x), center.y + (k - 1) * (center.y - point.y)});
 }
 
 degtyarev::rectangle_t degtyarev::makeFrame(point_t left_bottom, point_t right_top) noexcept

@@ -8,7 +8,9 @@
 #include <rectangle.hpp>
 #include <regular.hpp>
 #include <shape-utils.hpp>
+#include <shape.hpp>
 
+#include "composite-figure.hpp"
 #include "composite-shape.hpp"
 #include "composite-utils.hpp"
 
@@ -39,7 +41,13 @@ int main()
     shapes.preappend(degtyarev::Rectangle(left_bottom, right_top));
     const degtyarev::Polygon polygon(points, size);
     shapes.append(polygon);
-    shapes.add(shapes.size() - 1, polygon);
+    degtyarev::CompositeFigure inner;
+    inner.append(shapes.first());
+    inner.append(polygon);
+    degtyarev::CompositeFigure outer;
+    outer.append(static_cast< const degtyarev::Shape& >(inner));
+    outer.append(shapes.get(1));
+    shapes.add(shapes.size() - 1, static_cast< const degtyarev::Shape& >(outer));
     printShapes(std::cout, shapes) << '\n';
     double x = 0.0;
     double y = 0.0;

@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
+#include <limits>
 #include <new>
 #include <stdexcept>
 
@@ -32,9 +33,13 @@ degtyarev::Polygon::Polygon(const point_t* points, size_t count):
   count_(count)
 {
   const size_t min_count = 3;
-  if (count_ < min_count)
+  if (points == nullptr || count_ < min_count)
   {
-    throw std::invalid_argument("count < 3");
+    throw std::invalid_argument("invalid polygon");
+  }
+  if (count_ > std::numeric_limits< size_t >::max() / sizeof(point_t))
+  {
+    throw std::bad_alloc();
   }
   points_ = static_cast< point_t* >(malloc(count_ * sizeof(point_t)));
   if (points_ == nullptr)
@@ -52,13 +57,26 @@ degtyarev::Polygon::Polygon(const point_t* points, size_t count):
   }
 }
 
+namespace
+{
+  degtyarev::point_t offset(degtyarev::point_t point, degtyarev::point_t origin) noexcept
+  {
+    return {point.x - origin.x, point.y - origin.y};
+  }
+
+  double cross(degtyarev::point_t lhs, degtyarev::point_t rhs) noexcept
+  {
+    return lhs.x * rhs.y - rhs.x * lhs.y;
+  }
+}
+
 double degtyarev::Polygon::getArea() const noexcept
 {
   double sum = 0.0;
   for (size_t i = 0; i < count_; ++i)
   {
     const size_t j = (i + 1) % count_;
-    sum += points_[i].x * points_[j].y - points_[j].x * points_[i].y;
+    sum += cross(offset(points_[i], points_[0]), offset(points_[j], points_[0]));
   }
   const double area = std::abs(sum) / 2;
   return area;
@@ -77,13 +95,15 @@ degtyarev::point_t degtyarev::Polygon::getCenter() const noexcept
   for (size_t i = 0; i < count_; ++i)
   {
     const size_t j = (i + 1) % count_;
-    const double c = points_[i].x * points_[j].y - points_[j].x * points_[i].y;
+    const point_t lhs = offset(points_[i], points_[0]);
+    const point_t rhs = offset(points_[j], points_[0]);
+    const double c = cross(lhs, rhs);
     twice_area += c;
-    sum_x += (points_[i].x + points_[j].x) * c;
-    sum_y += (points_[i].y + points_[j].y) * c;
+    sum_x += (lhs.x + rhs.x) * c;
+    sum_y += (lhs.y + rhs.y) * c;
   }
   const double divider = 3 * twice_area;
-  return {sum_x / divider, sum_y / divider};
+  return {points_[0].x + sum_x / divider, points_[0].y + sum_y / divider};
 }
 
 degtyarev::rectangle_t degtyarev::Polygon::getFrameRect() const noexcept
