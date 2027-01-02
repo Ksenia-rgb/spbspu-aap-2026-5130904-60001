@@ -7,7 +7,7 @@ namespace zahovaev {
   class PolyShape : public Shape, public CompShape {
   public:
     void add(Shape* fig, size_t id) override;
-    void add(CompShape&& fig, size_t id) noexcept override;
+    void add(CompShape&& fig, size_t id) override;
 
     void remove(size_t id) noexcept override;
 
@@ -20,6 +20,7 @@ namespace zahovaev {
   private:
     void doFrameRect() noexcept;
     double x_max_, y_max_, x_min_, y_min_;
+    double area_;
   };
 }
 

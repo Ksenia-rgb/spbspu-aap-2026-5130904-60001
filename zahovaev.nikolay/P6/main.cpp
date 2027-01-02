@@ -1,5 +1,7 @@
 #include <iostream>
+#include <stdexcept>
 #include "comp-shape.hpp"
+#include "poly-shape.hpp"
 #include "../common/polygon.hpp"
 #include "../common/base-types.hpp"
 #include "../common/rectangle.hpp"
@@ -60,6 +62,7 @@ int main()
   }
 
   zahovaev::CompShape figurs;
+  zahovaev::PolyShape poly_fig;
   try {
     const zahovaev::point_t p1 = {1, 2}, p2 = {30, 4}, p3 = {5, 6};
 
@@ -70,10 +73,20 @@ int main()
     const zahovaev::point_t center_rect = {69, 67};
     const double width = 222, height = 1489;
 
+    zahovaev::Shape* a = zahovaev::Polygon(points, points_size).clone();
+
+    poly_fig.append(zahovaev::Polygon(p1,p2,p3).clone());
+    poly_fig.append(a);
+    poly_fig.append(a);
+    poly_fig.append(poly_fig.clone());
+
+    poly_fig.merge();
+
     figurs.append(zahovaev::Polygon(p1, p2, p3).clone());
     figurs.append(zahovaev::Polygon(points, points_size).clone());
     figurs.append(zahovaev::Regular::fabRegRadius(cnt_angles, radius, center_reg, phi).clone());
     figurs.append(zahovaev::Rectangle(center_rect, width, height).clone());
+    figurs.append(poly_fig.clone());
     zahovaev::checkStatus(std::cout, figurs) << "\n";
   } catch (...) {
     std::cerr << "S..sory i cant create figurs((((\n";
@@ -98,8 +111,9 @@ int main()
     }
     const zahovaev::rectangle_t rect = zahovaev::getFrameRect(figurs);
     std::cout << rect.pos.x << " " << rect.pos.y << " " << rect.width << " " << rect.height << "\n";
-  } catch (...) {
+  } catch (const std::logic_error& e) {
     std::cerr << "Scale for figur " << num_of_error << " cant process\n";
+    std::cerr << "With problem: " << e.what();
     return 2;
   }
 }
