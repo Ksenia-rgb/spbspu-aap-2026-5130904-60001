@@ -3,9 +3,9 @@
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
-#include "../common/rectangle.hpp"
-#include "../common/square.hpp"
-#include "../common/triangle.hpp"
+#include "rectangle.hpp"
+#include "square.hpp"
+#include "triangle.hpp"
 #include "composite-shape.hpp"
 
 namespace erin
