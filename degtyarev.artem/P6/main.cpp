@@ -1,54 +1,27 @@
+#include <cstddef>
+#include <exception>
 #include <iostream>
 #include <stdexcept>
 
+#include <base-types.hpp>
+#include <polygon.hpp>
+#include <rectangle.hpp>
+#include <regular.hpp>
+#include <shape-utils.hpp>
+
 #include "composite-shape.hpp"
-#include "../common/polygon.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/regular.hpp"
-#include "../common/shape-utils.hpp"
+#include "composite-utils.hpp"
 
-namespace degtyarev
+namespace
 {
-  double getTotalArea(const CompositeShape& shapes)
-  {
-    double sum = 0.0;
-    for (size_t i = 0; i < shapes.size(); ++i)
-    {
-      sum += shapes.get(i).getArea();
-    }
-    return sum;
-  }
-
-  rectangle_t getOverallFrame(const CompositeShape& shapes)
-  {
-    rectangle_t rec = shapes.first().getFrameRect();
-    for (size_t i = 1; i < shapes.size(); ++i)
-    {
-      rec = unite(rec, shapes.get(i).getFrameRect());
-    }
-    return rec;
-  }
-
-  void printShapes(const CompositeShape& shapes)
+  std::ostream& printShapes(std::ostream& out, const degtyarev::CompositeShape& shapes)
   {
     for (size_t i = 0; i < shapes.size(); ++i)
     {
-      std::cout << shapes.get(i).getArea() << ' ';
-      printFrame(shapes.get(i).getFrameRect());
-      std::cout << '\n';
+      degtyarev::printShape(out, shapes.get(i)) << '\n';
     }
-
-    std::cout << getTotalArea(shapes) << '\n';
-    printFrame(getOverallFrame(shapes));
-    std::cout << '\n';
-  }
-
-  void scaleAll(CompositeShape& shapes, point_t point, double k)
-  {
-    for (size_t i = 0; i < shapes.size(); ++i)
-    {
-      scaleFromPoint(shapes.get(i), point, k);
-    }
+    out << degtyarev::getTotalArea(shapes) << '\n';
+    return degtyarev::printFrame(out, degtyarev::getOverallFrame(shapes));
   }
 }
 
@@ -62,12 +35,12 @@ int main()
   try
   {
     degtyarev::CompositeShape shapes;
-    shapes.append(degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, 3));
+    shapes.append(degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, size));
     shapes.preappend(degtyarev::Rectangle(left_bottom, right_top));
     const degtyarev::Polygon polygon(points, size);
     shapes.append(polygon);
-    shapes.add(2, polygon);
-    degtyarev::printShapes(shapes);
+    shapes.add(shapes.size() - 1, polygon);
+    printShapes(std::cout, shapes) << '\n';
     double x = 0.0;
     double y = 0.0;
     double k = 0.0;
@@ -77,7 +50,7 @@ int main()
       throw std::invalid_argument("bad value");
     }
     degtyarev::scaleAll(shapes, {x, y}, k);
-    degtyarev::printShapes(shapes);
+    printShapes(std::cout, shapes) << '\n';
   }
   catch (const std::exception& e)
   {

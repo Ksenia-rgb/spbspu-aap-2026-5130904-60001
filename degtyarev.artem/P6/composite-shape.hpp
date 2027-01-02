@@ -3,17 +3,17 @@
 
 #include <cstddef>
 
-#include "../common/shape.hpp"
+#include <shape.hpp>
 
 namespace degtyarev
 {
   class CompositeShape
   {
   public:
-    CompositeShape();
+    CompositeShape() noexcept;
     CompositeShape(const CompositeShape& other);
     CompositeShape(CompositeShape&& other) noexcept;
-    ~CompositeShape();
+    ~CompositeShape() noexcept;
 
     CompositeShape& operator=(const CompositeShape& other);
     CompositeShape& operator=(CompositeShape&& other) noexcept;
@@ -22,22 +22,22 @@ namespace degtyarev
     void preappend(const Shape& shape);
     void add(size_t index, const Shape& shape);
 
-    size_t size() const;
-    bool empty() const;
+    size_t size() const noexcept;
+    bool empty() const noexcept;
 
-    Shape& first();
-    const Shape& first() const;
-    Shape& last();
-    const Shape& last() const;
-    Shape& get(size_t index);
-    const Shape& get(size_t index) const;
+    Shape& first() noexcept;
+    const Shape& first() const noexcept;
+    Shape& last() noexcept;
+    const Shape& last() const noexcept;
+    Shape& get(size_t index) noexcept;
+    const Shape& get(size_t index) const noexcept;
     Shape& at(size_t index);
     const Shape& at(size_t index) const;
 
     void remove(size_t index);
     void dropFirst();
     void dropLast();
-    void clear();
+    void clear() noexcept;
 
   private:
     Shape** shapes_;

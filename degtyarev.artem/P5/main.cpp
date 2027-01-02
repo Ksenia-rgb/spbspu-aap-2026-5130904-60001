@@ -1,72 +1,50 @@
-#include <iostream>
+#include <cstddef>
 #include <cstdlib>
+#include <exception>
+#include <iostream>
+#include <new>
 #include <stdexcept>
 
-#include "../common/shape-utils.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/regular.hpp"
-#include "../common/polygon.hpp"
+#include <base-types.hpp>
+#include <polygon.hpp>
+#include <rectangle.hpp>
+#include <regular.hpp>
+#include <shape-utils.hpp>
+#include <shape.hpp>
 
-namespace degtyarev
+namespace
 {
-  double getTotalArea(const Shape* const* arr, size_t size)
-  {
-    double sum = 0.0;
-    for (size_t i = 0; i < size; ++i)
-    {
-      sum += arr[i]->getArea();
-    }
-    return sum;
-  }
-
-  rectangle_t getOverallFrame(const Shape* const* arr, size_t size)
-  {
-    rectangle_t rec = arr[0]->getFrameRect();
-    for (size_t i = 1; i < size; ++i)
-    {
-      rec = unite(rec, arr[i]->getFrameRect());
-    }
-    return rec;
-  }
-
-  void printShapes(const Shape* const* arr, size_t size)
+  std::ostream& printShapes(std::ostream& out, const degtyarev::Shape* const* arr, size_t size)
   {
     for (size_t i = 0; i < size; ++i)
     {
-      std::cout << arr[i]->getArea() << ' ';
-      printFrame(arr[i]->getFrameRect());
-      std::cout << '\n';
+      degtyarev::printShape(out, *arr[i]) << '\n';
     }
-
-    std::cout << getTotalArea(arr, size) << '\n';
-    printFrame(getOverallFrame(arr, size));
-    std::cout << '\n';
-  }
-
-  void scaleAll(Shape* const* arr, size_t size, point_t point, double k)
-  {
-    for (size_t i = 0; i < size; ++i)
-    {
-      scaleFromPoint(*arr[i], point, k);
-    }
+    out << degtyarev::getTotalArea(arr, size) << '\n';
+    return degtyarev::printFrame(out, degtyarev::getOverallFrame(arr, size));
   }
 }
 
 int main()
 {
   const size_t count = 4;
-  void* const memory = malloc(count * sizeof(degtyarev::Shape*));
-  if (memory == nullptr)
+  const size_t polygon_index = 2;
+  const size_t copy_index = 3;
+  degtyarev::Shape** const shapes = static_cast< degtyarev::Shape** >(malloc(count * sizeof(degtyarev::Shape*)));
+  if (shapes == nullptr)
   {
     std::cerr << "bad alloc\n";
     return 1;
   }
-  degtyarev::Shape** const shapes = reinterpret_cast< degtyarev::Shape** >(memory);
+
   for (size_t i = 0; i < count; ++i)
   {
     shapes[i] = nullptr;
   }
 
+  void* memory[count] = {};
+  const size_t sizes[count] = {
+      sizeof(degtyarev::Rectangle), sizeof(degtyarev::Regular), sizeof(degtyarev::Polygon), sizeof(degtyarev::Polygon)};
   int code = 0;
   const size_t size = 3;
   const degtyarev::point_t points[size] = {{0.0, 0.0}, {6.0, 0.0}, {0.0, 3.0}};
@@ -74,12 +52,21 @@ int main()
   const degtyarev::point_t right_top = {5.0, 7.0};
   try
   {
-    shapes[0] = new degtyarev::Rectangle(left_bottom, right_top);
-    shapes[1] = new degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, 3);
-    degtyarev::Polygon* const polygon = new degtyarev::Polygon(points, size);
-    shapes[2] = polygon;
-    shapes[3] = new degtyarev::Polygon(*polygon);
-    degtyarev::printShapes(shapes, count);
+    for (size_t i = 0; i < count; ++i)
+    {
+      memory[i] = malloc(sizes[i]);
+      if (memory[i] == nullptr)
+      {
+        throw std::bad_alloc();
+      }
+    }
+
+    shapes[0] = new (memory[0]) degtyarev::Rectangle(left_bottom, right_top);
+    shapes[1] = new (memory[1]) degtyarev::Regular({0.0, 0.0}, {1.0, 0.0}, size);
+    degtyarev::Polygon* const polygon = new (memory[polygon_index]) degtyarev::Polygon(points, size);
+    shapes[polygon_index] = polygon;
+    shapes[copy_index] = new (memory[copy_index]) degtyarev::Polygon(*polygon);
+    printShapes(std::cout, shapes, count) << '\n';
     double x = 0.0;
     double y = 0.0;
     double k = 0.0;
@@ -89,7 +76,7 @@ int main()
       throw std::invalid_argument("bad value");
     }
     degtyarev::scaleAll(shapes, count, {x, y}, k);
-    degtyarev::printShapes(shapes, count);
+    printShapes(std::cout, shapes, count) << '\n';
   }
   catch (const std::exception& e)
   {
@@ -99,7 +86,11 @@ int main()
 
   for (size_t i = 0; i < count; ++i)
   {
-    delete shapes[i];
+    if (shapes[i] != nullptr)
+    {
+      shapes[i]->~Shape();
+    }
+    free(memory[i]);
   }
   free(shapes);
   return code;

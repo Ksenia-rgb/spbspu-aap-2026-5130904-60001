@@ -3,7 +3,8 @@
 
 #include <cstddef>
 
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 
 namespace degtyarev
 {
@@ -12,20 +13,20 @@ namespace degtyarev
   public:
     Polygon(const Polygon& other);
     Polygon(const point_t* points, size_t count);
-    ~Polygon();
+    ~Polygon() noexcept;
     Polygon& operator=(const Polygon& other) = delete;
 
-    double getArea() const override;
-    rectangle_t getFrameRect() const override;
-    void move(point_t pos) override;
-    void move(double dx, double dy) override;
+    double getArea() const noexcept override;
+    rectangle_t getFrameRect() const noexcept override;
+    void move(point_t pos) noexcept override;
+    void move(double dx, double dy) noexcept override;
     void scale(double k) override;
     Shape* clone() const override;
 
   private:
     point_t* points_;
     size_t count_;
-    point_t getCenter() const;
+    point_t getCenter() const noexcept;
   };
 }
 

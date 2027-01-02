@@ -1,229 +1,236 @@
 #include "composite-shape.hpp"
 
+#include <cstddef>
 #include <cstdlib>
 #include <new>
 #include <stdexcept>
 #include <utility>
 
-namespace degtyarev
+#include <shape.hpp>
+
+namespace
 {
-  CompositeShape::CompositeShape():
-    shapes_(nullptr),
-    size_(0)
-  {}
-
-  CompositeShape::CompositeShape(const CompositeShape& other):
-    shapes_(nullptr),
-    size_(0)
+  void destroyShape(degtyarev::Shape* shape) noexcept
   {
-    if (other.size_ == 0)
+    void* const memory = dynamic_cast< void* >(shape);
+    shape->~Shape();
+    free(memory);
+  }
+}
+
+degtyarev::CompositeShape::CompositeShape() noexcept:
+  shapes_(nullptr),
+  size_(0)
+{}
+
+degtyarev::CompositeShape::CompositeShape(const CompositeShape& other):
+  shapes_(nullptr),
+  size_(0)
+{
+  if (other.size_ == 0)
+  {
+    return;
+  }
+  Shape** const arr = static_cast< Shape** >(malloc(other.size_ * sizeof(Shape*)));
+  if (arr == nullptr)
+  {
+    throw std::bad_alloc();
+  }
+  size_t i = 0;
+  try
+  {
+    for (; i < other.size_; ++i)
     {
-      return;
+      arr[i] = other.shapes_[i]->clone();
     }
-    Shape** const arr = reinterpret_cast< Shape** >(malloc(other.size_ * sizeof(Shape*)));
-    if (arr == nullptr)
+  }
+  catch (...)
+  {
+    for (size_t j = 0; j < i; ++j)
     {
-      throw std::bad_alloc();
+      destroyShape(arr[j]);
     }
-    size_t i = 0;
-    try
-    {
-      for (; i < other.size_; ++i)
-      {
-        arr[i] = other.shapes_[i]->clone();
-      }
-    }
-    catch (...)
-    {
-      for (size_t j = 0; j < i; ++j)
-      {
-        delete arr[j];
-      }
-      free(arr);
-      throw;
-    }
-    shapes_ = arr;
-    size_ = other.size_;
+    free(arr);
+    throw;
   }
+  shapes_ = arr;
+  size_ = other.size_;
+}
 
-  CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
-    shapes_(other.shapes_),
-    size_(other.size_)
+degtyarev::CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
+  shapes_(std::exchange(other.shapes_, nullptr)),
+  size_(std::exchange(other.size_, 0))
+{}
+
+degtyarev::CompositeShape& degtyarev::CompositeShape::operator=(const CompositeShape& other)
+{
+  CompositeShape temp(other);
+  std::swap(size_, temp.size_);
+  std::swap(shapes_, temp.shapes_);
+  return *this;
+}
+
+degtyarev::CompositeShape& degtyarev::CompositeShape::operator=(CompositeShape&& other) noexcept
+{
+  if (this != &other)
   {
-    other.size_ = 0;
-    other.shapes_ = nullptr;
+    clear();
+    shapes_ = std::exchange(other.shapes_, nullptr);
+    size_ = std::exchange(other.size_, 0);
   }
+  return *this;
+}
 
-  CompositeShape& CompositeShape::operator=(const CompositeShape& other)
+degtyarev::CompositeShape::~CompositeShape() noexcept
+{
+  clear();
+}
+
+void degtyarev::CompositeShape::append(const Shape& shape)
+{
+  add(size_, shape);
+}
+
+void degtyarev::CompositeShape::preappend(const Shape& shape)
+{
+  add(0, shape);
+}
+
+void degtyarev::CompositeShape::add(size_t index, const Shape& shape)
+{
+  if (index > size_)
   {
-    CompositeShape temp(other);
-    std::swap(size_, temp.size_);
-    std::swap(shapes_, temp.shapes_);
-    return *this;
+    throw std::out_of_range("bad index");
   }
-
-  CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
+  Shape* const temp = shape.clone();
+  Shape** const arr = static_cast< Shape** >(malloc((size_ + 1) * sizeof(Shape*)));
+  if (arr == nullptr)
   {
-    std::swap(size_, other.size_);
-    std::swap(shapes_, other.shapes_);
-    return *this;
+    destroyShape(temp);
+    throw std::bad_alloc();
   }
-
-  CompositeShape::~CompositeShape()
+  arr[index] = temp;
+  for (size_t i = 0; i < index; ++i)
   {
-    for (size_t i = 0; i < size_; ++i)
-    {
-      delete shapes_[i];
-    }
-    free(shapes_);
+    arr[i] = shapes_[i];
   }
-
-  void CompositeShape::append(const Shape& shape)
+  for (size_t i = index; i < size_; ++i)
   {
-    add(size_, shape);
+    arr[i + 1] = shapes_[i];
   }
+  free(shapes_);
+  shapes_ = arr;
+  ++size_;
+}
 
-  void CompositeShape::preappend(const Shape& shape)
+size_t degtyarev::CompositeShape::size() const noexcept
+{
+  return size_;
+}
+
+bool degtyarev::CompositeShape::empty() const noexcept
+{
+  return size_ == 0;
+}
+
+degtyarev::Shape& degtyarev::CompositeShape::first() noexcept
+{
+  return get(0);
+}
+
+const degtyarev::Shape& degtyarev::CompositeShape::first() const noexcept
+{
+  return get(0);
+}
+
+degtyarev::Shape& degtyarev::CompositeShape::last() noexcept
+{
+  return get(size_ - 1);
+}
+
+const degtyarev::Shape& degtyarev::CompositeShape::last() const noexcept
+{
+  return get(size_ - 1);
+}
+
+degtyarev::Shape& degtyarev::CompositeShape::get(size_t index) noexcept
+{
+  return *shapes_[index];
+}
+
+const degtyarev::Shape& degtyarev::CompositeShape::get(size_t index) const noexcept
+{
+  return *shapes_[index];
+}
+
+degtyarev::Shape& degtyarev::CompositeShape::at(size_t index)
+{
+  if (index >= size_)
   {
-    add(0, shape);
+    throw std::out_of_range("index >= size_");
   }
+  return get(index);
+}
 
-  void CompositeShape::add(size_t index, const Shape& shape)
+const degtyarev::Shape& degtyarev::CompositeShape::at(size_t index) const
+{
+  if (index >= size_)
   {
-    if (index > size_)
-    {
-      throw std::out_of_range("bad index");
-    }
-    Shape* const temp = shape.clone();
-    Shape** const arr = reinterpret_cast< Shape** >(malloc((size_ + 1) * sizeof(Shape*)));
-    if (arr == nullptr)
-    {
-      delete temp;
-      throw std::bad_alloc();
-    }
-    arr[index] = temp;
-    for (size_t i = 0; i < index; ++i)
-    {
-      arr[i] = shapes_[i];
-    }
-    for (size_t i = index; i < size_; ++i)
-    {
-      arr[i + 1] = shapes_[i];
-    }
-    free(shapes_);
-    shapes_ = arr;
-    ++size_;
+    throw std::out_of_range("index >= size_");
   }
+  return get(index);
+}
 
-  size_t CompositeShape::size() const
+void degtyarev::CompositeShape::remove(size_t index)
+{
+  if (index >= size_)
   {
-    return size_;
+    throw std::out_of_range("bad index");
   }
 
-  bool CompositeShape::empty() const
+  if (size_ == 1)
   {
-    return size_ == 0;
+    clear();
+    return;
   }
 
-  Shape& CompositeShape::first()
+  Shape** const arr = static_cast< Shape** >(malloc((size_ - 1) * sizeof(Shape*)));
+  if (arr == nullptr)
   {
-    return get(0);
+    throw std::bad_alloc();
   }
 
-  const Shape& CompositeShape::first() const
+  for (size_t i = 0; i < index; ++i)
   {
-    return get(0);
+    arr[i] = shapes_[i];
   }
-
-  Shape& CompositeShape::last()
+  for (size_t i = index + 1; i < size_; ++i)
   {
-    return get(size_ - 1);
+    arr[i - 1] = shapes_[i];
   }
+  destroyShape(shapes_[index]);
+  free(shapes_);
+  shapes_ = arr;
+  --size_;
+}
 
-  const Shape& CompositeShape::last() const
+void degtyarev::CompositeShape::dropFirst()
+{
+  remove(0);
+}
+
+void degtyarev::CompositeShape::dropLast()
+{
+  remove(size_ - 1);
+}
+
+void degtyarev::CompositeShape::clear() noexcept
+{
+  for (size_t i = 0; i < size_; ++i)
   {
-    return get(size_ - 1);
+    destroyShape(shapes_[i]);
   }
-
-  Shape& CompositeShape::get(size_t index)
-  {
-    return *shapes_[index];
-  }
-
-  const Shape& CompositeShape::get(size_t index) const
-  {
-    return *shapes_[index];
-  }
-
-  Shape& CompositeShape::at(size_t index)
-  {
-    if (index >= size_)
-    {
-      throw std::out_of_range("index >= size_");
-    }
-    return get(index);
-  }
-
-  const Shape& CompositeShape::at(size_t index) const
-  {
-    if (index >= size_)
-    {
-      throw std::out_of_range("index >= size_");
-    }
-    return get(index);
-  }
-
-  void CompositeShape::remove(size_t index)
-  {
-    if (index >= size_)
-    {
-      throw std::out_of_range("bad index");
-    }
-
-    if (size_ == 1)
-    {
-      clear();
-      return;
-    }
-
-    Shape** const arr = reinterpret_cast< Shape** >(malloc((size_ - 1) * sizeof(Shape*)));
-    if (arr == nullptr)
-    {
-      throw std::bad_alloc();
-    }
-
-    for (size_t i = 0; i < index; ++i)
-    {
-      arr[i] = shapes_[i];
-    }
-    for (size_t i = index + 1; i < size_; ++i)
-    {
-      arr[i - 1] = shapes_[i];
-    }
-    delete shapes_[index];
-    free(shapes_);
-    shapes_ = arr;
-    --size_;
-  }
-
-  void CompositeShape::dropFirst()
-  {
-    remove(0);
-  }
-
-  void CompositeShape::dropLast()
-  {
-    remove(size_ - 1);
-  }
-
-  void CompositeShape::clear()
-  {
-    for (size_t i = 0; i < size_; ++i)
-    {
-      delete shapes_[i];
-    }
-    free(shapes_);
-    shapes_ = nullptr;
-    size_ = 0;
-  }
+  free(shapes_);
+  shapes_ = nullptr;
+  size_ = 0;
 }
